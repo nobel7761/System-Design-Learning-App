@@ -1,0 +1,282 @@
+{
+  "lessonId": "wv1l6",
+  "title": "LAB EXAM: Pattern Matching with Regular Expressions",
+  "passPercent": 95,
+  "intro": "user আর event ডেটায় regex দিয়ে audit — anchor, class, quantifier, alternation, capture group, সব একসাথে। প্রথম চেষ্টায় সঠিক হলেই পুরো নম্বর।",
+  "targets": [
+    {
+      "path": "regexlab/users.csv",
+      "type": "file"
+    },
+    {
+      "path": "regexlab/events.log",
+      "type": "file"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t01",
+      "points": 3,
+      "section": {
+        "title": "🏗️ পর্ব ১: sample ডেটা বানাও",
+        "note": "একটা user registry, একটা event log।"
+      },
+      "prompt": "regexlab ফোল্ডার বানাও।",
+      "check": {
+        "require": ["mkdir"],
+        "paths": [
+          {
+            "path": "regexlab",
+            "type": "dir"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t02",
+      "points": 3,
+      "prompt": "users.csv বানাও, প্রথম লাইন (header): id,username,email,phone,status",
+      "check": {
+        "require": ["echo", ">"],
+        "forbid": [">>"],
+        "paths": [
+          {
+            "path": "regexlab/users.csv",
+            "type": "file",
+            "content": "id,username,email,phone,status"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t03",
+      "points": 2,
+      "prompt": "যোগ করো: U001,alice_johnson,alice@poridhi.io,555-123-4567,active",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "regexlab/users.csv",
+            "type": "file",
+            "content": "id,username,email,phone,status\nU001,alice_johnson,alice@poridhi.io,555-123-4567,active"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t04",
+      "points": 2,
+      "prompt": "যোগ করো: U002,bob.smith,bob.smith@poridhi.io,5551234568,active",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "regexlab/users.csv",
+            "type": "file",
+            "content": "id,username,email,phone,status\nU001,alice_johnson,alice@poridhi.io,555-123-4567,active\nU002,bob.smith,bob.smith@poridhi.io,5551234568,active"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t05",
+      "points": 2,
+      "prompt": "যোগ করো: U004,dave_brown,dave@gmail.com,555-345-6780,active",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "regexlab/users.csv",
+            "type": "file",
+            "content": "id,username,email,phone,status\nU001,alice_johnson,alice@poridhi.io,555-123-4567,active\nU002,bob.smith,bob.smith@poridhi.io,5551234568,active\nU004,dave_brown,dave@gmail.com,555-345-6780,active"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t06",
+      "points": 3,
+      "prompt": "যোগ করো: U006,frank99,frank@yahoo.com,555-456-6782,inactive",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "regexlab/users.csv",
+            "type": "file",
+            "content": "id,username,email,phone,status\nU001,alice_johnson,alice@poridhi.io,555-123-4567,active\nU002,bob.smith,bob.smith@poridhi.io,5551234568,active\nU004,dave_brown,dave@gmail.com,555-345-6780,active\nU006,frank99,frank@yahoo.com,555-456-6782,inactive"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t07",
+      "points": 3,
+      "prompt": "events.log বানাও, প্রথম লাইন: 2024-01-15 08:23:11 INFO alice_johnson logged in from 192.168.1.10",
+      "check": {
+        "require": ["echo", ">"],
+        "forbid": [">>"],
+        "paths": [
+          {
+            "path": "regexlab/events.log",
+            "type": "file",
+            "content": "2024-01-15 08:23:11 INFO alice_johnson logged in from 192.168.1.10"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t08",
+      "points": 2,
+      "prompt": "যোগ করো: 2024-01-15 09:10:22 ERROR bob.smith failed login attempt",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "regexlab/events.log",
+            "type": "file",
+            "content": "2024-01-15 08:23:11 INFO alice_johnson logged in from 192.168.1.10\n2024-01-15 09:10:22 ERROR bob.smith failed login attempt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t09",
+      "points": 2,
+      "prompt": "যোগ করো: 2024-01-15 10:15:33 WARN disk usage at 85%",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "regexlab/events.log",
+            "type": "file",
+            "content": "2024-01-15 08:23:11 INFO alice_johnson logged in from 192.168.1.10\n2024-01-15 09:10:22 ERROR bob.smith failed login attempt\n2024-01-15 10:15:33 WARN disk usage at 85%"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t10",
+      "points": 4,
+      "prompt": "যোগ করো: 2024-01-15 11:20:44 ERROR db-prod.poridhi.io connection timeout",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "regexlab/events.log",
+            "type": "file",
+            "content": "2024-01-15 08:23:11 INFO alice_johnson logged in from 192.168.1.10\n2024-01-15 09:10:22 ERROR bob.smith failed login attempt\n2024-01-15 10:15:33 WARN disk usage at 85%\n2024-01-15 11:20:44 ERROR db-prod.poridhi.io connection timeout"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t11",
+      "points": 8,
+      "section": {
+        "title": "🔍 পর্ব ২: grep + extended regex",
+        "note": "anchor, character class, alternation, quantifier — সব একসাথে।"
+      },
+      "prompt": "যাদের id U001 অথবা U002 (শুরুতে U00, তারপর 1 বা 2), তাদের লাইন বের করো — extended regex দিয়ে।",
+      "check": {
+        "require": ["grep", "-E"],
+        "ref": "grep -E \"^U00[12]\" regexlab/users.csv"
+      },
+      "hints": ["grep -E \"^U00[12]\" — [12] মানে 1 অথবা 2"]
+    },
+    {
+      "id": "t12",
+      "points": 8,
+      "prompt": "ERROR অথবা WARN — যেকোনো একটা থাকা লাইনগুলো বের করো।",
+      "check": {
+        "require": ["grep", "-E"],
+        "ref": "grep -E \"ERROR|WARN\" regexlab/events.log"
+      }
+    },
+    {
+      "id": "t13",
+      "points": 8,
+      "prompt": "যেসব লাইনে একটা সংখ্যার পর % চিহ্ন আছে (যেমন disk usage), সেগুলো বের করো।",
+      "check": {
+        "require": ["grep", "-E"],
+        "ref": "grep -E \"[0-9]+%\" regexlab/events.log"
+      },
+      "hints": ["[0-9]+% — + মানে এক বা একাধিকবার"]
+    },
+    {
+      "id": "t14",
+      "points": 8,
+      "prompt": "যেসব username-এ শুধু letter/number/underscore আছে (dot নেই — যেমন alice_johnson, কিন্তু bob.smith বাদ), তাদের সম্পূর্ণ লাইন বের করো — id-টা ঠিক U আর ৩টা সংখ্যা দিয়ে শুরু, এই শর্তসহ।",
+      "check": {
+        "require": ["grep", "-E"],
+        "ref": "grep -E \"^U[0-9]{3},[a-zA-Z0-9_]+,\" regexlab/users.csv"
+      },
+      "hints": [
+        "{3} মানে ঠিক ৩ বার; [a-zA-Z0-9_]+ মানে letter/number/underscore, dot না"
+      ]
+    },
+    {
+      "id": "t15",
+      "points": 9,
+      "section": {
+        "title": "🔄 পর্ব ৩: sed + capture group",
+        "note": "date-এর ফরম্যাট YYYY-MM-DD থেকে DD-MM-YYYY — পুনর্বিন্যাস, শুধু বদল না।"
+      },
+      "prompt": "events.log-এর প্রতিটা তারিখ (YYYY-MM-DD) দেখাও DD-MM-YYYY ফরম্যাটে বদলে — শুধু স্ক্রিনে (ফাইল বদলিও না)।",
+      "check": {
+        "require": ["sed", "-E"],
+        "forbid": ["-i"],
+        "ref": "sed -E \"s/([0-9]{4})-([0-9]{2})-([0-9]{2})/\\3-\\2-\\1/\" regexlab/events.log"
+      },
+      "hints": [
+        "তিনটা capture group — বছর, মাস, দিন — replacement-এ \\3-\\2-\\1 দিয়ে উল্টো ক্রমে"
+      ]
+    },
+    {
+      "id": "t16",
+      "points": 9,
+      "prompt": "এবার সত্যিই ফাইলেই এই বদলটা করে ফেলো (in-place)।",
+      "check": {
+        "require": ["sed", "-E", "-i"],
+        "paths": [
+          {
+            "path": "regexlab/events.log",
+            "type": "file",
+            "content": "15-01-2024 08:23:11 INFO alice_johnson logged in from 192.168.1.10\n15-01-2024 09:10:22 ERROR bob.smith failed login attempt\n15-01-2024 10:15:33 WARN disk usage at 85%\n15-01-2024 11:20:44 ERROR db-prod.poridhi.io connection timeout"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t17",
+      "points": 6,
+      "prompt": "যাচাই করো — সব তারিখ সত্যিই নতুন ফরম্যাটে বদলে গেছে।",
+      "check": {
+        "require": ["cat"],
+        "ref": "cat regexlab/events.log"
+      }
+    },
+    {
+      "id": "t18",
+      "points": 9,
+      "section": {
+        "title": "🧮 পর্ব ৪: awk + ~ / !~",
+        "note": "field-ভিত্তিক regex ম্যাচিং — কলাম ধরে pattern মেলানো।"
+      },
+      "prompt": "যাদের email poridhi.io-তে শেষ হয় না (company email না), তাদের সম্পূর্ণ লাইন দেখাও।",
+      "check": {
+        "require": ["awk", "!~"],
+        "ref": "awk -F',' \"NR > 1 && $3 !~ /poridhi\\.io$/\" regexlab/users.csv"
+      },
+      "hints": ["awk -F',' 'NR > 1 && $3 !~ /poridhi\\.io$/' users.csv"]
+    },
+    {
+      "id": "t19",
+      "points": 9,
+      "prompt": "যাদের email poridhi.io-তে শেষ হয় এবং status active — দুটো শর্তই, তাদের লাইন দেখাও।",
+      "check": {
+        "require": ["awk", "~"],
+        "ref": "awk -F',' \"NR > 1 && $3 ~ /poridhi\\.io$/ && $5 ~ /^active/\" regexlab/users.csv"
+      }
+    }
+  ]
+}

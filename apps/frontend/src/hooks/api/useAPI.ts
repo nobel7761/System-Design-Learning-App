@@ -187,7 +187,7 @@ function useAPI<
           payload: {
             error: {
               message:
-                "Network Error: Could not connect to backend. Please ensure the backend server is running on http://localhost:3001",
+                "Network Error: Could not connect to backend. Please ensure the backend server is running on http://localhost:1001",
               statusCode: 0,
             } as ErrorType,
           },
@@ -203,8 +203,11 @@ function useAPI<
         });
       }
 
-      // Handle 401/403 errors
-      if (error.response?.status === 401 || error.response?.status === 403) {
+      // Handle 401 only — session actually expired/invalid. 403 means the
+      // request was correctly authenticated but forbidden by a business rule
+      // (e.g. a locked lesson's quiz) and must NOT log the user out; it's
+      // left to the calling component to show that error message.
+      if (error.response?.status === 401) {
         // Clear token and redirect to login
         if (typeof window !== "undefined") {
           localStorage.removeItem("accessToken");

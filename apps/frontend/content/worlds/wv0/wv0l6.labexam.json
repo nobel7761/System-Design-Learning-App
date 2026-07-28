@@ -1,0 +1,276 @@
+{
+  "lessonId": "wv0l6",
+  "title": "LAB EXAM: User Account Management in Linux",
+  "passPercent": 95,
+  "intro": "joker-এর পুরো যাত্রা — জন্ম, password, ঘর বদল, sudo-ক্ষমতা, নিজেই joker হয়ে দেখা, lock/unlock। প্রথম চেষ্টায় সঠিক হলেই পুরো নম্বর।",
+  "targets": [
+    {
+      "path": "/home/shiyanlou",
+      "type": "dir",
+      "mode": "700",
+      "owner": "joker",
+      "group": "joker"
+    },
+    {
+      "path": "/home/shiyanlou/.ssh",
+      "type": "dir",
+      "mode": "700",
+      "owner": "joker",
+      "group": "joker"
+    }
+  ],
+  "groupTargets": [{ "group": "sudo", "users": ["joker"] }],
+  "tasks": [
+    {
+      "id": "t01",
+      "points": 4,
+      "section": {
+        "title": "🏗️ পর্ব ১: user বানাও",
+        "note": "প্রথমে খাতায় নাম — home ছাড়া। তারপর একজনকে ঘরসহ বানিয়ে দুটোর তফাত চোখে দেখো।"
+      },
+      "prompt": "joker নামে একটা user বানাও — এখনো home ছাড়া।",
+      "check": {
+        "require": ["useradd"],
+        "forbid": ["-m"],
+        "usersState": [{ "name": "joker", "hasHome": false }]
+      }
+    },
+    {
+      "id": "t02",
+      "points": 3,
+      "prompt": "যাচাই করো — joker সত্যিই খাতায় (/etc/passwd) উঠেছে কিনা, শুধু তার লাইনটা টেনে বের করো।",
+      "check": { "require": ["grep"], "ref": "grep -w 'joker' /etc/passwd" }
+    },
+    {
+      "id": "t03",
+      "points": 4,
+      "prompt": "bob নামে আরেকজনকে বানাও — এবার home directory-সহ।",
+      "check": {
+        "require": ["useradd", "-m"],
+        "usersState": [{ "name": "bob", "hasHome": true }]
+      }
+    },
+    {
+      "id": "t04",
+      "points": 3,
+      "prompt": "bob-এর home directory সত্যিই তৈরি হয়েছে কিনা দেখাও (directory-র বিস্তারিত তথ্যসহ)।",
+      "check": { "require": ["ls"], "ref": "ls -ld /home/bob" }
+    },
+    {
+      "id": "t05",
+      "points": 3,
+      "section": {
+        "title": "⚙️ পর্ব ২: password আর attribute বদল",
+        "note": "একজন user-এর password, home, shell — তিনটাই আলাদা আলাদা কমান্ডে বদলায়।"
+      },
+      "prompt": "joker-এর জন্য একটা password সেট করো।",
+      "check": {
+        "require": ["passwd"],
+        "forbid": ["-l", "-u", "-S"],
+        "ref": "passwd joker"
+      }
+    },
+    {
+      "id": "t06",
+      "points": 4,
+      "prompt": "joker-এর home directory বদলে /home/shiyanlou করো।",
+      "check": {
+        "require": ["usermod", "-d"],
+        "usersState": [{ "name": "joker", "home": "/home/shiyanlou" }]
+      }
+    },
+    {
+      "id": "t07",
+      "points": 3,
+      "prompt": "আবার joker-এর লাইনটা দেখাও — home সত্যিই বদলেছে তো?",
+      "check": { "require": ["grep"], "ref": "grep -w 'joker' /etc/passwd" }
+    },
+    {
+      "id": "t08",
+      "points": 4,
+      "prompt": "joker-এর shell বদলে /bin/bash করো (এখন পর্যন্ত ডিফল্ট /bin/sh)।",
+      "check": {
+        "require": ["usermod", "-s"],
+        "usersState": [{ "name": "joker", "shell": "/bin/bash" }]
+      }
+    },
+    {
+      "id": "t09",
+      "points": 4,
+      "section": {
+        "title": "🔑 পর্ব ৩: sudo-ক্ষমতা দাও",
+        "note": "sudo group-এ ঢোকা মানে কার্যত root-এর ক্ষমতা ধার করা।"
+      },
+      "prompt": "joker-কে sudo group-এ যোগ করো — supplementary হিসেবে।",
+      "check": {
+        "require": ["usermod", "-a", "-G"],
+        "usersState": [{ "name": "joker", "inGroups": ["sudo"] }]
+      }
+    },
+    {
+      "id": "t10",
+      "points": 3,
+      "prompt": "joker কোন কোন group-এ আছে দেখাও — sudo এসেছে তো?",
+      "check": { "require": ["groups"], "ref": "groups joker" }
+    },
+    {
+      "id": "t11",
+      "points": 5,
+      "section": {
+        "title": "🚪 পর্ব ৪: নিজেই joker হয়ে দেখো",
+        "note": "এখনই সমস্যা ধরা পড়বে — /home/shiyanlou এখনো তৈরিই হয়নি!"
+      },
+      "prompt": "joker identity-তে সুইচ করো (login shell হিসেবে — শর্টকাট চিহ্নটা দিয়ে)।",
+      "check": { "require": ["su", "-"], "ref": "su - joker" },
+      "hints": ["su - <user> — মাঝের - টা login shell বোঝায়, ভুলো না"]
+    },
+    {
+      "id": "t12",
+      "points": 2,
+      "prompt": "এবার root-এ ফিরে এসো।",
+      "check": { "require": ["exit"] }
+    },
+    {
+      "id": "t13",
+      "points": 3,
+      "prompt": "/home/shiyanlou directory-টা বানিয়ে ফেলো (এখনো নেই বলেই su-তে warning এসেছিল)।",
+      "check": {
+        "require": ["mkdir"],
+        "paths": [{ "path": "/home/shiyanlou", "type": "dir" }]
+      }
+    },
+    {
+      "id": "t14",
+      "points": 3,
+      "prompt": "/home/shiyanlou-র মালিকানা joker:joker করে দাও।",
+      "check": {
+        "require": ["chown"],
+        "pathModes": [
+          { "path": "/home/shiyanlou", "owner": "joker", "group": "joker" }
+        ]
+      }
+    },
+    {
+      "id": "t15",
+      "points": 3,
+      "prompt": "/home/shiyanlou-র permission 700 করো — শুধু মালিকই ঢুকতে পারবে।",
+      "check": {
+        "require": ["chmod"],
+        "pathModes": [{ "path": "/home/shiyanlou", "mode": "700" }]
+      }
+    },
+    {
+      "id": "t16",
+      "points": 3,
+      "prompt": "এর ভেতরে .ssh নামে আরেকটা directory বানাও (SSH agent-এর জন্য দরকার)।",
+      "check": {
+        "require": ["mkdir"],
+        "paths": [{ "path": "/home/shiyanlou/.ssh", "type": "dir" }]
+      }
+    },
+    {
+      "id": "t17",
+      "points": 3,
+      "prompt": ".ssh-র মালিকানাও joker:joker করো।",
+      "check": {
+        "require": ["chown"],
+        "pathModes": [
+          { "path": "/home/shiyanlou/.ssh", "owner": "joker", "group": "joker" }
+        ]
+      }
+    },
+    {
+      "id": "t18",
+      "points": 3,
+      "prompt": ".ssh-র permission-ও 700 করো।",
+      "check": {
+        "require": ["chmod"],
+        "pathModes": [{ "path": "/home/shiyanlou/.ssh", "mode": "700" }]
+      }
+    },
+    {
+      "id": "t19",
+      "points": 4,
+      "prompt": "এবার আবার joker হয়ে দেখো — এবার warning ছাড়াই হওয়ার কথা।",
+      "check": { "require": ["su", "-"], "ref": "su - joker" }
+    },
+    {
+      "id": "t20",
+      "points": 6,
+      "prompt": "joker হিসেবেই প্রমাণ করো sudo সত্যিই কাজ করে — root-only ফাইলটা (পাসওয়ার্ডের গোপন খাতা) খুলে দেখাও।",
+      "check": { "require": ["sudo", "cat"], "ref": "sudo cat /etc/shadow" },
+      "hints": [
+        "যে ফাইলে encrypted password থাকে, root ছাড়া কেউ পড়তে পারে না — যদি না sudo থাকে"
+      ]
+    },
+    {
+      "id": "t21",
+      "points": 2,
+      "prompt": "আবার root-এ ফিরে এসো।",
+      "check": { "require": ["exit"] }
+    },
+    {
+      "id": "t22",
+      "points": 4,
+      "section": {
+        "title": "🔒 পর্ব ৫: lock আর unlock",
+        "note": "account সাময়িকভাবে বন্ধ রাখার আরেকটা রাস্তা — passwd-এর নিজস্ব flag।"
+      },
+      "prompt": "joker-এর account লক করো (passwd-এর নিজের flag দিয়ে, usermod না)।",
+      "check": {
+        "require": ["passwd", "-l"],
+        "forbid": ["usermod"],
+        "usersState": [{ "name": "joker", "locked": true }]
+      }
+    },
+    {
+      "id": "t23",
+      "points": 6,
+      "prompt": "এখন joker হিসেবে login করার চেষ্টা করো — locked অবস্থায় কী হয় দেখো।",
+      "check": { "require": ["login"], "ref": "login joker" },
+      "hints": [
+        "এবার su না, সরাসরি login কমান্ড — locked হলে কী দেখায় সেটাই দেখার কথা"
+      ]
+    },
+    {
+      "id": "t24",
+      "points": 4,
+      "prompt": "joker-এর তালা খুলে দাও (passwd-এর flag দিয়ে)।",
+      "check": {
+        "require": ["passwd", "-u"],
+        "usersState": [{ "name": "joker", "locked": false }]
+      }
+    },
+    {
+      "id": "t25",
+      "points": 5,
+      "prompt": "আবার login করো joker হিসেবে — এবার সফল হওয়ার কথা।",
+      "check": { "require": ["login"], "ref": "login joker" }
+    },
+    {
+      "id": "t26",
+      "points": 2,
+      "prompt": "শেষবারের মতো root-এ ফিরে এসো।",
+      "check": { "require": ["exit"] }
+    },
+    {
+      "id": "t27",
+      "points": 4,
+      "section": {
+        "title": "🧹 পর্ব ৬: বিদায়",
+        "note": "bob-কে আর দরকার নেই — home-সহ পুরোপুরি বিদায়।"
+      },
+      "prompt": "bob-কে home directory-সহ মুছে ফেলো।",
+      "check": {
+        "require": ["userdel", "-r"],
+        "usersState": [{ "name": "bob", "exists": false }]
+      }
+    },
+    {
+      "id": "t28",
+      "points": 3,
+      "prompt": "/home ফোল্ডারের ভেতরটা দেখাও — bob সত্যিই আর নেই তো?",
+      "check": { "require": ["ls"], "ref": "ls /home" }
+    }
+  ]
+}

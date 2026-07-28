@@ -17,6 +17,8 @@ export interface LabExamTarget {
   owner?: string;
   /** Expected owning group */
   group?: string;
+  /** Expected ACL entries (setfacl), each must be present */
+  acl?: { kind: "u" | "g"; name: string; perms: string }[];
 }
 
 export interface LabExamCheck {
@@ -34,8 +36,17 @@ export interface LabExamCheck {
   style?: "relative" | "absolute";
   /** These groups must exist after the command */
   groupsExist?: string[];
+  /** These groups must NOT exist after the command (e.g. after groupdel) */
+  groupsNotExist?: string[];
   /** Expected permission/ownership of paths after the command */
-  pathModes?: { path: string; mode?: string; owner?: string; group?: string }[];
+  pathModes?: {
+    path: string;
+    mode?: string;
+    owner?: string;
+    group?: string;
+    /** Expected ACL entries (setfacl), each must be present */
+    acl?: { kind: "u" | "g"; name: string; perms: string }[];
+  }[];
   /** Expected state of users after the command */
   usersState?: {
     name: string;
@@ -50,6 +61,18 @@ export interface LabExamCheck {
     locked?: boolean;
     /** /home/<name> must exist (true) or not (false) */
     hasHome?: boolean;
+    /** required login shell, e.g. "/bin/bash" */
+    shell?: string;
+    /** required GECOS/comment field */
+    comment?: string;
+    /** required home directory path */
+    home?: string;
+    /** required UID */
+    uid?: number;
+    /** required account expiration date, as typed (e.g. "2025-12-31") */
+    expire?: string;
+    /** required chage max-days value */
+    maxDays?: number;
   }[];
 }
 

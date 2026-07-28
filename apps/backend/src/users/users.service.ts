@@ -33,6 +33,10 @@ export class UsersService {
       .exec();
   }
 
+  async updatePasswordHash(id: string, passwordHash: string): Promise<void> {
+    await this.userModel.findByIdAndUpdate(id, { passwordHash }).exec();
+  }
+
   async update(id: string, updateUserDto: UpdateUserDto): Promise<User> {
     const updatedUser = await this.userModel
       .findByIdAndUpdate(id, updateUserDto, { new: true })

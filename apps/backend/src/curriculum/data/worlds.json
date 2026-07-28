@@ -4039,7 +4039,7 @@
         "titleEn": "LAB: User Account Management in Linux",
         "type": "workshop",
         "estMinutes": 30,
-        "contentReady": false
+        "contentReady": true
       },
       {
         "id": "wv0l7",
@@ -4048,7 +4048,7 @@
         "titleEn": "LAB: Managing Sudo Access",
         "type": "workshop",
         "estMinutes": 30,
-        "contentReady": false
+        "contentReady": true
       },
       {
         "id": "wv0l8",
@@ -4057,7 +4057,7 @@
         "titleEn": "LAB: Understanding /etc/skel/",
         "type": "workshop",
         "estMinutes": 30,
-        "contentReady": false
+        "contentReady": true
       },
       {
         "id": "wv0l9",
@@ -4066,7 +4066,7 @@
         "titleEn": "LAB: Linux User Modification",
         "type": "workshop",
         "estMinutes": 30,
-        "contentReady": false
+        "contentReady": true
       },
       {
         "id": "wv0l10",
@@ -4075,7 +4075,7 @@
         "titleEn": "LAB: Mastering Linux File Permissions",
         "type": "workshop",
         "estMinutes": 30,
-        "contentReady": false
+        "contentReady": true
       },
       {
         "id": "wv0l11",
@@ -4084,7 +4084,7 @@
         "titleEn": "LAB: Linux Performance Analysis",
         "type": "workshop",
         "estMinutes": 30,
-        "contentReady": false
+        "contentReady": true
       },
       {
         "id": "wv0l12",
@@ -4093,7 +4093,7 @@
         "titleEn": "LAB: System Logging and Monitoring",
         "type": "workshop",
         "estMinutes": 30,
-        "contentReady": false
+        "contentReady": true
       },
       {
         "id": "wv0l13",
@@ -4102,7 +4102,7 @@
         "titleEn": "Interview Test: Linux User & Access Management",
         "type": "mock",
         "estMinutes": 30,
-        "contentReady": false
+        "contentReady": true
       }
     ]
   },
@@ -4112,14 +4112,105 @@
     "track": "devops",
     "title": "Text Processing & Regular Expressions",
     "titleEn": "Text Processing & Regular Expressions",
-    "description": "৫ Lab · ৪ Live · ১ Interview — content এলে খুলবে।",
+    "description": "৪ Live · ৫ Lab · ১ Interview",
     "milestone": {
       "id": "m1",
       "order": 1,
       "title": "Linux, Scripting & Containerization"
     },
     "moduleNo": 2,
-    "lessons": []
+    "lessons": [
+      {
+        "id": "wv1l1",
+        "order": 1,
+        "title": "Linux Pipes আর grep — এক কমান্ডের আউটপুট আরেকটার ইনপুট",
+        "titleEn": "Introduction to Linux Pipes & Grep",
+        "type": "lesson",
+        "estMinutes": 35,
+        "contentReady": true
+      },
+      {
+        "id": "wv1l2",
+        "order": 2,
+        "title": "Text Processing-এর বড় ছবি — cut, tr, wc, sort আর তিনজন বিশেষজ্ঞ",
+        "titleEn": "Introduction to Text Processing",
+        "type": "lesson",
+        "estMinutes": 35,
+        "contentReady": true
+      },
+      {
+        "id": "wv1l3",
+        "order": 3,
+        "title": "sed — লাইন-ভিত্তিক সম্পাদক, না খুলেই ফাইল বদলে ফেলা",
+        "titleEn": "Introduction to Sed",
+        "type": "lesson",
+        "estMinutes": 40,
+        "contentReady": true
+      },
+      {
+        "id": "wv1l4",
+        "order": 4,
+        "title": "awk — কলাম ধরে হিসাব-নিকাশের রাজা",
+        "titleEn": "Introduction to awk",
+        "type": "lesson",
+        "estMinutes": 40,
+        "contentReady": true
+      },
+      {
+        "id": "wv1l5",
+        "order": 5,
+        "title": "🔧 LAB: Bulk File Editing with sed",
+        "titleEn": "LAB: Bulk File Editing with sed",
+        "type": "workshop",
+        "estMinutes": 30,
+        "contentReady": true
+      },
+      {
+        "id": "wv1l6",
+        "order": 6,
+        "title": "🔧 LAB: Pattern Matching with Regular Expressions",
+        "titleEn": "LAB: Pattern Matching with Regular Expressions",
+        "type": "workshop",
+        "estMinutes": 30,
+        "contentReady": true
+      },
+      {
+        "id": "wv1l7",
+        "order": 7,
+        "title": "🔧 LAB: Linux Pipes and I/O Redirection",
+        "titleEn": "LAB: Linux Pipes and I/O Redirection",
+        "type": "workshop",
+        "estMinutes": 40,
+        "contentReady": true
+      },
+      {
+        "id": "wv1l8",
+        "order": 8,
+        "title": "🔧 LAB: Text Processing with grep, sed, and awk",
+        "titleEn": "LAB: Text Processing with grep, sed, and awk",
+        "type": "workshop",
+        "estMinutes": 40,
+        "contentReady": true
+      },
+      {
+        "id": "wv1l9",
+        "order": 9,
+        "title": "🔧 LAB: Log Analysis with awk and grep",
+        "titleEn": "LAB: Log Analysis with awk and grep",
+        "type": "workshop",
+        "estMinutes": 45,
+        "contentReady": true
+      },
+      {
+        "id": "wv1l10",
+        "order": 10,
+        "title": "🎤 Interview Test: Text Processing & Regular Expressions",
+        "titleEn": "Interview Test: Text Processing & Regular Expressions",
+        "type": "mock",
+        "estMinutes": 30,
+        "contentReady": true
+      }
+    ]
   },
   {
     "id": "wv2",

@@ -51,13 +51,13 @@ function QuizLessonRow({
 
   const inner = (
     <div
-      className={`flex items-center justify-between rounded-lg px-3 py-2 transition ${
+      className={`flex flex-col gap-2 rounded-lg px-3 py-2 transition sm:flex-row sm:items-center sm:justify-between ${
         isDone
           ? "bg-emerald-50 hover:bg-emerald-100"
           : "opacity-50 cursor-not-allowed"
       }`}
     >
-      <div className="flex items-center gap-2 text-sm">
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
         <span>{isDone ? "✅" : "🔒"}</span>
         <span className={isDone ? "text-slate-700" : "text-slate-400"}>
           {lesson.order}. {lesson.title}
@@ -69,7 +69,7 @@ function QuizLessonRow({
         )}
       </div>
       {isDone && (
-        <span className="shrink-0 rounded-lg bg-emerald-600 px-3 py-1 text-xs font-semibold text-white">
+        <span className="inline-block w-fit shrink-0 rounded-lg bg-emerald-600 px-3 py-1 text-xs font-semibold text-white">
           Quiz দাও →
         </span>
       )}

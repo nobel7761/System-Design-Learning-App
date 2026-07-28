@@ -1,0 +1,185 @@
+{
+  "lessonId": "wv1l2",
+  "questions": [
+    {
+      "id": "wv1l2-q01",
+      "difficulty": "easy",
+      "question": "cut-এর ডিফল্ট delimiter কী?",
+      "options": ["কমা (,)", "TAB", "স্পেস", "সেমিকোলন (;)"],
+      "answerIndex": 1,
+      "explanation": "cut ডিফল্টে TAB দিয়ে field আলাদা করে ধরে নেয় — CSV ফাইলে তাই সবসময় -d',' স্পষ্ট করে দিতে হয়।"
+    },
+    {
+      "id": "wv1l2-q02",
+      "difficulty": "easy",
+      "question": "cut -c1-10 file.txt — এই কমান্ড কী করে?",
+      "options": [
+        "১ থেকে ১০ নম্বর field বের করে",
+        "প্রতি লাইনের প্রথম ১০টা অক্ষর বের করে",
+        "প্রথম ১০টা লাইন দেখায়",
+        "১০টা ফাইল থেকে ডেটা নেয়"
+      ],
+      "answerIndex": 1,
+      "explanation": "-c মানে character-position — delimiter না দেখে সরাসরি অক্ষরের অবস্থান ধরে কাটে।"
+    },
+    {
+      "id": "wv1l2-q03",
+      "difficulty": "easy",
+      "question": "tr কমান্ডটা কীভাবে input নেয়?",
+      "options": [
+        "সরাসরি ফাইলনেম argument হিসেবে",
+        "শুধু stdin থেকে (< redirect বা pipe লাগবে)",
+        "শুধু environment variable থেকে",
+        "কোনো input লাগে না"
+      ],
+      "answerIndex": 1,
+      "explanation": "tr ফাইলনেম নেয় না — সবসময় stdin থেকে পড়ে, তাই < বা pipe ব্যবহার করতে হয়।"
+    },
+    {
+      "id": "wv1l2-q04",
+      "difficulty": "easy",
+      "question": "একটা ফাইলের লাইন সংখ্যা গুনতে কোন কমান্ড?",
+      "options": ["wc -w", "wc -l", "wc -c", "count -l"],
+      "answerIndex": 1,
+      "explanation": "wc -l = word count-এর 'l' মানে line — লাইন সংখ্যা দেখায়।"
+    },
+    {
+      "id": "wv1l2-q05",
+      "difficulty": "easy",
+      "question": "একটা CSV ফাইলের header (প্রথম লাইন) বাদ দিয়ে বাকি সব ডেটা দেখাতে কোন কমান্ড সবচেয়ে সহজ?",
+      "options": [
+        "head -n 1 file",
+        "tail -n +2 file",
+        "cut -f1 file",
+        "sort file"
+      ],
+      "answerIndex": 1,
+      "explanation": "tail -n +2 মানে ২ নম্বর লাইন থেকে শুরু করে বাকি সবটুকু — header বাদ দেওয়ার সবচেয়ে পরিচ্ছন্ন উপায়।"
+    },
+    {
+      "id": "wv1l2-q06",
+      "difficulty": "easy",
+      "question": "একটা log ফাইলে নতুন লাইন যোগ হওয়ার সাথে সাথে লাইভ দেখতে কোন কমান্ড?",
+      "options": ["head -f file", "tail -f file", "cat -f file", "wc -f file"],
+      "answerIndex": 1,
+      "explanation": "tail -f (follow) ফাইলে নতুন কিছু যোগ হলেই সাথে সাথে দেখায় — লাইভ log মনিটরিং-এর মূল টুল।"
+    },
+    {
+      "id": "wv1l2-q07",
+      "difficulty": "medium",
+      "question": "sort numbers.txt (কোনো flag ছাড়া) সংখ্যা 10, 2, 33 -কে কীভাবে সাজাবে?",
+      "options": [
+        "2, 10, 33 (সংখ্যার মান অনুযায়ী)",
+        "10, 2, 33 (টেক্সট-ক্রমে, প্রথম অক্ষর ধরে)",
+        "33, 10, 2 (উল্টো ক্রমে)",
+        "এলোমেলোভাবে, কোনো নির্দিষ্ট ক্রম নেই"
+      ],
+      "answerIndex": 1,
+      "explanation": "sort ডিফল্টে প্রতিটা লাইনকে টেক্সট হিসেবে তুলনা করে — '1' < '2' < '3', তাই '10' প্রথম অক্ষর দেখে '2'-এর আগে বসে যায়। সংখ্যার আসল মান অনুযায়ী সাজাতে -n লাগবে।"
+    },
+    {
+      "id": "wv1l2-q08",
+      "difficulty": "medium",
+      "question": "cut -d',' -f2 file.csv চালানোর ফলাফল — cut কী রকম আউটপুট দেয়?",
+      "options": [
+        "শুধু ২ নম্বর কলামের মান, প্রতি লাইনে",
+        "পুরো লাইন, ২ নম্বর কলাম highlight করে",
+        "লাইন সংখ্যা",
+        "শুধু প্রথম লাইনের ২ নম্বর কলাম"
+      ],
+      "answerIndex": 0,
+      "explanation": "cut প্রতিটা লাইন থেকে নির্দিষ্ট field বের করে, একটার পর একটা — পুরো ফাইলের জন্য।"
+    },
+    {
+      "id": "wv1l2-q09",
+      "difficulty": "medium",
+      "question": "sort -t',' -k3 -n employees.csv — এই কমান্ডে -k3 কী বোঝায়?",
+      "options": [
+        "৩টা ফাইল একসাথে সাজাও",
+        "৩ নম্বর field/column অনুযায়ী সাজাও",
+        "৩ নম্বর লাইন থেকে শুরু করো",
+        "সাজানোর সময় ৩টা key ব্যবহার করো, নাহলে কাজ করবে না"
+      ],
+      "answerIndex": 1,
+      "explanation": "-k নির্দিষ্ট করে কোন field/column ধরে sort করবে — -t দিয়ে delimiter বলে দেওয়া হয়, তারপর সেই delimiter অনুযায়ী ভাগ হওয়া ৩ নম্বর অংশ ধরে সাজানো হয়।"
+    },
+    {
+      "id": "wv1l2-q10",
+      "difficulty": "medium",
+      "question": "কেন uniq প্রায় সবসময় sort-এর ঠিক পরে ব্যবহার করা হয়?",
+      "options": [
+        "uniq আসলে sort-এর অংশ, আলাদা কমান্ড না",
+        "uniq শুধু পাশাপাশি (adjacent) ডুপ্লিকেট ধরে, পুরো ফাইল জুড়ে না — তাই আগে sort করে একই মান পাশাপাশি আনা লাগে",
+        "sort ছাড়া uniq চলেই না, error দেয়",
+        "sort দ্রুত করার জন্য uniq লাগে"
+      ],
+      "answerIndex": 1,
+      "explanation": "uniq-এর ডিজাইনই এমন যে সে টানা পাশাপাশি ডুপ্লিকেট মেলায় — এলোমেলো ক্রমে থাকলে একই মান আলাদা আলাদা গোনা হবে।"
+    },
+    {
+      "id": "wv1l2-q11",
+      "difficulty": "medium",
+      "question": "grep, sed, awk — তিনজনের বিশেষত্বের সঠিক জোড়া কোনটা?",
+      "options": [
+        "grep = field processor, sed = line filter, awk = stream editor",
+        "grep = line filter, sed = stream editor, awk = field processor",
+        "grep = stream editor, sed = field processor, awk = line filter",
+        "তিনজনই একই কাজ করে, শুধু syntax আলাদা"
+      ],
+      "answerIndex": 1,
+      "explanation": "grep পুরো লাইন বাছাই করে (pattern মেলে কিনা), sed লাইনের ভেতরের টেক্সট বদলায়, awk কলাম/field ধরে হিসাব-নিকাশ করে — তিনজনের কাজ সম্পূর্ণ ভিন্ন।"
+    },
+    {
+      "id": "wv1l2-q12",
+      "difficulty": "hard",
+      "question": "tr 'a-z' 'A-Z' file.txt (< redirect ছাড়া, সরাসরি ফাইলনেম দিয়ে) চালালে কী হবে?",
+      "options": [
+        "স্বাভাবিকভাবেই কাজ করবে, uppercase করে দেখাবে",
+        "syntax ভুল/অপ্রত্যাশিত আচরণ — tr file.txt-কে ফাইল হিসেবে না নিয়ে দ্বিতীয় translate-set হিসেবে ধরার চেষ্টা করবে বা stdin-এর জন্য অপেক্ষা করবে",
+        "file.txt মুছে যাবে",
+        "শুধু প্রথম লাইন uppercase হবে"
+      ],
+      "answerIndex": 1,
+      "explanation": "tr শুধু দুটো character-set argument আশা করে (from-set, to-set) — এর বেশি কিছু দিলে সেটা ফাইলনেম হিসেবে গণ্য হয় না, tr বরং stdin থেকে input আশা করতে থাকবে (টার্মিনাল যেন আটকে গেছে মনে হবে) অথবা extra argument নিয়ে অভিযোগ করবে।"
+    },
+    {
+      "id": "wv1l2-q13",
+      "difficulty": "hard",
+      "question": "একটা 100GB log ফাইলে শুধু শেষের ১০০ লাইন quickly দেখতে চাও — সবচেয়ে efficient উপায় কোনটা, আর কেন?",
+      "options": [
+        "cat file | tail -n 100 — সবচেয়ে ভালো, কারণ cat দ্রুত পড়ে",
+        "tail -n 100 file সরাসরি — cat-এর দরকারই নেই, আর tail ফাইলের শেষ থেকে পড়া শুরু করতে পারে, পুরো ফাইল মেমোরিতে না এনেই",
+        "head -n 100 file, তারপর reverse করা",
+        "পুরো ফাইল প্রথমে একটা variable-এ লোড করে তারপর slice করা"
+      ],
+      "answerIndex": 1,
+      "explanation": "cat | tail একটা অপ্রয়োজনীয় extra process (\"useless use of cat\") — tail নিজেই সরাসরি ফাইল পড়তে পারে, আর বড় ফাইলের ক্ষেত্রে ফাইলের শেষ থেকে seek করে পড়া শুরু করতে পারে, পুরো 100GB মেমোরিতে না এনেই।"
+    },
+    {
+      "id": "wv1l2-q14",
+      "difficulty": "hard",
+      "question": "sort -u file.txt আর sort file.txt | uniq — এই দুইয়ের ফলাফলে পার্থক্য কী?",
+      "options": [
+        "সম্পূর্ণ আলাদা ফলাফল দেয়",
+        "কার্যত একই ফলাফল দেয় (sort করে ডুপ্লিকেট বাদ), কিন্তু -u সাধারণত একটাই pass-এ করে, তাই বড় ফাইলে সামান্য বেশি efficient",
+        "sort -u শুধু সংখ্যার জন্য কাজ করে",
+        "sort file.txt | uniq আসলে কাজই করে না"
+      ],
+      "answerIndex": 1,
+      "explanation": "দুটোই sort + unique-এর সমন্বয়, ফলাফল একই — কিন্তু sort -u একটা built-in flag হিসেবে একই pass-এ কাজ সারে, আলাদা uniq প্রসেস চালানোর দরকার হয় না।"
+    },
+    {
+      "id": "wv1l2-q15",
+      "difficulty": "hard",
+      "question": "একটা রেকর্ড/field-based ফাইল (যেমন CSV) প্রসেস করার সময় cut আর awk-এর মধ্যে কখন cut যথেষ্ট, কখন awk লাগবে?",
+      "options": [
+        "সবসময় awk লাগবে, cut কখনো যথেষ্ট না",
+        "শুধু কলাম বের করতে চাইলে cut যথেষ্ট; কোনো শর্ত (condition) বা হিসাব (sum/average) লাগলে awk দরকার",
+        "cut আর awk-এর কাজ একই, যেকোনোটা ব্যবহার করা যায়",
+        "cut শুধু সংখ্যার জন্য, awk শুধু টেক্সটের জন্য"
+      ],
+      "answerIndex": 1,
+      "explanation": "cut সাধারণ column-extraction-এর জন্য সহজ আর দ্রুত। কিন্তু \"যেসব রেকর্ডে salary > 80000\" জাতীয় শর্ত, বা যোগফল/গড় বের করার হিসাব — এসবের জন্য awk-ই দরকার, cut-এ সেই ক্ষমতা নেই।"
+    }
+  ]
+}

@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
-    "free-ports": "lsof -ti:3000,3001 | xargs kill -9 2>/dev/null || true",
+    "free-ports": "lsof -ti:1000,1001 | xargs kill -9 2>/dev/null || true",
     "dev": "pnpm run free-ports && turbo run dev",
     "build": "turbo run build",
     "start": "turbo run start",
@@ -11,9 +11,9 @@
     "prepare": "husky install"
   },
   "devDependencies": {
-    "turbo": "^2.0.0",
     "husky": "^9.0.11",
-    "lint-staged": "^15.2.0"
+    "lint-staged": "^15.2.0",
+    "turbo": "^2.0.0"
   },
   "packageManager": "pnpm@8.15.0",
   "engines": {

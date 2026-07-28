@@ -1,0 +1,180 @@
+{
+  "lessonId": "wv1l1",
+  "questions": [
+    {
+      "id": "wv1l1-q01",
+      "difficulty": "easy",
+      "question": "pipe (`|`) আসলে কী করে?",
+      "options": [
+        "একটা temporary ফাইলে output লিখে, পরের কমান্ড সেটা পড়ে",
+        "বাঁ পাশের কমান্ডের stdout সরাসরি ডান পাশের কমান্ডের stdin-এ পাঠায়, RAM-buffer দিয়ে",
+        "দুটো কমান্ড একসাথে, সমান্তরালভাবে চালায়",
+        "শুধু error message জোড়া লাগায়"
+      ],
+      "answerIndex": 1,
+      "explanation": "pipe কার্নেলে একটা RAM buffer বানায় — বাঁ পাশের stdout সরাসরি সেখানে যায়, ডান পাশের stdin সেখান থেকে পড়ে। ডিস্কে কিছু লেখা হয় না।"
+    },
+    {
+      "id": "wv1l1-q02",
+      "difficulty": "easy",
+      "question": "stdin, stdout, stderr-এর ফাইল-নম্বর (fd) যথাক্রমে কত?",
+      "options": ["1, 2, 3", "0, 1, 2", "0, 1, 0", "1, 0, 2"],
+      "answerIndex": 1,
+      "explanation": "stdin = 0, stdout = 1, stderr = 2 — এই নম্বরগুলোই redirection (2>, 1>&2 ইত্যাদি) লেখার সময় কাজে লাগে।"
+    },
+    {
+      "id": "wv1l1-q03",
+      "difficulty": "easy",
+      "question": "grep-এ case-insensitive খোঁজার flag কোনটা?",
+      "options": ["-c", "-v", "-i", "-w"],
+      "answerIndex": 2,
+      "explanation": "-i দিলে বড়/ছোট হাতের অক্ষরের তফাত উপেক্ষা করা হয় — ERROR/Error/error সবই মিলবে।"
+    },
+    {
+      "id": "wv1l1-q04",
+      "difficulty": "easy",
+      "question": "grep-এ যেসব লাইনে pattern **মেলে না**, শুধু সেগুলো দেখাতে কোন flag?",
+      "options": ["-v", "-i", "-c", "-n"],
+      "answerIndex": 0,
+      "explanation": "-v = invert match — উল্টো ফিল্টার, যা মেলে না তা দেখায়।"
+    },
+    {
+      "id": "wv1l1-q05",
+      "difficulty": "easy",
+      "question": "grep \"active\" employees.csv চালালে \"inactive\" শব্দ থাকা লাইনও দেখাবে কেন?",
+      "options": [
+        "grep-এর bug",
+        "\"active\" শব্দটা \"inactive\"-এর ভেতরেও substring হিসেবে আছে — -w না দিলে এটাও ধরা পড়ে",
+        "grep সবসময় case-insensitive",
+        "csv ফাইলে grep কাজ করে না"
+      ],
+      "answerIndex": 1,
+      "explanation": "-w (whole word) না দিলে grep শুধু substring খোঁজে — \"active\" যেখানেই থাকুক (এমনকি অন্য শব্দের ভেতরেও), মিলে যায়।"
+    },
+    {
+      "id": "wv1l1-q06",
+      "difficulty": "easy",
+      "question": "একটা folder-এর ভেতরের সব ফাইলে (সাব-ফোল্ডারসহ) খুঁজতে grep-এর কোন flag লাগবে?",
+      "options": ["-c", "-r", "-v", "-E"],
+      "answerIndex": 1,
+      "explanation": "-r (recursive) ছাড়া grep-কে সরাসরি একটা directory দিলে সে বলে দেয় \"Is a directory\", পড়তে পারে না।"
+    },
+    {
+      "id": "wv1l1-q07",
+      "difficulty": "medium",
+      "question": "grep -A 2 -B 3 \"CRITICAL\" app.log — এই কমান্ড কী দেখাবে?",
+      "options": [
+        "শুধু CRITICAL শব্দ থাকা লাইনগুলো",
+        "CRITICAL লাইনের আগের ৩ আর পরের ২ লাইনসহ, পুরো context",
+        "প্রথম ৩টা আর শেষ ২টা লাইন",
+        "শুধু ২টা CRITICAL লাইন"
+      ],
+      "answerIndex": 1,
+      "explanation": "-B 3 = matched লাইনের আগের ৩ লাইন, -A 2 = পরের ২ লাইন — একসাথে দিলে দুই দিকেরই context দেখায়।"
+    },
+    {
+      "id": "wv1l1-q08",
+      "difficulty": "medium",
+      "question": "sort | uniq -c | sort -rn — এখানে প্রথম sort-টা বাদ দিলে কী সমস্যা হবে?",
+      "options": [
+        "কিছুই বদলাবে না, একই ফলাফল",
+        "uniq -c ভুল গণনা দেবে, কারণ uniq শুধু পাশাপাশি (adjacent) ডুপ্লিকেট ধরে",
+        "কমান্ডটাই error দেবে",
+        "sort -rn কাজ করবে না"
+      ],
+      "answerIndex": 1,
+      "explanation": "uniq শুধু টানা পাশাপাশি থাকা ডুপ্লিকেট মেলায় — এলোমেলো ক্রমে একই মান ছড়িয়ে থাকলে আলাদা আলাদা গোনা হয়ে যাবে। তাই uniq-এর আগে sort বাধ্যতামূলক।"
+    },
+    {
+      "id": "wv1l1-q09",
+      "difficulty": "medium",
+      "question": "cat error.log | ls — এই কমান্ড আসলে কী করবে?",
+      "options": [
+        "error.log-এর কন্টেন্ট অনুযায়ী ফাইল লিস্ট ফিল্টার করবে",
+        "ls স্বাভাবিকভাবেই চলবে, cat-এর piped ডেটা সম্পূর্ণ উপেক্ষিত হবে",
+        "error দেবে কারণ pipe ভুল ব্যবহার হয়েছে",
+        "error.log ফাইলটা মুছে যাবে"
+      ],
+      "answerIndex": 1,
+      "explanation": "ls stdin থেকে input পড়েই না — সে argument হিসেবে input নেয়। pipe দিয়ে যা পাঠানো হয় সেটা ls ব্যবহারই করে না, তাই সাধারণ ls-ই চলবে।"
+    },
+    {
+      "id": "wv1l1-q10",
+      "difficulty": "medium",
+      "question": "একটা pipeline চলার সময় stderr কোথায় যায়?",
+      "options": [
+        "pipe দিয়ে পরের কমান্ডের stdin-এ",
+        "সরাসরি স্ক্রিনে (বা redirect করলে সেখানে) — pipe দিয়ে যায় না",
+        "স্বয়ংক্রিয়ভাবে /dev/null-এ",
+        "stdout-এর সাথে মিশে যায়"
+      ],
+      "answerIndex": 1,
+      "explanation": "pipe শুধু stdout-কে stdin-এ জোড়ে। stderr আলাদা স্ট্রিম — pipe-এর প্রভাব তার উপর পড়ে না, যদি না আলাদাভাবে redirect করা হয় (2>&1)।"
+    },
+    {
+      "id": "wv1l1-q11",
+      "difficulty": "medium",
+      "question": "grep -E \"ERROR|WARN\" app.log — এখানে -E না দিলে কী হতো?",
+      "options": [
+        "একই ফলাফল, কোনো পার্থক্য নেই",
+        "| চিহ্নটা alternation না বুঝে literal pipe character হিসেবে খোঁজা হতো",
+        "grep কমান্ডটাই চলত না",
+        "-E ছাড়া grep case-insensitive হয়ে যেত"
+      ],
+      "answerIndex": 1,
+      "explanation": "সাধারণ (basic) regex মোডে | বিশেষ অর্থ পায় না — -E (extended) দিলেই alternation হিসেবে কাজ করে।"
+    },
+    {
+      "id": "wv1l1-q12",
+      "difficulty": "medium",
+      "question": "grep pattern missing_file | wc -l চালালে (missing_file আসলে নেই), এই pipeline-এর $? (exit code) ডিফল্টভাবে কী দেখাবে?",
+      "options": [
+        "grep ব্যর্থ হয়েছে বলে non-zero",
+        "wc সফল হয়েছে বলে ০ (সফল) — ডিফল্টে শুধু শেষ কমান্ডের exit code ধরা হয়",
+        "সবসময় ১",
+        "bash সরাসরি error থামিয়ে দেবে"
+      ],
+      "answerIndex": 1,
+      "explanation": "bash ডিফল্টে pipeline-এর শুধু শেষ কমান্ডের exit code রাখে $?-এ। grep ব্যর্থ হলেও wc যদি সফল হয়, $?  ০-ই দেখাবে — এই ফাঁদ থেকে বাঁচতে pipefail লাগে।"
+    },
+    {
+      "id": "wv1l1-q13",
+      "difficulty": "hard",
+      "question": "grep \"ERROR\" app.log | tee errors.txt | wc -l চালানোর পর কী কী ঘটবে?",
+      "options": [
+        "শুধু errors.txt বানাবে, স্ক্রিনে গণনা দেখাবে না",
+        "শুধু গণনা দেখাবে, errors.txt বানাবে না",
+        "errors.txt-তে ERROR-এর লাইনগুলো সেভ হবে, আর স্ক্রিনে তাদের সংখ্যা (wc -l) দেখাবে",
+        "grep-এর output দুইবার প্রিন্ট হবে স্ক্রিনে"
+      ],
+      "answerIndex": 2,
+      "explanation": "tee grep-এর output-কে দুই কপি করে — একটা errors.txt ফাইলে সেভ হয়, আরেকটা wc -l-এ চলে যায় যেটা লাইন গুনে দেখায়।"
+    },
+    {
+      "id": "wv1l1-q14",
+      "difficulty": "hard",
+      "question": "set -o pipefail script-এ যোগ করার সুবিধা কী?",
+      "options": [
+        "script দ্রুত চলে",
+        "pipeline-এর যেকোনো ধাপ ব্যর্থ হলে গোটা pipeline-কে ব্যর্থ ধরা হয়, শুধু শেষ কমান্ড না",
+        "grep-এর ফলাফল স্বয়ংক্রিয়ভাবে ফাইলে সেভ হয়",
+        "stderr বন্ধ হয়ে যায়"
+      ],
+      "answerIndex": 1,
+      "explanation": "ডিফল্টে শুধু pipeline-এর শেষ কমান্ডের exit code গোনা হয় — pipefail এই আচরণ বদলে দেয়, মাঝের কোনো কমান্ড ব্যর্থ হলেও পুরো pipeline-কে ব্যর্থ ধরে। script-এ এটা defensive practice।"
+    },
+    {
+      "id": "wv1l1-q15",
+      "difficulty": "hard",
+      "question": "grep আর egrep-এর মধ্যে বাস্তবিক পার্থক্য কী?",
+      "options": [
+        "egrep অনেক পুরনো এবং আধুনিক সিস্টেমে কাজ করে না",
+        "egrep আসলে grep -E-এরই shortcut — extended regex (ERE) মোডে চালায়, আধুনিক ব্যবহারে grep -E লেখাই standard",
+        "egrep শুধু English টেক্সটে কাজ করে",
+        "egrep case-insensitive, grep case-sensitive"
+      ],
+      "answerIndex": 1,
+      "explanation": "egrep = grep -E। আধুনিক distro-তে egrep deprecated হিসেবে চিহ্নিত — grep -E লেখাই এখনকার standard practice।"
+    }
+  ]
+}

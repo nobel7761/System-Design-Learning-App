@@ -1,0 +1,460 @@
+{
+  "lessonId": "wv1l9",
+  "title": "LAB EXAM: Log Analysis with awk and grep",
+  "passPercent": 95,
+  "intro": "Poridhi.io-র সার্ভার access log — grep দিয়ে দ্রুত ফিল্টার, awk দিয়ে frequency table, error rate, আর গড় response time বের করা। প্রথম চেষ্টায় সঠিক হলেই পুরো নম্বর।",
+  "targets": [
+    {
+      "path": "loglab",
+      "type": "dir"
+    },
+    {
+      "path": "loglab/access.log",
+      "type": "file"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t01",
+      "points": 2,
+      "section": {
+        "title": "🏗️ পর্ব ১: access log বানাও",
+        "note": "৪টা IP, ৫টা endpoint, মিশ্র status code — বাস্তব ট্রাফিক লগের মতো ২০ লাইন।"
+      },
+      "prompt": "loglab ফোল্ডার বানাও।",
+      "check": {
+        "require": ["mkdir"],
+        "paths": [
+          {
+            "path": "loglab",
+            "type": "dir"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t02",
+      "points": 2,
+      "prompt": "access.log বানাও, প্রথম লাইন: 192.168.1.10 GET /home 200 45ms",
+      "check": {
+        "require": ["echo", ">"],
+        "paths": [
+          {
+            "path": "loglab/access.log",
+            "type": "file",
+            "content": "192.168.1.10 GET /home 200 45ms"
+          }
+        ],
+        "forbid": [">>"]
+      }
+    },
+    {
+      "id": "t03",
+      "points": 1,
+      "prompt": "যোগ করো: 192.168.1.11 GET /api/users 200 120ms",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "loglab/access.log",
+            "type": "file",
+            "content": "192.168.1.10 GET /home 200 45ms\n192.168.1.11 GET /api/users 200 120ms"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t04",
+      "points": 1,
+      "prompt": "যোগ করো: 192.168.1.10 POST /login 200 80ms",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "loglab/access.log",
+            "type": "file",
+            "content": "192.168.1.10 GET /home 200 45ms\n192.168.1.11 GET /api/users 200 120ms\n192.168.1.10 POST /login 200 80ms"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t05",
+      "points": 1,
+      "prompt": "যোগ করো: 192.168.1.12 GET /home 200 50ms",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "loglab/access.log",
+            "type": "file",
+            "content": "192.168.1.10 GET /home 200 45ms\n192.168.1.11 GET /api/users 200 120ms\n192.168.1.10 POST /login 200 80ms\n192.168.1.12 GET /home 200 50ms"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t06",
+      "points": 1,
+      "prompt": "যোগ করো: 192.168.1.11 GET /api/orders 500 200ms",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "loglab/access.log",
+            "type": "file",
+            "content": "192.168.1.10 GET /home 200 45ms\n192.168.1.11 GET /api/users 200 120ms\n192.168.1.10 POST /login 200 80ms\n192.168.1.12 GET /home 200 50ms\n192.168.1.11 GET /api/orders 500 200ms"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t07",
+      "points": 1,
+      "prompt": "যোগ করো: 192.168.1.13 GET /about 404 30ms",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "loglab/access.log",
+            "type": "file",
+            "content": "192.168.1.10 GET /home 200 45ms\n192.168.1.11 GET /api/users 200 120ms\n192.168.1.10 POST /login 200 80ms\n192.168.1.12 GET /home 200 50ms\n192.168.1.11 GET /api/orders 500 200ms\n192.168.1.13 GET /about 404 30ms"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t08",
+      "points": 1,
+      "prompt": "যোগ করো: 192.168.1.10 GET /api/users 200 90ms",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "loglab/access.log",
+            "type": "file",
+            "content": "192.168.1.10 GET /home 200 45ms\n192.168.1.11 GET /api/users 200 120ms\n192.168.1.10 POST /login 200 80ms\n192.168.1.12 GET /home 200 50ms\n192.168.1.11 GET /api/orders 500 200ms\n192.168.1.13 GET /about 404 30ms\n192.168.1.10 GET /api/users 200 90ms"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t09",
+      "points": 1,
+      "prompt": "যোগ করো: 192.168.1.12 POST /checkout 500 300ms",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "loglab/access.log",
+            "type": "file",
+            "content": "192.168.1.10 GET /home 200 45ms\n192.168.1.11 GET /api/users 200 120ms\n192.168.1.10 POST /login 200 80ms\n192.168.1.12 GET /home 200 50ms\n192.168.1.11 GET /api/orders 500 200ms\n192.168.1.13 GET /about 404 30ms\n192.168.1.10 GET /api/users 200 90ms\n192.168.1.12 POST /checkout 500 300ms"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t10",
+      "points": 1,
+      "prompt": "যোগ করো: 192.168.1.11 GET /home 200 55ms",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "loglab/access.log",
+            "type": "file",
+            "content": "192.168.1.10 GET /home 200 45ms\n192.168.1.11 GET /api/users 200 120ms\n192.168.1.10 POST /login 200 80ms\n192.168.1.12 GET /home 200 50ms\n192.168.1.11 GET /api/orders 500 200ms\n192.168.1.13 GET /about 404 30ms\n192.168.1.10 GET /api/users 200 90ms\n192.168.1.12 POST /checkout 500 300ms\n192.168.1.11 GET /home 200 55ms"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t11",
+      "points": 1,
+      "prompt": "যোগ করো: 192.168.1.10 GET /api/orders 200 110ms",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "loglab/access.log",
+            "type": "file",
+            "content": "192.168.1.10 GET /home 200 45ms\n192.168.1.11 GET /api/users 200 120ms\n192.168.1.10 POST /login 200 80ms\n192.168.1.12 GET /home 200 50ms\n192.168.1.11 GET /api/orders 500 200ms\n192.168.1.13 GET /about 404 30ms\n192.168.1.10 GET /api/users 200 90ms\n192.168.1.12 POST /checkout 500 300ms\n192.168.1.11 GET /home 200 55ms\n192.168.1.10 GET /api/orders 200 110ms"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t12",
+      "points": 1,
+      "prompt": "যোগ করো: 192.168.1.13 POST /login 401 40ms",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "loglab/access.log",
+            "type": "file",
+            "content": "192.168.1.10 GET /home 200 45ms\n192.168.1.11 GET /api/users 200 120ms\n192.168.1.10 POST /login 200 80ms\n192.168.1.12 GET /home 200 50ms\n192.168.1.11 GET /api/orders 500 200ms\n192.168.1.13 GET /about 404 30ms\n192.168.1.10 GET /api/users 200 90ms\n192.168.1.12 POST /checkout 500 300ms\n192.168.1.11 GET /home 200 55ms\n192.168.1.10 GET /api/orders 200 110ms\n192.168.1.13 POST /login 401 40ms"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t13",
+      "points": 1,
+      "prompt": "যোগ করো: 192.168.1.12 GET /api/users 200 95ms",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "loglab/access.log",
+            "type": "file",
+            "content": "192.168.1.10 GET /home 200 45ms\n192.168.1.11 GET /api/users 200 120ms\n192.168.1.10 POST /login 200 80ms\n192.168.1.12 GET /home 200 50ms\n192.168.1.11 GET /api/orders 500 200ms\n192.168.1.13 GET /about 404 30ms\n192.168.1.10 GET /api/users 200 90ms\n192.168.1.12 POST /checkout 500 300ms\n192.168.1.11 GET /home 200 55ms\n192.168.1.10 GET /api/orders 200 110ms\n192.168.1.13 POST /login 401 40ms\n192.168.1.12 GET /api/users 200 95ms"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t14",
+      "points": 1,
+      "prompt": "যোগ করো: 192.168.1.11 GET /checkout 500 250ms",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "loglab/access.log",
+            "type": "file",
+            "content": "192.168.1.10 GET /home 200 45ms\n192.168.1.11 GET /api/users 200 120ms\n192.168.1.10 POST /login 200 80ms\n192.168.1.12 GET /home 200 50ms\n192.168.1.11 GET /api/orders 500 200ms\n192.168.1.13 GET /about 404 30ms\n192.168.1.10 GET /api/users 200 90ms\n192.168.1.12 POST /checkout 500 300ms\n192.168.1.11 GET /home 200 55ms\n192.168.1.10 GET /api/orders 200 110ms\n192.168.1.13 POST /login 401 40ms\n192.168.1.12 GET /api/users 200 95ms\n192.168.1.11 GET /checkout 500 250ms"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t15",
+      "points": 1,
+      "prompt": "যোগ করো: 192.168.1.10 GET /home 200 48ms",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "loglab/access.log",
+            "type": "file",
+            "content": "192.168.1.10 GET /home 200 45ms\n192.168.1.11 GET /api/users 200 120ms\n192.168.1.10 POST /login 200 80ms\n192.168.1.12 GET /home 200 50ms\n192.168.1.11 GET /api/orders 500 200ms\n192.168.1.13 GET /about 404 30ms\n192.168.1.10 GET /api/users 200 90ms\n192.168.1.12 POST /checkout 500 300ms\n192.168.1.11 GET /home 200 55ms\n192.168.1.10 GET /api/orders 200 110ms\n192.168.1.13 POST /login 401 40ms\n192.168.1.12 GET /api/users 200 95ms\n192.168.1.11 GET /checkout 500 250ms\n192.168.1.10 GET /home 200 48ms"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t16",
+      "points": 1,
+      "prompt": "যোগ করো: 192.168.1.13 GET /api/orders 200 130ms",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "loglab/access.log",
+            "type": "file",
+            "content": "192.168.1.10 GET /home 200 45ms\n192.168.1.11 GET /api/users 200 120ms\n192.168.1.10 POST /login 200 80ms\n192.168.1.12 GET /home 200 50ms\n192.168.1.11 GET /api/orders 500 200ms\n192.168.1.13 GET /about 404 30ms\n192.168.1.10 GET /api/users 200 90ms\n192.168.1.12 POST /checkout 500 300ms\n192.168.1.11 GET /home 200 55ms\n192.168.1.10 GET /api/orders 200 110ms\n192.168.1.13 POST /login 401 40ms\n192.168.1.12 GET /api/users 200 95ms\n192.168.1.11 GET /checkout 500 250ms\n192.168.1.10 GET /home 200 48ms\n192.168.1.13 GET /api/orders 200 130ms"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t17",
+      "points": 1,
+      "prompt": "যোগ করো: 192.168.1.12 GET /nonexistent 404 25ms",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "loglab/access.log",
+            "type": "file",
+            "content": "192.168.1.10 GET /home 200 45ms\n192.168.1.11 GET /api/users 200 120ms\n192.168.1.10 POST /login 200 80ms\n192.168.1.12 GET /home 200 50ms\n192.168.1.11 GET /api/orders 500 200ms\n192.168.1.13 GET /about 404 30ms\n192.168.1.10 GET /api/users 200 90ms\n192.168.1.12 POST /checkout 500 300ms\n192.168.1.11 GET /home 200 55ms\n192.168.1.10 GET /api/orders 200 110ms\n192.168.1.13 POST /login 401 40ms\n192.168.1.12 GET /api/users 200 95ms\n192.168.1.11 GET /checkout 500 250ms\n192.168.1.10 GET /home 200 48ms\n192.168.1.13 GET /api/orders 200 130ms\n192.168.1.12 GET /nonexistent 404 25ms"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t18",
+      "points": 1,
+      "prompt": "যোগ করো: 192.168.1.11 POST /login 200 70ms",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "loglab/access.log",
+            "type": "file",
+            "content": "192.168.1.10 GET /home 200 45ms\n192.168.1.11 GET /api/users 200 120ms\n192.168.1.10 POST /login 200 80ms\n192.168.1.12 GET /home 200 50ms\n192.168.1.11 GET /api/orders 500 200ms\n192.168.1.13 GET /about 404 30ms\n192.168.1.10 GET /api/users 200 90ms\n192.168.1.12 POST /checkout 500 300ms\n192.168.1.11 GET /home 200 55ms\n192.168.1.10 GET /api/orders 200 110ms\n192.168.1.13 POST /login 401 40ms\n192.168.1.12 GET /api/users 200 95ms\n192.168.1.11 GET /checkout 500 250ms\n192.168.1.10 GET /home 200 48ms\n192.168.1.13 GET /api/orders 200 130ms\n192.168.1.12 GET /nonexistent 404 25ms\n192.168.1.11 POST /login 200 70ms"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t19",
+      "points": 1,
+      "prompt": "যোগ করো: 192.168.1.10 GET /api/users 200 100ms",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "loglab/access.log",
+            "type": "file",
+            "content": "192.168.1.10 GET /home 200 45ms\n192.168.1.11 GET /api/users 200 120ms\n192.168.1.10 POST /login 200 80ms\n192.168.1.12 GET /home 200 50ms\n192.168.1.11 GET /api/orders 500 200ms\n192.168.1.13 GET /about 404 30ms\n192.168.1.10 GET /api/users 200 90ms\n192.168.1.12 POST /checkout 500 300ms\n192.168.1.11 GET /home 200 55ms\n192.168.1.10 GET /api/orders 200 110ms\n192.168.1.13 POST /login 401 40ms\n192.168.1.12 GET /api/users 200 95ms\n192.168.1.11 GET /checkout 500 250ms\n192.168.1.10 GET /home 200 48ms\n192.168.1.13 GET /api/orders 200 130ms\n192.168.1.12 GET /nonexistent 404 25ms\n192.168.1.11 POST /login 200 70ms\n192.168.1.10 GET /api/users 200 100ms"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t20",
+      "points": 1,
+      "prompt": "যোগ করো: 192.168.1.13 GET /home 200 60ms",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "loglab/access.log",
+            "type": "file",
+            "content": "192.168.1.10 GET /home 200 45ms\n192.168.1.11 GET /api/users 200 120ms\n192.168.1.10 POST /login 200 80ms\n192.168.1.12 GET /home 200 50ms\n192.168.1.11 GET /api/orders 500 200ms\n192.168.1.13 GET /about 404 30ms\n192.168.1.10 GET /api/users 200 90ms\n192.168.1.12 POST /checkout 500 300ms\n192.168.1.11 GET /home 200 55ms\n192.168.1.10 GET /api/orders 200 110ms\n192.168.1.13 POST /login 401 40ms\n192.168.1.12 GET /api/users 200 95ms\n192.168.1.11 GET /checkout 500 250ms\n192.168.1.10 GET /home 200 48ms\n192.168.1.13 GET /api/orders 200 130ms\n192.168.1.12 GET /nonexistent 404 25ms\n192.168.1.11 POST /login 200 70ms\n192.168.1.10 GET /api/users 200 100ms\n192.168.1.13 GET /home 200 60ms"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t21",
+      "points": 1,
+      "prompt": "যোগ করো (শেষ লাইন): 192.168.1.12 GET /api/orders 500 220ms",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "loglab/access.log",
+            "type": "file",
+            "content": "192.168.1.10 GET /home 200 45ms\n192.168.1.11 GET /api/users 200 120ms\n192.168.1.10 POST /login 200 80ms\n192.168.1.12 GET /home 200 50ms\n192.168.1.11 GET /api/orders 500 200ms\n192.168.1.13 GET /about 404 30ms\n192.168.1.10 GET /api/users 200 90ms\n192.168.1.12 POST /checkout 500 300ms\n192.168.1.11 GET /home 200 55ms\n192.168.1.10 GET /api/orders 200 110ms\n192.168.1.13 POST /login 401 40ms\n192.168.1.12 GET /api/users 200 95ms\n192.168.1.11 GET /checkout 500 250ms\n192.168.1.10 GET /home 200 48ms\n192.168.1.13 GET /api/orders 200 130ms\n192.168.1.12 GET /nonexistent 404 25ms\n192.168.1.11 POST /login 200 70ms\n192.168.1.10 GET /api/users 200 100ms\n192.168.1.13 GET /home 200 60ms\n192.168.1.12 GET /api/orders 500 220ms"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t22",
+      "points": 5,
+      "section": {
+        "title": "🔍 পর্ব ২: grep দিয়ে দ্রুত ফিল্টার",
+        "note": "status code আর pattern দিয়ে প্রাথমিক অনুসন্ধান — aggregation-এর আগে।"
+      },
+      "prompt": "যেসব লাইনে status 500 (server error), সেগুলো বের করো।",
+      "check": {
+        "require": ["grep"],
+        "ref": "grep \" 500 \" loglab/access.log"
+      }
+    },
+    {
+      "id": "t23",
+      "points": 3,
+      "prompt": "status 500-এর মোট লাইন সংখ্যাটা বের করো (লাইন না দেখিয়ে)।",
+      "check": {
+        "require": ["grep", "-c"],
+        "ref": "grep -c \" 500 \" loglab/access.log"
+      }
+    },
+    {
+      "id": "t24",
+      "points": 5,
+      "prompt": "status 200 (সফল রিকোয়েস্ট) ছাড়া বাকি সব লাইন বের করো (invert match দিয়ে)।",
+      "check": {
+        "require": ["grep", "-v"],
+        "ref": "grep -v \" 200 \" loglab/access.log"
+      }
+    },
+    {
+      "id": "t25",
+      "points": 4,
+      "prompt": "মোট কয়টা লাইনে 4xx-জাতীয় (400-499) status code আছে, সেই সংখ্যাটা বের করো (extended regex দিয়ে)।",
+      "check": {
+        "require": ["grep", "-c", "-E"],
+        "ref": "grep -cE \" 4[0-9]{2} \" loglab/access.log"
+      },
+      "hints": [
+        "grep -cE \" 4[0-9]{2} \" loglab/access.log — [0-9]{2} মানে ঠিক ২টা সংখ্যা"
+      ]
+    },
+    {
+      "id": "t26",
+      "points": 7,
+      "section": {
+        "title": "🧮 পর্ব ৩: awk frequency table — endpoint আর client",
+        "note": "কোন endpoint সবচেয়ে বেশি হিট হচ্ছে, কোন client সবচেয়ে বেশি রিকোয়েস্ট পাঠাচ্ছে — associative array দিয়ে।"
+      },
+      "prompt": "প্রতিটা endpoint (৩য় কলাম) কতবার এসেছে, সেই frequency table বানাও।",
+      "check": {
+        "require": ["awk", "END"],
+        "ref": "awk '{count[$3]++} END {for (e in count) print e, count[e]}' loglab/access.log"
+      }
+    },
+    {
+      "id": "t27",
+      "points": 9,
+      "prompt": "প্রতিটা client (IP, ১ম কলাম) কতবার রিকোয়েস্ট পাঠিয়েছে তার count বের করে, সবচেয়ে বেশি রিকোয়েস্ট পাঠানো client আগে আসুক এভাবে সাজাও (count আগে প্রিন্ট করে, তারপর sort করে)।",
+      "check": {
+        "require": ["awk", "END", "sort", "-rn"],
+        "ref": "awk '{count[$1]++} END {for (ip in count) print count[ip], ip}' loglab/access.log | sort -rn"
+      },
+      "hints": [
+        "awk '{count[$1]++} END {for (ip in count) print count[ip], ip}' loglab/access.log | sort -rn — count আগে থাকায় sort -n সংখ্যা দিয়েই সাজাবে"
+      ]
+    },
+    {
+      "id": "t28",
+      "points": 13,
+      "section": {
+        "title": "🚨 পর্ব ৪: error rate — কোন endpoint সবচেয়ে বেশি ভাঙছে",
+        "note": "শুধু status 500-এর লাইন ফিল্টার করে, endpoint অনুযায়ী গোনা।"
+      },
+      "prompt": "শুধু status 500 (server error)-এর লাইনগুলো থেকে, কোন endpoint-এ কতবার এই error হয়েছে সেই count table বানাও।",
+      "check": {
+        "require": ["awk", "END"],
+        "ref": "awk '$4 == 500 {count[$3]++} END {for (e in count) print e, count[e]}' loglab/access.log"
+      },
+      "hints": [
+        "awk '$4 == 500 {count[$3]++} END {for (e in count) print e, count[e]}' loglab/access.log"
+      ]
+    },
+    {
+      "id": "t29",
+      "points": 17,
+      "section": {
+        "title": "⏱️ পর্ব ৫: প্রতিটা endpoint-এর গড় response time",
+        "note": "সবচেয়ে কঠিন ধাপ — 'ms' সাফিক্স সরিয়ে (gsub) সংখ্যায় রূপান্তর, তারপর দুটো array দিয়ে sum আর count।"
+      },
+      "prompt": "প্রতিটা endpoint-এর response time-এর 'ms' সাফিক্সটা সরিয়ে ফেলে, প্রতিটা endpoint-এর গড় (average) response time বের করো, ২ দশমিক ঘর পর্যন্ত।",
+      "check": {
+        "require": ["awk", "gsub", "END", "printf"],
+        "ref": "awk '{gsub(/ms/, \"\", $5); sum[$3] += $5; count[$3]++} END {for (e in sum) printf \"%s %.2f\", e, sum[e]/count[e]}' loglab/access.log"
+      },
+      "hints": [
+        "awk '{gsub(/ms/, \"\", $5); sum[$3] += $5; count[$3]++} END {for (e in sum) printf \"%s %.2f\", e, sum[e]/count[e]}' loglab/access.log",
+        "gsub(/ms/, \"\", $5) — 5ম কলাম থেকে 'ms' টেক্সটটা মুছে ফেলে সংখ্যা হিসেবে ব্যবহারযোগ্য করে"
+      ]
+    },
+    {
+      "id": "t30",
+      "points": 7,
+      "section": {
+        "title": "📋 পর্ব ৬: রিপোর্ট সেভ করা",
+        "note": "tee দিয়ে endpoint frequency table-টা একসাথে স্ক্রিনেও দেখাও, ফাইলেও সেভ করো।"
+      },
+      "prompt": "endpoint frequency table-টা আবার বানাও, কিন্তু এবার একই সাথে loglab/report.txt ফাইলেও সেভ করো (tee দিয়ে, pipe না ভেঙে)।",
+      "check": {
+        "require": ["awk", "tee"],
+        "ref": "awk '{count[$3]++} END {for (e in count) print e, count[e]}' loglab/access.log | tee loglab/report.txt"
+      }
+    },
+    {
+      "id": "t31",
+      "points": 7,
+      "prompt": "report.txt-এ সত্যিই ডেটা সেভ হয়েছে কিনা, cat দিয়ে যাচাই করো।",
+      "check": {
+        "require": ["cat"],
+        "ref": "cat loglab/report.txt"
+      }
+    }
+  ]
+}

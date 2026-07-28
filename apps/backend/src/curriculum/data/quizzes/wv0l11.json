@@ -1,0 +1,202 @@
+{
+  "lessonId": "wv0l11",
+  "passPercent": 95,
+  "sample": { "easy": 6, "medium": 7, "hard": 4 },
+  "questions": [
+    {
+      "id": "wv0l11-q01",
+      "difficulty": "easy",
+      "question": "uptime কমান্ডের 'load average'-এর তিনটা সংখ্যা কী বোঝায়?",
+      "options": [
+        "গত ১, ৫, ১৫ মিনিটের গড় সিস্টেম-ব্যস্ততা",
+        "মোট RAM, ব্যবহৃত RAM, free RAM",
+        "তিনটা আলাদা CPU-র তথ্য",
+        "boot হওয়ার পর কতবার restart হয়েছে"
+      ],
+      "answerIndex": 0,
+      "explanation": "তিনটা সংখ্যা যথাক্রমে গত ১ মিনিট, ৫ মিনিট, আর ১৫ মিনিটের গড় load — সংখ্যা বাড়তে থাকলে সিস্টেম ক্রমশ ব্যস্ত হচ্ছে বোঝায়।"
+    },
+    {
+      "id": "wv0l11-q02",
+      "difficulty": "easy",
+      "question": "free -m কমান্ড কী দেখায়?",
+      "options": [
+        "ডিস্ক স্পেস",
+        "RAM-এর ব্যবহার (megabyte-এ) — total, used, free, available",
+        "CPU-র তাপমাত্রা",
+        "নেটওয়ার্ক bandwidth"
+      ],
+      "answerIndex": 1,
+      "explanation": "free -m মেমোরির ব্যবহার দেখায় — কত মোট, কত ব্যবহৃত, কত ফাঁকা, আর কত 'available' (দরকার হলে ব্যবহারযোগ্য)।"
+    },
+    {
+      "id": "wv0l11-q03",
+      "difficulty": "easy",
+      "question": "mpstat -P ALL কমান্ড কী দেখায়?",
+      "options": [
+        "প্রতিটা CPU core আলাদা করে কতটা ব্যস্ত",
+        "সব process-এর তালিকা",
+        "ডিস্কের ব্যবহার",
+        "সব user-এর তালিকা"
+      ],
+      "answerIndex": 0,
+      "explanation": "-P ALL দিলে প্রতিটা core-এর %usr, %sys, %idle ইত্যাদি আলাদা আলাদা দেখায় — কোন core সবচেয়ে ব্যস্ত সেটা বোঝা যায়।"
+    },
+    {
+      "id": "wv0l11-q04",
+      "difficulty": "easy",
+      "question": "iostat -xz-এ %util কী বোঝায়?",
+      "options": [
+        "ডিস্কের ফাঁকা জায়গার শতাংশ",
+        "ডিস্ক কতটা সময় ব্যস্ত ছিল (I/O করতে) তার শতাংশ",
+        "CPU ব্যবহারের শতাংশ",
+        "RAM ব্যবহারের শতাংশ"
+      ],
+      "answerIndex": 1,
+      "explanation": "%util দেখায় ডিভাইসটা কতটা সময় সক্রিয়ভাবে I/O request প্রসেস করছিল — ১০০% মানে ডিস্ক সবসময় ব্যস্ত, বাধা (bottleneck) হতে পারে।"
+    },
+    {
+      "id": "wv0l11-q05",
+      "difficulty": "easy",
+      "question": "dmesg কমান্ড কী দেখায়?",
+      "options": [
+        "user-দের login history",
+        "kernel-এর নিজস্ব message log — হার্ডওয়্যার/OOM-এর মতো গুরুতর ঘটনা",
+        "network configuration",
+        "installed package-এর তালিকা"
+      ],
+      "answerIndex": 1,
+      "explanation": "dmesg kernel ring buffer থেকে বার্তা দেখায় — hardware detection, driver, আর OOM killer-এর মতো ঘটনা এখানে লগ হয়।"
+    },
+    {
+      "id": "wv0l11-q06",
+      "difficulty": "easy",
+      "question": "stress-ng টুলটার কাজ কী?",
+      "options": [
+        "সার্ভারের security scan করা",
+        "ইচ্ছাকৃতভাবে CPU/মেমোরি/ডিস্ক/নেটওয়ার্কে চাপ তৈরি করা, testing/শেখার জন্য",
+        "নতুন user বানানো",
+        "log ফাইল rotate করা"
+      ],
+      "answerIndex": 1,
+      "explanation": "stress-ng কন্ট্রোলড উপায়ে সিস্টেমে চাপ তৈরি করে, যাতে monitoring টুলগুলোর আচরণ safe environment-এ পর্যবেক্ষণ করা যায়।"
+    },
+    {
+      "id": "wv0l11-q07",
+      "difficulty": "medium",
+      "question": "OOM (Out Of Memory) Killer কী করে?",
+      "options": [
+        "নতুন RAM কিনতে বলে",
+        "মেমোরি সম্পূর্ণ শেষ হয়ে যাওয়ার আগে kernel নিজে থেকে একটা (বা একাধিক) process বেছে বন্ধ করে দেয়, যাতে পুরো সিস্টেম crash না করে",
+        "ডিস্ক থেকে ফাইল মুছে RAM খালি করে",
+        "শুধু root-এর process বন্ধ করে"
+      ],
+      "answerIndex": 1,
+      "explanation": "RAM পুরোপুরি শেষ হয়ে গেলে পুরো সিস্টেম আটকে যেতে পারে — OOM Killer একটা 'সবচেয়ে খারাপ' process বেছে জোর করে বন্ধ করে সিস্টেমকে বাঁচায়।"
+    },
+    {
+      "id": "wv0l11-q08",
+      "difficulty": "medium",
+      "question": "mpstat-এ %usr অনেক বেশি (৯৮%+) আর %iowait প্রায় ০ দেখলে কী বোঝায়?",
+      "options": [
+        "ডিস্ক bottleneck",
+        "CPU-বাউন্ড workload — প্রসেসগুলো গণনায় (computation) ব্যস্ত, ডিস্কের জন্য অপেক্ষা করছে না",
+        "নেটওয়ার্ক সমস্যা",
+        "মেমোরি সমস্যা"
+      ],
+      "answerIndex": 1,
+      "explanation": "%usr বেশি মানে CPU গণনায় ব্যস্ত; %iowait প্রায় শূন্য মানে ডিস্কের জন্য অপেক্ষা করছে না — এটা ক্লাসিক CPU-bound সিগনেচার।"
+    },
+    {
+      "id": "wv0l11-q09",
+      "difficulty": "medium",
+      "question": "iostat-এ %iowait অনেক বেশি (৩৫%+) দেখলে সাধারণত কী বোঝায়?",
+      "options": [
+        "CPU খুব দ্রুত কাজ করছে",
+        "CPU disk I/O শেষ হওয়ার অপেক্ষায় অলস বসে আছে — disk bottleneck-এর লক্ষণ",
+        "মেমোরি ফুরিয়ে গেছে",
+        "network latency বেশি"
+      ],
+      "answerIndex": 1,
+      "explanation": "%iowait মানে CPU-র সময়, যেটা disk I/O সম্পূর্ণ হওয়ার অপেক্ষায় নষ্ট হচ্ছে — বেশি হলে ডিস্কই বাধা হয়ে দাঁড়িয়েছে বোঝায়।"
+    },
+    {
+      "id": "wv0l11-q10",
+      "difficulty": "medium",
+      "question": "free -m-এ 'available' কলামটা 'free' থেকে আলাদা কেন?",
+      "options": [
+        "দুটো একই জিনিস, শুধু নাম আলাদা",
+        "'free' মানে সম্পূর্ণ অব্যবহৃত RAM; 'available' মানে cache/buffer থেকে মুক্ত করে বাস্তবে ব্যবহারযোগ্য RAM (cache reclaim করা যায় বলে এটা প্রায়ই free-এর চেয়ে বড়)",
+        "'available' মানে সোয়াপ স্পেস",
+        "'free' মানে RAM-এর ভবিষ্যৎ প্রয়োজন"
+      ],
+      "answerIndex": 1,
+      "explanation": "Linux ব্যবহার না হওয়া RAM-কে cache/buffer-এ কাজে লাগায় — দরকার হলে সেটা তাৎক্ষণিকভাবে ছেড়ে দেওয়া যায়, তাই 'available' আসল ব্যবহারযোগ্য পরিমাণ বোঝায়, 'free' শুধু সম্পূর্ণ untouched অংশ।"
+    },
+    {
+      "id": "wv0l11-q11",
+      "difficulty": "medium",
+      "question": "stress-ng --vm 2 --vm-bytes 95% চালানোর পর dmesg | tail-এ OOM killer-এর বার্তা দেখা — এই দুটোর সম্পর্ক কী?",
+      "options": [
+        "কোনো সম্পর্ক নেই, কাকতালীয়",
+        "৯৫% মেমোরি ভরে ফেলার এত বড় চাপ যে kernel বাধ্য হয়ে একটা process (এক্ষেত্রে stress-ng-এরই একটা worker) মেরে ফেলেছে — dmesg সেই ঘটনাই লগ করেছে",
+        "dmesg নিজেই memory ভরে ফেলেছে",
+        "stress-ng কখনো OOM ঘটাতে পারে না"
+      ],
+      "answerIndex": 1,
+      "explanation": "এত বেশি মেমোরি claim করার ফলে kernel-এর আর কোনো উপায় থাকে না — OOM Killer সক্রিয় হয়ে সবচেয়ে বেশি মেমোরি খাওয়া process-টাকেই (এখানে stress-ng-vm) বেছে বন্ধ করে দেয়।"
+    },
+    {
+      "id": "wv0l11-q12",
+      "difficulty": "hard",
+      "question": "একটা সার্ভারে load average high (৫+) কিন্তু mpstat-এ প্রতিটা core-এর %usr কম, %iowait বেশি — সমস্যাটা কোথায় খুঁজবে?",
+      "options": [
+        "CPU আপগ্রেড করতে হবে",
+        "ডিস্ক/স্টোরেজ সাবসিস্টেম — high iowait মানে process-রা CPU-তে কম্পিউট করছে না, disk I/O শেষ হওয়ার অপেক্ষায় সারিবদ্ধ, যেটাই load average বাড়াচ্ছে",
+        "network bandwidth বাড়াতে হবে",
+        "RAM কম, সেটাই সমস্যা"
+      ],
+      "answerIndex": 1,
+      "explanation": "load average process queue-র দৈর্ঘ্য মাপে (CPU-তে চলা বা I/O-র অপেক্ষায় থাকা, দুটোই গোনে) — high iowait-সহ high load একদম classic disk-bottleneck সিগনেচার, CPU-র দোষ না।"
+    },
+    {
+      "id": "wv0l11-q13",
+      "difficulty": "hard",
+      "question": "sar -n DEV-এ একটা ইন্টারফেসের rxpck/s হঠাৎ স্বাভাবিকের ১০০ গুণ বেড়ে গেছে (lo ইন্টারফেসে) — এটা bottleneck-এর ইঙ্গিত কেন হতে পারে?",
+      "options": [
+        "কোনো সমস্যা না, lo সবসময় busy",
+        "lo (loopback) হলো একই মেশিনের মধ্যে internal ট্রাফিক — অস্বাভাবিক spike মানে হয়তো কোনো টুল (যেমন iperf3 localhost test) বা কোনো misbehaving service প্রচুর internal ট্রাফিক তৈরি করছে",
+        "সবসময় external attack বোঝায়",
+        "lo ইন্টারফেস কখনো ট্রাফিক দেখায় না"
+      ],
+      "answerIndex": 1,
+      "explanation": "lo ইন্টারফেস একই মেশিনের ভেতরের প্রসেসগুলোর মধ্যে যোগাযোগ বহন করে — অস্বাভাবিক spike মানে internal কোনো heavy activity (যেমন লোকাল bandwidth-test বা misconfigured service loop) চলছে।"
+    },
+    {
+      "id": "wv0l11-q14",
+      "difficulty": "hard",
+      "question": "কেন CPU, মেমোরি, ডিস্ক, নেটওয়ার্ক — চারটাকেই আলাদা আলাদা করে চেক করা জরুরি, শুধু একটা 'overall health' নম্বর দেখলে যথেষ্ট না কেন?",
+      "options": [
+        "কারণ প্রতিটা আলাদা resource, আলাদা bottleneck তৈরি করতে পারে — একটাতে সমস্যা থাকলেও বাকিগুলো স্বাভাবিক দেখাতে পারে, তাই একসাথে সবগুলো না দেখলে root cause miss হয়ে যায়",
+        "কারণ চারটা টুল আলাদা কোম্পানি বানিয়েছে",
+        "আসলে একটা নম্বরই যথেষ্ট, বাকিটা redundant",
+        "শুধু নিয়ম মানার জন্য, বাস্তব কারণ নেই"
+      ],
+      "answerIndex": 0,
+      "explanation": "একটা সার্ভার slow হতে পারে চারটার যেকোনো একটার কারণে — CPU স্বাভাবিক থাকলেও ডিস্ক bottleneck হতে পারে। প্রতিটা আলাদা layer আলাদাভাবে যাচাই না করলে ভুল জায়গায় সমাধান খোঁজা হবে (যেমন CPU আপগ্রেড করা, যখন আসল সমস্যা ডিস্কে)।"
+    },
+    {
+      "id": "wv0l11-q15",
+      "difficulty": "hard",
+      "question": "production সার্ভারে stress-ng-এর মতো টুল চালানোর ক্ষেত্রে সবচেয়ে গুরুত্বপূর্ণ সতর্কতা কী?",
+      "options": [
+        "কোনো সতর্কতা লাগে না, নিরাপদ টুল",
+        "এটা ইচ্ছাকৃতভাবে রিসোর্স consume করে সিস্টেমকে চাপে ফেলে — production/live ট্রাফিক থাকা সার্ভারে চালালে real user-দের জন্য outage ঘটাতে পারে; তাই সবসময় staging/testing environment-এ, নিয়ন্ত্রিতভাবে চালানো উচিত",
+        "শুধু root ব্যবহার করা যাবে না",
+        "শুধু রাতে চালাতে হবে"
+      ],
+      "answerIndex": 1,
+      "explanation": "stress-ng ডিজাইন করা হয়েছে ইচ্ছাকৃত চাপ তৈরি করতে — production-এ ভুলবশত চালালে real user-দের request-এর জন্য resource না থেকে সত্যিকারের outage হতে পারে। তাই এটা সবসময় staging/test environment-এ, সচেতনভাবে ব্যবহার করা উচিত।"
+    }
+  ]
+}

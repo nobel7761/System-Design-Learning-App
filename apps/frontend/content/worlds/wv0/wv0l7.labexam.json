@@ -1,0 +1,186 @@
+{
+  "lessonId": "wv0l7",
+  "title": "LAB EXAM: Managing Sudo Access for System Administration",
+  "passPercent": 95,
+  "intro": "দুইজন — একজন সব পারে (rootuser), আরেকজন খুব সীমিত কিছু পারে (serviceop)। প্রথম চেষ্টায় সঠিক হলেই পুরো নম্বর।",
+  "targets": [],
+  "groupTargets": [{ "group": "superadmin", "users": ["rootuser"] }],
+  "tasks": [
+    {
+      "id": "t01",
+      "points": 5,
+      "section": {
+        "title": "🏗️ পর্ব ১: superadmin — পূর্ণ ক্ষমতার দল",
+        "note": "প্রথমে classification (group), তারপর সেই দলকে sudoers-এ ক্ষমতা দেওয়া — এই ক্রমটাই শেখা।"
+      },
+      "prompt": "superadmin নামে একটা group বানাও।",
+      "check": { "require": ["groupadd"], "groupsExist": ["superadmin"] }
+    },
+    {
+      "id": "t02",
+      "points": 5,
+      "prompt": "serviceop নামে একজনকে বানাও — home-সহ।",
+      "check": {
+        "require": ["useradd", "-m"],
+        "usersState": [{ "name": "serviceop", "hasHome": true }]
+      }
+    },
+    {
+      "id": "t03",
+      "points": 6,
+      "prompt": "rootuser নামে একজনকে বানাও — home-সহ, আর জন্মের সময়ই superadmin group-এর সদস্য করে দাও।",
+      "check": {
+        "require": ["useradd", "-G", "-m"],
+        "usersState": [
+          { "name": "rootuser", "hasHome": true, "inGroups": ["superadmin"] }
+        ]
+      },
+      "hints": [
+        "useradd -G superadmin -m rootuser — creation-এর সময় -G-তে -a লাগে না"
+      ]
+    },
+    {
+      "id": "t04",
+      "points": 4,
+      "prompt": "serviceop-এর জন্য একটা password সেট করো।",
+      "check": {
+        "require": ["passwd"],
+        "forbid": ["-S", "-l", "-u"],
+        "ref": "passwd serviceop"
+      }
+    },
+    {
+      "id": "t05",
+      "points": 4,
+      "prompt": "rootuser-এর জন্যও একটা password সেট করো।",
+      "check": {
+        "require": ["passwd"],
+        "forbid": ["-S", "-l", "-u"],
+        "ref": "passwd rootuser"
+      }
+    },
+    {
+      "id": "t06",
+      "points": 10,
+      "prompt": "/etc/sudoers-এর শেষে যোগ করো (মুছে না): %superadmin ALL=(ALL) ALL — বাস্তবে visudo দিয়ে করতে, এখানে সেই একই ফলাফলের কমান্ড দিয়ে।",
+      "check": {
+        "require": ["echo", "|", "tee", "-a"],
+        "paths": [
+          {
+            "path": "/etc/sudoers",
+            "type": "file",
+            "content": "root ALL=(ALL:ALL) ALL\n%sudo ALL=(ALL:ALL) ALL\n%superadmin ALL=(ALL) ALL"
+          }
+        ]
+      },
+      "hints": [
+        "echo \"%superadmin ALL=(ALL) ALL\" | sudo tee -a /etc/sudoers — -a মানে append, মুছে ফেলবে না"
+      ]
+    },
+    {
+      "id": "t07",
+      "points": 4,
+      "prompt": "/etc/sudoers-এর পুরো কন্টেন্ট দেখাও — নতুন লাইনটা যোগ হয়েছে তো?",
+      "check": { "require": ["cat"], "ref": "cat /etc/sudoers" }
+    },
+    {
+      "id": "t08",
+      "points": 5,
+      "section": {
+        "title": "🔑 পর্ব ২: rootuser-এর পূর্ণ ক্ষমতা যাচাই",
+        "note": "নিজেই rootuser হয়ে দেখো — root-only ফাইলও পড়া যাচ্ছে কিনা।"
+      },
+      "prompt": "rootuser identity-তে সুইচ করো।",
+      "check": { "require": ["su", "-"], "ref": "su - rootuser" }
+    },
+    {
+      "id": "t09",
+      "points": 6,
+      "prompt": "প্রমাণ করো rootuser-এর সত্যিই পূর্ণ sudo ক্ষমতা আছে — root-only পাসওয়ার্ড-খাতাটা খুলে দেখাও।",
+      "check": { "require": ["sudo", "cat"], "ref": "sudo cat /etc/shadow" }
+    },
+    {
+      "id": "t10",
+      "points": 3,
+      "prompt": "root-এ ফিরে এসো।",
+      "check": { "require": ["exit"] }
+    },
+    {
+      "id": "t11",
+      "points": 10,
+      "section": {
+        "title": "🎯 পর্ব ৩: serviceop — একটাই কাজ, আর কিছু না",
+        "note": "এবার আলাদা ফাইলে (sudoers.d), সংকীর্ণ একটা নিয়ম — Principle of Least Privilege-এর হাতে-কলমে রূপ।"
+      },
+      "prompt": "/etc/sudoers.d/serviceop ফাইলে লেখো: serviceop ALL=(ALL) NOPASSWD: /usr/bin/systemctl restart sshd, /usr/bin/systemctl status sshd",
+      "check": {
+        "require": ["echo", "|", "tee"],
+        "forbid": ["-a"],
+        "paths": [
+          {
+            "path": "/etc/sudoers.d/serviceop",
+            "type": "file",
+            "content": "serviceop ALL=(ALL) NOPASSWD: /usr/bin/systemctl restart sshd, /usr/bin/systemctl status sshd"
+          }
+        ]
+      },
+      "hints": [
+        "এবার নতুন ফাইল — -a লাগবে না, /etc/sudoers.d/serviceop-এ সরাসরি লেখো"
+      ]
+    },
+    {
+      "id": "t12",
+      "points": 4,
+      "prompt": "নতুন ফাইলটার কন্টেন্ট দেখে যাচাই করো।",
+      "check": { "require": ["cat"], "ref": "cat /etc/sudoers.d/serviceop" }
+    },
+    {
+      "id": "t13",
+      "points": 5,
+      "prompt": "serviceop identity-তে সুইচ করো।",
+      "check": { "require": ["su", "-"], "ref": "su - serviceop" }
+    },
+    {
+      "id": "t14",
+      "points": 5,
+      "prompt": "sshd সার্ভিসের বর্তমান অবস্থা দেখাও (sudo-সহ, যেহেতু এটাও privileged)।",
+      "check": {
+        "require": ["sudo", "systemctl", "status"],
+        "ref": "sudo systemctl status sshd"
+      }
+    },
+    {
+      "id": "t15",
+      "points": 4,
+      "prompt": "sshd-এর এই মুহূর্তের PID দেখাও (sudo লাগবে না, এটা privileged না)।",
+      "check": { "require": ["pidof"], "ref": "pidof sshd" }
+    },
+    {
+      "id": "t16",
+      "points": 6,
+      "prompt": "sshd সার্ভিসটা restart করো (sudo-সহ) — দেখো তোমার narrow অনুমতিতেই এটা কাজ করে কিনা।",
+      "check": { "require": ["sudo", "systemctl", "restart"] }
+    },
+    {
+      "id": "t17",
+      "points": 4,
+      "prompt": "আবার PID দেখাও — restart-এর পর বদলেছে কিনা প্রমাণ করো।",
+      "check": { "require": ["pidof"], "ref": "pidof sshd" }
+    },
+    {
+      "id": "t18",
+      "points": 6,
+      "prompt": "পুরো process তালিকা থেকে sshd-র লাইনটা বের করে দেখাও (pipe দিয়ে)।",
+      "check": {
+        "require": ["ps", "|", "grep"],
+        "ref": "ps -eo pid,etime,cmd | grep sshd"
+      }
+    },
+    {
+      "id": "t19",
+      "points": 4,
+      "prompt": "root-এ ফিরে এসো।",
+      "check": { "require": ["exit"] }
+    }
+  ]
+}

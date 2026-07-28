@@ -1,0 +1,467 @@
+{
+  "lessonId": "wv1l7",
+  "title": "LAB EXAM: Linux Pipes and I/O Redirection",
+  "passPercent": 95,
+  "intro": "Poridhi.io-র সার্ভার লগ নিয়ে stdout/stderr/stdin-এর real ব্যবহার — redirect, pipe chain, tee, সব একসাথে। প্রথম চেষ্টায় সঠিক হলেই পুরো নম্বর।",
+  "targets": [
+    { "path": "pipeline/data", "type": "dir" },
+    { "path": "pipeline/data/access.log", "type": "file" },
+    { "path": "pipeline/data/mixed.log", "type": "file" }
+  ],
+  "tasks": [
+    {
+      "id": "t01",
+      "points": 2,
+      "section": {
+        "title": "🏗️ পর্ব ১: sample লগ বানাও",
+        "note": "দুইটা ফাইল — একটা access log, একটা mixed-severity log।"
+      },
+      "prompt": "pipeline/data ফোল্ডার বানাও (parent সহ, দরকার হলে)।",
+      "check": {
+        "require": ["mkdir"],
+        "paths": [{ "path": "pipeline/data", "type": "dir" }]
+      }
+    },
+    {
+      "id": "t02",
+      "points": 2,
+      "prompt": "access.log বানাও, প্রথম লাইন: 192.168.1.10 GET /home 200 45ms",
+      "check": {
+        "require": ["echo", ">"],
+        "forbid": [">>"],
+        "paths": [
+          {
+            "path": "pipeline/data/access.log",
+            "type": "file",
+            "content": "192.168.1.10 GET /home 200 45ms"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t03",
+      "points": 1,
+      "prompt": "যোগ করো: 192.168.1.11 GET /api/users 200 120ms",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "pipeline/data/access.log",
+            "type": "file",
+            "content": "192.168.1.10 GET /home 200 45ms\n192.168.1.11 GET /api/users 200 120ms"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t04",
+      "points": 1,
+      "prompt": "যোগ করো: 192.168.1.10 POST /login 401 30ms",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "pipeline/data/access.log",
+            "type": "file",
+            "content": "192.168.1.10 GET /home 200 45ms\n192.168.1.11 GET /api/users 200 120ms\n192.168.1.10 POST /login 401 30ms"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t05",
+      "points": 1,
+      "prompt": "যোগ করো: 192.168.1.12 GET /home 200 50ms",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "pipeline/data/access.log",
+            "type": "file",
+            "content": "192.168.1.10 GET /home 200 45ms\n192.168.1.11 GET /api/users 200 120ms\n192.168.1.10 POST /login 401 30ms\n192.168.1.12 GET /home 200 50ms"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t06",
+      "points": 1,
+      "prompt": "যোগ করো: 192.168.1.11 GET /api/orders 500 200ms",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "pipeline/data/access.log",
+            "type": "file",
+            "content": "192.168.1.10 GET /home 200 45ms\n192.168.1.11 GET /api/users 200 120ms\n192.168.1.10 POST /login 401 30ms\n192.168.1.12 GET /home 200 50ms\n192.168.1.11 GET /api/orders 500 200ms"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t07",
+      "points": 1,
+      "prompt": "যোগ করো: 192.168.1.13 GET /about 200 40ms",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "pipeline/data/access.log",
+            "type": "file",
+            "content": "192.168.1.10 GET /home 200 45ms\n192.168.1.11 GET /api/users 200 120ms\n192.168.1.10 POST /login 401 30ms\n192.168.1.12 GET /home 200 50ms\n192.168.1.11 GET /api/orders 500 200ms\n192.168.1.13 GET /about 200 40ms"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t08",
+      "points": 1,
+      "prompt": "যোগ করো: 192.168.1.10 GET /api/users 200 90ms",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "pipeline/data/access.log",
+            "type": "file",
+            "content": "192.168.1.10 GET /home 200 45ms\n192.168.1.11 GET /api/users 200 120ms\n192.168.1.10 POST /login 401 30ms\n192.168.1.12 GET /home 200 50ms\n192.168.1.11 GET /api/orders 500 200ms\n192.168.1.13 GET /about 200 40ms\n192.168.1.10 GET /api/users 200 90ms"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t09",
+      "points": 1,
+      "prompt": "যোগ করো (শেষ লাইন): 192.168.1.12 POST /checkout 500 300ms",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "pipeline/data/access.log",
+            "type": "file",
+            "content": "192.168.1.10 GET /home 200 45ms\n192.168.1.11 GET /api/users 200 120ms\n192.168.1.10 POST /login 401 30ms\n192.168.1.12 GET /home 200 50ms\n192.168.1.11 GET /api/orders 500 200ms\n192.168.1.13 GET /about 200 40ms\n192.168.1.10 GET /api/users 200 90ms\n192.168.1.12 POST /checkout 500 300ms"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t10",
+      "points": 2,
+      "prompt": "mixed.log বানাও, প্রথম লাইন: 2024-02-01 09:00:01 INFO server started",
+      "check": {
+        "require": ["echo", ">"],
+        "forbid": [">>"],
+        "paths": [
+          {
+            "path": "pipeline/data/mixed.log",
+            "type": "file",
+            "content": "2024-02-01 09:00:01 INFO server started"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t11",
+      "points": 1,
+      "prompt": "যোগ করো: 2024-02-01 09:01:15 WARN high memory usage",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "pipeline/data/mixed.log",
+            "type": "file",
+            "content": "2024-02-01 09:00:01 INFO server started\n2024-02-01 09:01:15 WARN high memory usage"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t12",
+      "points": 1,
+      "prompt": "যোগ করো: 2024-02-01 09:02:30 ERROR database connection failed",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "pipeline/data/mixed.log",
+            "type": "file",
+            "content": "2024-02-01 09:00:01 INFO server started\n2024-02-01 09:01:15 WARN high memory usage\n2024-02-01 09:02:30 ERROR database connection failed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t13",
+      "points": 1,
+      "prompt": "যোগ করো: 2024-02-01 09:03:45 INFO request processed",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "pipeline/data/mixed.log",
+            "type": "file",
+            "content": "2024-02-01 09:00:01 INFO server started\n2024-02-01 09:01:15 WARN high memory usage\n2024-02-01 09:02:30 ERROR database connection failed\n2024-02-01 09:03:45 INFO request processed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t14",
+      "points": 1,
+      "prompt": "যোগ করো: 2024-02-01 09:04:10 ERROR timeout on upstream",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "pipeline/data/mixed.log",
+            "type": "file",
+            "content": "2024-02-01 09:00:01 INFO server started\n2024-02-01 09:01:15 WARN high memory usage\n2024-02-01 09:02:30 ERROR database connection failed\n2024-02-01 09:03:45 INFO request processed\n2024-02-01 09:04:10 ERROR timeout on upstream"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t15",
+      "points": 1,
+      "prompt": "যোগ করো: 2024-02-01 09:05:00 WARN disk space low",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "pipeline/data/mixed.log",
+            "type": "file",
+            "content": "2024-02-01 09:00:01 INFO server started\n2024-02-01 09:01:15 WARN high memory usage\n2024-02-01 09:02:30 ERROR database connection failed\n2024-02-01 09:03:45 INFO request processed\n2024-02-01 09:04:10 ERROR timeout on upstream\n2024-02-01 09:05:00 WARN disk space low"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t16",
+      "points": 1,
+      "prompt": "যোগ করো (শেষ লাইন): 2024-02-01 09:06:20 INFO request processed",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "pipeline/data/mixed.log",
+            "type": "file",
+            "content": "2024-02-01 09:00:01 INFO server started\n2024-02-01 09:01:15 WARN high memory usage\n2024-02-01 09:02:30 ERROR database connection failed\n2024-02-01 09:03:45 INFO request processed\n2024-02-01 09:04:10 ERROR timeout on upstream\n2024-02-01 09:05:00 WARN disk space low\n2024-02-01 09:06:20 INFO request processed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t17",
+      "points": 4,
+      "section": {
+        "title": "📤 পর্ব ২: output redirection (>/>>) — overwrite vs append",
+        "note": "> সবসময় ফাইলটাকে শূন্য থেকে লেখে (truncate) — একই কমান্ড দুইবার চালালেও লাইন বাড়ে না। >> যোগ করে।"
+      },
+      "prompt": "access.log থেকে যেসব লাইনে status code ঠিক 200 (মাঝে স্পেসসহ ' 200 ' — response time-এর 200ms না), সেগুলো pipeline/success.txt-এ লিখো (নতুন ফাইল)।",
+      "check": {
+        "require": ["grep", ">"],
+        "forbid": [">>"],
+        "paths": [
+          {
+            "path": "pipeline/success.txt",
+            "type": "file",
+            "content": "192.168.1.10 GET /home 200 45ms\n192.168.1.11 GET /api/users 200 120ms\n192.168.1.12 GET /home 200 50ms\n192.168.1.13 GET /about 200 40ms\n192.168.1.10 GET /api/users 200 90ms"
+          }
+        ]
+      },
+      "hints": [
+        "grep \" 200 \" pipeline/data/access.log > pipeline/success.txt — স্পেসসহ প্যাটার্ন, নাহলে 200ms-ও ধরা পড়বে"
+      ]
+    },
+    {
+      "id": "t18",
+      "points": 3,
+      "prompt": "যাচাই করো — success.txt-এ এখন কয় লাইন আছে?",
+      "check": { "require": ["wc"], "ref": "wc -l pipeline/success.txt" }
+    },
+    {
+      "id": "t19",
+      "points": 4,
+      "prompt": "ঠিক আগের redirect কমান্ডটাই আরেকবার চালাও — দেখো লাইন সংখ্যা বদলায় কিনা।",
+      "check": {
+        "require": ["grep", ">"],
+        "forbid": [">>"],
+        "paths": [
+          {
+            "path": "pipeline/success.txt",
+            "type": "file",
+            "content": "192.168.1.10 GET /home 200 45ms\n192.168.1.11 GET /api/users 200 120ms\n192.168.1.12 GET /home 200 50ms\n192.168.1.13 GET /about 200 40ms\n192.168.1.10 GET /api/users 200 90ms"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t20",
+      "points": 3,
+      "prompt": "আবার যাচাই করো — লাইন সংখ্যা কি একই আছে (৫), দ্বিগুণ হয়ে যায়নি তো?",
+      "check": { "require": ["wc"], "ref": "wc -l pipeline/success.txt" }
+    },
+    {
+      "id": "t21",
+      "points": 3,
+      "prompt": "এবার access.log থেকে status 500-এর লাইনগুলো success.txt-এর শেষে যোগ করো (মুছে না ফেলে)।",
+      "check": {
+        "require": ["grep", ">>"],
+        "paths": [
+          {
+            "path": "pipeline/success.txt",
+            "type": "file",
+            "content": "192.168.1.10 GET /home 200 45ms\n192.168.1.11 GET /api/users 200 120ms\n192.168.1.12 GET /home 200 50ms\n192.168.1.13 GET /about 200 40ms\n192.168.1.10 GET /api/users 200 90ms\n192.168.1.11 GET /api/orders 500 200ms\n192.168.1.12 POST /checkout 500 300ms"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t22",
+      "points": 3,
+      "prompt": "যাচাই করো — success.txt-এ এখন মোট কয় লাইন (আগের ৫ + নতুন ২ = ৭ হওয়ার কথা)।",
+      "check": { "require": ["wc"], "ref": "wc -l pipeline/success.txt" }
+    },
+    {
+      "id": "t23",
+      "points": 4,
+      "section": {
+        "title": "📥 পর্ব ৩: input redirection (<)",
+        "note": "< দিয়ে একটা ফাইলকে কমান্ডের stdin বানানো যায় — filename argument না দিয়েই।"
+      },
+      "prompt": "access.log-কে wc -l-এর stdin হিসেবে দিয়ে (filename argument না দিয়ে) মোট লাইন সংখ্যা বের করো।",
+      "check": {
+        "require": ["wc", "<"],
+        "ref": "wc -l < pipeline/data/access.log"
+      },
+      "hints": [
+        "wc -l < pipeline/data/access.log — output-এ filename দেখাবে না, শুধু সংখ্যা"
+      ]
+    },
+    {
+      "id": "t24",
+      "points": 4,
+      "prompt": "mixed.log-কে stdin হিসেবে দিয়ে grep দিয়ে শুধু ERROR লাইনগুলো বের করো।",
+      "check": {
+        "require": ["grep", "<"],
+        "ref": "grep ERROR < pipeline/data/mixed.log"
+      }
+    },
+    {
+      "id": "t25",
+      "points": 4,
+      "section": {
+        "title": "🚨 পর্ব ৪: stderr redirection (2>, 2>&1, /dev/null)",
+        "note": "stdout (১) আর stderr (২) — আলাদা দুইটা স্ট্রিম, আলাদাভাবে redirect করা যায়।"
+      },
+      "prompt": "pipeline/data/missing.log (যেটা নেই) cat করার চেষ্টা করো, কিন্তু error message স্ক্রিনে না দেখিয়ে pipeline/data/cat-error.txt ফাইলে জমা করো।",
+      "check": {
+        "require": ["cat", "2>"],
+        "paths": [
+          {
+            "path": "pipeline/data/cat-error.txt",
+            "type": "file",
+            "content": "cat: pipeline/data/missing.log: No such file or directory"
+          }
+        ]
+      },
+      "hints": [
+        "cat pipeline/data/missing.log 2> pipeline/data/cat-error.txt — 2> মানে শুধু stderr redirect"
+      ]
+    },
+    {
+      "id": "t26",
+      "points": 3,
+      "prompt": "cat-error.txt-এ কী লেখা হলো, দেখো।",
+      "check": { "require": ["cat"], "ref": "cat pipeline/data/cat-error.txt" }
+    },
+    {
+      "id": "t27",
+      "points": 4,
+      "prompt": "pipeline/data/missing2.log cat করার চেষ্টা করো — এবার stdout আর stderr দুটোই একসাথে pipeline/data/combined.txt-এ পাঠাও (2>&1 দিয়ে)।",
+      "check": {
+        "require": ["cat", "2>&1"],
+        "paths": [
+          {
+            "path": "pipeline/data/combined.txt",
+            "type": "file",
+            "content": "cat: pipeline/data/missing2.log: No such file or directory"
+          }
+        ]
+      },
+      "hints": [
+        "cat pipeline/data/missing2.log > pipeline/data/combined.txt 2>&1"
+      ]
+    },
+    {
+      "id": "t28",
+      "points": 3,
+      "prompt": "combined.txt-এ কী লেখা হলো, দেখো।",
+      "check": { "require": ["cat"], "ref": "cat pipeline/data/combined.txt" }
+    },
+    {
+      "id": "t29",
+      "points": 4,
+      "prompt": "pipeline/data/missing3.log cat করার চেষ্টা করো, কিন্তু এবার error message স্ক্রিনেও না, কোনো ফাইলেও না — একদম discard করে দাও (/dev/null-এ পাঠিয়ে)।",
+      "check": { "require": ["cat", "2>", "/dev/null"] },
+      "hints": [
+        "cat pipeline/data/missing3.log 2>/dev/null — /dev/null মানে 'ব্ল্যাক হোল', কিছুই সেভ হয় না"
+      ]
+    },
+    {
+      "id": "t30",
+      "points": 6,
+      "section": {
+        "title": "🔗 পর্ব ৫: pipe chain",
+        "note": "grep → wc, awk → sort → uniq → sort — একাধিক কমান্ড জোড়া লাগিয়ে এক লাইনে বিশ্লেষণ।"
+      },
+      "prompt": "access.log-এ কয়টা লাইনে status 500 আছে, সেটার সংখ্যা বের করো (grep + wc জোড়া লাগিয়ে)।",
+      "check": {
+        "require": ["grep", "wc"],
+        "ref": "grep \" 500 \" pipeline/data/access.log | wc -l"
+      }
+    },
+    {
+      "id": "t31",
+      "points": 11,
+      "prompt": "প্রতিটা IP ঠিকানা কতবার access.log-এ এসেছে, সেই frequency table বের করো — সবচেয়ে বেশিবার আসা IP আগে (awk দিয়ে প্রথম কলাম বের করে, sort → uniq -c → sort -rn দিয়ে সাজিয়ে)।",
+      "check": {
+        "require": ["awk", "sort", "uniq", "-c", "-rn"],
+        "ref": "awk '{print $1}' pipeline/data/access.log | sort | uniq -c | sort -rn"
+      },
+      "hints": [
+        "awk '{print $1}' pipeline/data/access.log | sort | uniq -c | sort -rn"
+      ]
+    },
+    {
+      "id": "t32",
+      "points": 6,
+      "prompt": "access.log-এ কয়টা ইউনিক (একবারই আলাদা) GET-method লাইন আছে, সেটা বের করো (grep → sort → uniq → wc জোড়া লাগিয়ে)।",
+      "check": {
+        "require": ["grep", "sort", "uniq", "wc"],
+        "ref": "grep \"GET\" pipeline/data/access.log | sort | uniq | wc -l"
+      }
+    },
+    {
+      "id": "t33",
+      "points": 6,
+      "section": {
+        "title": "📋 পর্ব ৬: tee — pipe-এর মাঝেই ফাইলে সেভ",
+        "note": "tee একই ডেটা ফাইলে লেখে আর পরের কমান্ডেও পাঠায় — pipe ভাঙে না।"
+      },
+      "prompt": "status 200-এর লাইনগুলো বের করো, একই সাথে pipeline/data/tee-200.txt ফাইলেও সেভ করো, আর সেই ডেটাটাই পরের কমান্ডে পাঠিয়ে মোট লাইন সংখ্যা বের করো — সব এক লাইনে (tee ব্যবহার করে)।",
+      "check": {
+        "require": ["grep", "tee", "wc"],
+        "ref": "grep \" 200 \" pipeline/data/access.log | tee pipeline/data/tee-200.txt | wc -l"
+      },
+      "hints": [
+        "grep \" 200 \" pipeline/data/access.log | tee pipeline/data/tee-200.txt | wc -l"
+      ]
+    },
+    {
+      "id": "t34",
+      "points": 6,
+      "prompt": "tee-200.txt ফাইলে সত্যিই ডেটা সেভ হয়েছে কিনা, cat দিয়ে দেখো।",
+      "check": { "require": ["cat"], "ref": "cat pipeline/data/tee-200.txt" }
+    }
+  ]
+}

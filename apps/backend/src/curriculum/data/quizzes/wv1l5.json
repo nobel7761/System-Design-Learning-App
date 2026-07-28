@@ -1,0 +1,184 @@
+{
+  "lessonId": "wv1l5",
+  "passPercent": 95,
+  "sample": { "easy": 6, "medium": 7, "hard": 4 },
+  "questions": [
+    {
+      "id": "wv1l5-q01",
+      "difficulty": "easy",
+      "question": "sed 's/staging/prod/g' file.conf (কোনো -i ছাড়া) চালালে file.conf-এর কী হয়?",
+      "options": [
+        "ফাইল সরাসরি বদলে যায়",
+        "ফাইল অপরিবর্তিত থাকে, শুধু স্ক্রিনে দেখানো হয়",
+        "ফাইল মুছে যায়",
+        "একটা নতুন ফাইল বানায়"
+      ],
+      "answerIndex": 1,
+      "explanation": "-i ছাড়া sed শুধু preview দেখায় (stdout) — আসল ফাইল অক্ষত থাকে।"
+    },
+    {
+      "id": "wv1l5-q02",
+      "difficulty": "easy",
+      "question": "ফাইলে সত্যিই স্থায়ী বদল আনতে কোন flag লাগবে?",
+      "options": ["-p", "-i", "-n", "-c"],
+      "answerIndex": 1,
+      "explanation": "-i (in-place) দিলে sed সরাসরি ফাইলটাই আপডেট করে।"
+    },
+    {
+      "id": "wv1l5-q03",
+      "difficulty": "easy",
+      "question": "sed -i '/^DEBUG=/d' file — এই কমান্ড কী করে?",
+      "options": [
+        "DEBUG= দিয়ে শুরু লাইনটা মুছে ফেলে",
+        "DEBUG শব্দটা বদলে ফেলে",
+        "শুধু DEBUG লাইন দেখায়",
+        "নতুন DEBUG= লাইন যোগ করে"
+      ],
+      "answerIndex": 0,
+      "explanation": "d (delete) কমান্ড pattern-address-এ মেলা পুরো লাইনটাই মুছে ফেলে।"
+    },
+    {
+      "id": "wv1l5-q04",
+      "difficulty": "easy",
+      "question": "sed -i '/^$/d' file — এখানে /^$/ কী বোঝায়?",
+      "options": [
+        "যেকোনো লাইন",
+        "সম্পূর্ণ ফাঁকা লাইন",
+        "শুধু সংখ্যা থাকা লাইন",
+        "শুরু আর শেষ একসাথে"
+      ],
+      "answerIndex": 1,
+      "explanation": "^ (লাইন শুরু) আর $ (লাইন শেষ) পাশাপাশি, মাঝে কিছু নেই — মানে সম্পূর্ণ ফাঁকা লাইন।"
+    },
+    {
+      "id": "wv1l5-q05",
+      "difficulty": "easy",
+      "question": "sed -i 's/x/y/g' *.conf — এই কমান্ড কী করে?",
+      "options": [
+        "শুধু প্রথম .conf ফাইলে কাজ করে",
+        "ফোল্ডারের সব .conf ফাইলে (glob দিয়ে) একই বদল একসাথে চালায়",
+        "একটা নতুন .conf ফাইল বানায়",
+        "শুধু .conf নামের একটা ফাইল খোঁজে"
+      ],
+      "answerIndex": 1,
+      "explanation": "*.conf একটা glob pattern — shell এটাকে সব মিলে যাওয়া ফাইলের তালিকায় expand করে, sed প্রতিটাতে আলাদাভাবে কাজ করে।"
+    },
+    {
+      "id": "wv1l5-q06",
+      "difficulty": "easy",
+      "question": "sed -i -f script.sed file — এখানে -f flag-এর কাজ কী?",
+      "options": [
+        "script.sed ফাইলে লেখা নিয়মগুলো ব্যবহার করা",
+        "script.sed ফাইলটা মুছে ফেলা",
+        "শুধু পড়া, কোনো বদল না করা",
+        "একাধিক ফাইলে একসাথে script চালানো (শুধু এই flag দিয়েই সম্ভব)"
+      ],
+      "answerIndex": 0,
+      "explanation": "-f দিয়ে সরাসরি টার্মিনালে না লিখে, একটা আলাদা ফাইলে রাখা নিয়মগুলো ব্যবহার করা যায়।"
+    },
+    {
+      "id": "wv1l5-q07",
+      "difficulty": "medium",
+      "question": "-i ছাড়া sed 's/staging/prod/g' file চালানোর পর 'ঠিক আছে' মনে করে, পরে দেখা গেল file-এর কনটেন্ট আগের মতোই। ভুলটা কোথায়?",
+      "options": [
+        "sed-এর bug",
+        "-i দেওয়া হয়নি — sed শুধু preview দেখিয়েছিল, ফাইলে লেখেনি",
+        "g flag ভুল ছিল",
+        "file-এর permission ভুল ছিল"
+      ],
+      "answerIndex": 1,
+      "explanation": "এই ভুলটাই sed-এর সবচেয়ে কমন বিভ্রান্তি — স্ক্রিনে ঠিক ফলাফল দেখা মানেই ফাইল বদলে গেছে না।"
+    },
+    {
+      "id": "wv1l5-q08",
+      "difficulty": "medium",
+      "question": "একটা config ফাইলে একাধিক নিয়ম (substitution + delete) একসাথে প্রয়োগ করতে চাও, script ফাইল ছাড়া — সরাসরি কমান্ডে কীভাবে দুটো নিয়ম দেবে?",
+      "options": [
+        "দুটো আলাদা sed কমান্ড চালাতেই হবে, একসাথে সম্ভব না",
+        "সেমিকোলন (;) দিয়ে জোড়া লাগিয়ে: sed -i 's/x/y/g; /^DEBUG=/d' file",
+        "কমা (,) দিয়ে",
+        "দুইবার -e লিখলে ভুল হবে"
+      ],
+      "answerIndex": 1,
+      "explanation": "সেমিকোলন দিয়ে একাধিক sed নিয়ম একই কমান্ডে জোড়া লাগানো যায় — প্রতিটা নিয়ম ক্রমানুসারে প্রয়োগ হয়।"
+    },
+    {
+      "id": "wv1l5-q09",
+      "difficulty": "medium",
+      "question": "একই cleanup নিয়ম (৪-৫টা sed রুল) কয়েকটা প্রজেক্টে বারবার লাগবে — সবচেয়ে maintainable উপায় কী?",
+      "options": [
+        "প্রতিবার টার্মিনালে হাতে টাইপ করা",
+        "নিয়মগুলো একটা .sed script ফাইলে রেখে, -f দিয়ে reuse করা — version control-এও রাখা যায়",
+        "প্রতিটা প্রজেক্টে আলাদা করে মুখস্থ করে লেখা",
+        "sed ছাড়া শুধু vim দিয়ে করা"
+      ],
+      "answerIndex": 1,
+      "explanation": "script ফাইলে নিয়ম রাখলে reusable, version-controllable, আর ভুল হওয়ার সুযোগ কম — বড় দলে/একাধিক প্রজেক্টে এটাই standard practice।"
+    },
+    {
+      "id": "wv1l5-q10",
+      "difficulty": "medium",
+      "question": "sed -i 's/staging/prod/g' api.conf worker.conf (দুটো ফাইল, -i সহ) চালালে কী ঘটে?",
+      "options": [
+        "শুধু প্রথম ফাইলটাই বদলায়",
+        "দুটো ফাইলই আলাদাভাবে বদলে যায় — প্রতিটা নিজের কনটেন্টের মধ্যেই বদল হয়, একসাথে মিশে যায় না",
+        "দুটো ফাইলের কনটেন্ট একসাথে মিশে একটা ফাইলে সেভ হয়",
+        "error দেয়, একাধিক ফাইলে -i চলে না"
+      ],
+      "answerIndex": 1,
+      "explanation": "-i দিলে sed প্রতিটা ফাইলকে আলাদাভাবে প্রসেস করে ইন-প্লেস আপডেট করে — একটার বদল আরেকটায় ছড়ায় না।"
+    },
+    {
+      "id": "wv1l5-q11",
+      "difficulty": "hard",
+      "question": "production release-এর সময় sed -i দিয়ে bulk substitution চালানোর আগে সবচেয়ে নিরাপদ workflow কোনটা?",
+      "options": [
+        "সরাসরি -i দিয়ে চালিয়ে ফেলা",
+        "প্রথমে -i ছাড়া preview দেখা, তারপর -i.bak দিয়ে backup রেখে চালানো, আর সম্ভব হলে staging-এ যাচাই করে নেওয়া",
+        "শুধু root হিসেবে চালানো নিরাপদ করে",
+        "vim দিয়ে ম্যানুয়ালি করাই সবচেয়ে নিরাপদ"
+      ],
+      "answerIndex": 1,
+      "explanation": "preview → backup-সহ in-place → staging যাচাই — এই ধাপগুলো ভুল pattern দিয়ে গুরুত্বপূর্ণ ফাইল নষ্ট হওয়া থেকে বাঁচায়।"
+    },
+    {
+      "id": "wv1l5-q12",
+      "difficulty": "hard",
+      "question": "sed -i '/^DEBUG=/d' file চালানোর পর সেই লাইন যদি ফিরে পেতে হয়, কী করবে?",
+      "options": [
+        "sed দিয়ে undo করা যায়",
+        "যদি backup (-i.bak) না রাখা হয়ে থাকে, তাহলে সরাসরি ফিরে পাওয়ার উপায় নেই — এজন্যই গুরুত্বপূর্ণ ফাইলে backup রাখা উচিত",
+        "Ctrl+Z দিয়ে ফিরে পাওয়া যায়",
+        "sed নিজে থেকেই ৭ দিন history রাখে"
+      ],
+      "answerIndex": 1,
+      "explanation": "-i সরাসরি ফাইল বদলে দেয়, কোনো built-in undo নেই — এজন্যই backup extension (-i.bak) বা version control ব্যবহার গুরুত্বপূর্ণ ফাইলে জরুরি অভ্যাস।"
+    },
+    {
+      "id": "wv1l5-q13",
+      "difficulty": "hard",
+      "question": "একটা .conf ফাইলে 'staging' শব্দটা key আর value দুই জায়গাতেই আছে (যেমন STAGING_MODE=staging) — sed 's/staging/prod/g' চালালে কী হবে?",
+      "options": [
+        "শুধু lowercase 'staging' (value-টা) বদলাবে, STAGING_MODE-এর বড় হাতের অংশ অক্ষত থাকবে (case-sensitive ডিফল্ট)",
+        "দুটোই বদলে যাবে, sed case-insensitive ডিফল্টে",
+        "কোনোটাই বদলাবে না",
+        "error দেবে"
+      ],
+      "answerIndex": 0,
+      "explanation": "sed ডিফল্টে case-sensitive — 'staging' (lowercase) শুধু lowercase মিলবে, 'STAGING' বদলাতে চাইলে আলাদা নিয়ম বা I flag (case-insensitive) লাগবে।"
+    },
+    {
+      "id": "wv1l5-q14",
+      "difficulty": "hard",
+      "question": "একটা script ফাইলে (cleanup.sed) নিয়ম লেখা: s/staging/prod/g তারপর নতুন লাইনে /^DEBUG=/d — sed -i -f script.sed file চালালে নিয়ম দুটো কোন ক্রমে প্রয়োগ হবে?",
+      "options": [
+        "এলোমেলো ক্রমে",
+        "script ফাইলের লাইন-অনুযায়ী ক্রমেই, উপর থেকে নিচে — প্রথমে substitution, তারপর delete",
+        "শুধু শেষেরটাই প্রয়োগ হবে",
+        "একসাথে, সমান্তরালভাবে"
+      ],
+      "answerIndex": 1,
+      "explanation": "sed script ফাইলের নিয়মগুলো লেখা ক্রমেই, একটার পর একটা প্রয়োগ হয় — যেমন সরাসরি কমান্ড-লাইনে সেমিকোলন দিয়ে দিলে হতো।"
+    }
+  ]
+}

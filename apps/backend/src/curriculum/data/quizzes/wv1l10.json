@@ -1,0 +1,314 @@
+{
+  "lessonId": "wv1l10",
+  "passPercent": 85,
+  "sample": { "easy": 6, "medium": 10, "hard": 8 },
+  "questions": [
+    {
+      "id": "wv1l10-q01",
+      "difficulty": "easy",
+      "question": "grep active users.csv চালিয়ে দেখা গেল status='inactive'-এর লাইনও চলে এসেছে। এই সমস্যাটার নাম কী আর ঠিক করার flag কোনটা?",
+      "options": [
+        "case-sensitivity সমস্যা, -i দিয়ে ঠিক হবে",
+        "substring-match সমস্যা, -w (whole word) দিয়ে ঠিক হবে",
+        "এটা grep-এর bug, ঠিক করা যায় না",
+        "-c দিয়ে ঠিক হবে"
+      ],
+      "answerIndex": 1,
+      "explanation": "'active' শব্দটা 'inactive'-এর ভেতরেও substring হিসেবে আছে — -w দিয়ে শুধু সম্পূর্ণ শব্দ হিসেবে মিললেই match হবে।"
+    },
+    {
+      "id": "wv1l10-q02",
+      "difficulty": "easy",
+      "question": "cut -d',' -f2 file.csv — এই কমান্ড কী করে?",
+      "options": [
+        "দ্বিতীয় লাইন প্রিন্ট করে",
+        "কমা দিয়ে ভাগ করে দ্বিতীয় কলামটা বের করে",
+        "প্রথম দুইটা কলাম কেটে ফেলে",
+        "ফাইলের দ্বিতীয় অংশ কেটে ফেলে"
+      ],
+      "answerIndex": 1,
+      "explanation": "-d দিয়ে delimiter (এখানে কমা) বলা হয়, -f দিয়ে কোন ফিল্ড(গুলো) চাই তা বলা হয় — এখানে ২য় কলাম বের হবে।"
+    },
+    {
+      "id": "wv1l10-q03",
+      "difficulty": "easy",
+      "question": "sed 's/foo/bar/' file.txt (কোনো -i ছাড়া) চালানোর পর file.txt-এর আসল কনটেন্টের কী হয়?",
+      "options": [
+        "বদলে যায়",
+        "অপরিবর্তিত থাকে — শুধু preview দেখানো হয়",
+        "মুছে যায়",
+        "একটা .bak ফাইল বানায়"
+      ],
+      "answerIndex": 1,
+      "explanation": "-i ছাড়া sed ফলাফল শুধু stdout-এ দেখায়, ফাইলে কোনো স্থায়ী বদল করে না।"
+    },
+    {
+      "id": "wv1l10-q04",
+      "difficulty": "easy",
+      "question": "awk-এ $0 আর $1-এর পার্থক্য কী?",
+      "options": [
+        "কোনো পার্থক্য নেই",
+        "$0 পুরো লাইন, $1 প্রথম ফিল্ড (কলাম)",
+        "$0 প্রথম ফিল্ড, $1 পুরো লাইন",
+        "$0 আর $1 দুটোই ফাইলের নাম বোঝায়"
+      ],
+      "answerIndex": 1,
+      "explanation": "$0 সবসময় গোটা current লাইন বোঝায়, আর $1, $2... হলো field-বিভাজনের পর আলাদা আলাদা কলাম।"
+    },
+    {
+      "id": "wv1l10-q05",
+      "difficulty": "easy",
+      "question": "cmd > file.txt একই কমান্ড দুইবার চালালে file.txt-এর লাইন সংখ্যা কী হবে?",
+      "options": [
+        "দ্বিগুণ হয়ে যাবে",
+        "একই থাকবে — > প্রতিবার ফাইলটাকে শূন্য থেকে লেখে (overwrite)",
+        "শূন্য হয়ে যাবে",
+        "প্রথমবারের ফলাফল সংরক্ষিত থাকবে, দ্বিতীয়বার কিছু যোগ হবে না বা মুছবে না"
+      ],
+      "answerIndex": 1,
+      "explanation": "> সবসময় truncate করে নতুন করে লেখে — তাই বারবার চালালেও ফলাফল (লাইন সংখ্যা) একই থাকে, জমা হয় না।"
+    },
+    {
+      "id": "wv1l10-q06",
+      "difficulty": "easy",
+      "question": "grep -E \"cat|dog\" file.txt — এখানে | চিহ্নের কাজ কী?",
+      "options": [
+        "pipe (আউটপুট পরের কমান্ডে পাঠানো)",
+        "alternation — cat অথবা dog, যেকোনো একটা মিললেই match",
+        "দুটোই একসাথে থাকতে হবে",
+        "cat-কে ignore করা"
+      ],
+      "answerIndex": 1,
+      "explanation": "extended regex (-E) মোডে | মানে OR/alternation — দুই পাশের যেকোনো একটা প্যাটার্ন মিললেই লাইনটা মিলে যায়।"
+    },
+    {
+      "id": "wv1l10-q07",
+      "difficulty": "medium",
+      "question": "একটা ৫০০-লাইনের log ফাইলে ঠিক কতগুলো লাইনে 'ERROR' আছে তা জানতে চাও, লাইনগুলো না দেখেই। কোনটা সবচেয়ে সরাসরি উপায়?",
+      "options": [
+        "grep ERROR file.log | wc -l",
+        "grep -c ERROR file.log",
+        "উপরের দুটোই সমানভাবে কাজ করবে, ফলাফল একই আসবে",
+        "cat file.log | grep ERROR"
+      ],
+      "answerIndex": 2,
+      "explanation": "grep -c আর grep | wc -l — দুটোই কার্যত একই ফলাফল দেয় (কয়টা লাইন মিললো), grep -c-টা একটু বেশি efficient কারণ এক্সট্রা process লাগে না।"
+    },
+    {
+      "id": "wv1l10-q08",
+      "difficulty": "medium",
+      "question": "sed -i '/^#/d' config.conf — এই কমান্ডটা কী করে?",
+      "options": [
+        "# দিয়ে শুরু হওয়া লাইনগুলো (কমেন্ট) মুছে ফেলে, স্থায়ীভাবে",
+        "# চিহ্নটা মুছে ফেলে, লাইন রেখে দেয়",
+        "শুধু # দিয়ে শুরু লাইনগুলো দেখায়",
+        "ফাইলের প্রথম লাইন মুছে ফেলে"
+      ],
+      "answerIndex": 0,
+      "explanation": "/^#/ pattern (# দিয়ে শুরু হওয়া লাইন) মিললে d (delete) কমান্ড সেই পুরো লাইনটা মুছে ফেলে — -i থাকায় এটা স্থায়ী।"
+    },
+    {
+      "id": "wv1l10-q09",
+      "difficulty": "medium",
+      "question": "awk -F',' '$3 == \"Active\"' file.csv — এখানে == এর দুই পাশে double-quote (\"Active\") না দিলে কী হতো?",
+      "options": [
+        "কোনো পার্থক্য হতো না",
+        "Active-কে একটা variable নাম হিসেবে ধরা হতো (যার মান খালি), string literal compare হতো না",
+        "সব লাইন match করতো",
+        "awk শুরুই হতো না"
+      ],
+      "answerIndex": 1,
+      "explanation": "quote ছাড়া awk লেখা টেক্সটকে identifier/variable ভাবে — string literal বোঝাতে অবশ্যই quote লাগবে।"
+    },
+    {
+      "id": "wv1l10-q10",
+      "difficulty": "medium",
+      "question": "grep -E \"^U[0-9]{3}$\" file — একটা লাইনে ঠিক 'U001' আছে কিন্তু এর সাথে আরও টেক্সট আছে (যেমন 'U001,alice'), এই regex কি সেই লাইনে match করবে?",
+      "options": [
+        "হ্যাঁ, করবে",
+        "না — ^ আর $ পুরো লাইনের শুরু-শেষ বোঝায়, লাইনে U001-এর পরে আরও কিছু থাকলে $ মিলবে না",
+        "শুধু U001 অংশটুকু match করবে, বাকিটা ইগনোর হবে",
+        "{3} ভুল সিনট্যাক্স, error দেবে"
+      ],
+      "answerIndex": 1,
+      "explanation": "^...$ দিয়ে পুরো লাইনটাকেই মেলাতে হয় — 'U001,alice'-এ U001-এর পর কমা+টেক্সট আছে, তাই $ (লাইন-শেষ) ঠিক U001-এর পরে মিলবে না।"
+    },
+    {
+      "id": "wv1l10-q11",
+      "difficulty": "medium",
+      "question": "একটা pipeline: awk '{print $1}' file | sort | uniq -c — এখানে sort, uniq -c-এর ঠিক আগে কেন লাগবে?",
+      "options": [
+        "সৌন্দর্যের জন্য",
+        "uniq শুধু পাশাপাশি (adjacent) ডুপ্লিকেট গোনে, তাই আগে sort করে একই মানগুলো কাছাকাছি আনতে হয়",
+        "sort ছাড়া uniq error দেয়",
+        "awk-এর আউটপুট এমনিতেই এলোমেলো থাকে বলে দরকার নেই আসলে"
+      ],
+      "answerIndex": 1,
+      "explanation": "uniq সম্পূর্ণ ফাইলে ডুপ্লিকেট খোঁজে না, শুধু টানা (adjacent) সারিতে একই মান থাকলেই গোনে — sort সেটা নিশ্চিত করে দেয়।"
+    },
+    {
+      "id": "wv1l10-q12",
+      "difficulty": "medium",
+      "question": "cmd 2> err.txt চালানোর পর কমান্ডটা সফল হলে (কোনো error না থাকলে) err.txt-এর কী হবে?",
+      "options": [
+        "stdout-এর কনটেন্ট err.txt-এ যাবে",
+        "err.txt খালি থাকবে (বা তৈরিই হবে না ভুল বাস্তবায়নে) — যেহেতু stderr-এ কিছুই লেখা হয়নি",
+        "err.txt মুছে যাবে",
+        "প্রোগ্রাম error দেবে"
+      ],
+      "answerIndex": 1,
+      "explanation": "2> শুধু stderr redirect করে — কমান্ড সফল হলে stderr-এ কিছুই যায় না, তাই err.txt-এ কিছু লেখা হবে না।"
+    },
+    {
+      "id": "wv1l10-q13",
+      "difficulty": "medium",
+      "question": "awk-এ count[$3]++ ... END {for (k in count) print k, count[k]} — এই প্যাটার্নে normalize-না-করা মিশ্র কেসের ডেটা ($3 = 'Sales' এবং 'sales' দুই ধরনের) থাকলে কী সমস্যা হবে?",
+      "options": [
+        "কোনো সমস্যা হবে না",
+        "'Sales' আর 'sales' আলাদা key হিসেবে গণনা হবে — আসল একটা group-এর সংখ্যা দুই ভাগে ভাগ হয়ে যাবে",
+        "awk error দেবে",
+        "শুধু প্রথম variant-টাই count হবে"
+      ],
+      "answerIndex": 1,
+      "explanation": "awk-এর array key case-sensitive — normalize (যেমন sed দিয়ে) না করে aggregation করলে একই জিনিসের কেস-ভ্যারিয়েন্টগুলো আলাদা group হয়ে যায়, ভুল ফলাফল আসে।"
+    },
+    {
+      "id": "wv1l10-q14",
+      "difficulty": "hard",
+      "question": "sed -E \"s/([0-9]{4})-([0-9]{2})-([0-9]{2})/\\3-\\2-\\1/\" — যদি ভুলবশত ব্যাকরেফারেন্স লেখা হয় \\1-\\2-\\3 (আসল ক্রম, উল্টো না করে), তাহলে ফলাফল কী হবে?",
+      "options": [
+        "কোনো বদল হবে না (আগের মতোই থাকবে)",
+        "date ফরম্যাট উল্টে যাওয়ার বদলে হুবহু আগের ফরম্যাটেই (YYYY-MM-DD) আবার লেখা হবে — visually কোনো বদল বোঝা যাবে না, কিন্তু আসলে re-write হয়েছে",
+        "sed error দেবে",
+        "শুধু বছরটা মুছে যাবে"
+      ],
+      "answerIndex": 1,
+      "explanation": "capture group ১,২,৩ যথাক্রমে বছর/মাস/দিন ধরে রাখে — \\1-\\2-\\3 লিখলে সেই একই ক্রমে আবার জোড়া লাগানো হয়, ফলে বদল সফল হলেও visually কিছু পরিবর্তন দেখা যায় না।"
+    },
+    {
+      "id": "wv1l10-q15",
+      "difficulty": "hard",
+      "question": "একটা on-call ইঞ্জিনিয়ার production ফাইলে sed -i দিয়ে regex substitution চালানোর আগে সবচেয়ে নিরাপদ workflow কোনটা?",
+      "options": [
+        "সরাসরি -i দিয়ে চালিয়ে ফেলা, সময় বাঁচানোর জন্য",
+        "প্রথমে -i ছাড়া preview দেখা, তারপর -i.bak দিয়ে backup রেখে in-place বদল করা",
+        "শুধু root হিসেবে চালালেই নিরাপদ",
+        "vim দিয়ে ম্যানুয়ালি এক এক করে বদলানো"
+      ],
+      "answerIndex": 1,
+      "explanation": "preview → backup-সহ in-place — এই ক্রম ভুল regex দিয়ে গুরুত্বপূর্ণ ফাইল স্থায়ীভাবে নষ্ট হওয়া থেকে বাঁচায়, কারণ sed-এর কোনো built-in undo নেই।"
+    },
+    {
+      "id": "wv1l10-q16",
+      "difficulty": "hard",
+      "question": "awk '{count[$1]++} END {for (k in count) print k, count[k]}' file | sort -rn — sort -rn কি সঠিকভাবে count অনুযায়ী descending order দেবে?",
+      "options": [
+        "হ্যাঁ, সবসময়",
+        "না — কারণ awk-এর print-এ key (k) সংখ্যার আগে আছে, sort -n লাইনের শুরুর সংখ্যা দেখে সাজায়, key-টা সংখ্যা না হলে সেটাকে 0 ধরে নেবে, ভুল ক্রম আসবে",
+        "sort -rn এখানে কোনো কাজই করবে না",
+        "এটা সবসময় alphabetically সাজাবে"
+      ],
+      "answerIndex": 1,
+      "explanation": "sort -n লাইনের leading সংখ্যা দেখে সাজায় — এখানে key (k, যেমন একটা IP বা নাম) সংখ্যার আগে print হয়েছে, তাই সঠিক ranking পেতে count-কে print statement-এ প্রথমে রাখতে হতো (print count[k], k)।"
+    },
+    {
+      "id": "wv1l10-q17",
+      "difficulty": "hard",
+      "question": "cmd > out.txt 2>&1 আর cmd 2>&1 > out.txt — এই দুইটার মধ্যে বাস্তব পার্থক্য কী?",
+      "options": [
+        "দুটোই সম্পূর্ণ একই কাজ করে সবসময়",
+        "প্রথমটায় stdout আগে out.txt-এ যায়, তারপর stderr সেই একই destination-এ (out.txt) merge হয় — দ্বিতীয়টায় stderr আগে (তখনো terminal-এ থাকা) stdout-এর destination-এ merge হয়, তারপর stdout redirect হয় — ফলে stderr টার্মিনালেই থেকে যেতে পারে",
+        "দ্বিতীয়টা syntax error দেয়",
+        "প্রথমটা শুধু stdout সেভ করে, stderr বাদ পড়ে"
+      ],
+      "answerIndex": 1,
+      "explanation": "bash redirection বাম থেকে ডানে ক্রমানুসারে প্রয়োগ হয় — ক্রম বদলালে stderr কোথায় merge হচ্ছে তা বদলে যায়, এটা একটা ক্লাসিক trap।"
+    },
+    {
+      "id": "wv1l10-q18",
+      "difficulty": "hard",
+      "question": "একটা CSV-তে department কলামে ৫ রকম কেস-ভ্যারিয়েন্ট আছে। সঠিক workflow অর্ডার কোনটা যদি চূড়ান্ত লক্ষ্য 'department-ভিত্তিক সঠিক গড় salary' বের করা?",
+      "options": [
+        "সরাসরি awk দিয়ে aggregation, তারপর sed দিয়ে normalize",
+        "grep দিয়ে explore (কতগুলো ভ্যারিয়েন্ট আছে বোঝা) → sed দিয়ে normalize (নতুন ফাইলে) → awk দিয়ে aggregation",
+        "শুধু awk দিয়েই সব করা সম্ভব, sed লাগবে না",
+        "শুধু sort দিয়েই department আলাদা করা যায়, grep/awk লাগবে না"
+      ],
+      "answerIndex": 1,
+      "explanation": "normalize না করে সরাসরি aggregation করলে একই department কেস-ভ্যারিয়েন্ট অনুযায়ী ভাগ হয়ে ভুল ফলাফল দেয় — তাই explore → normalize → aggregate এই ক্রমটাই সঠিক।"
+    },
+    {
+      "id": "wv1l10-q19",
+      "difficulty": "hard",
+      "question": "awk '{gsub(/ms/, \"\", $5); sum += $5} END {print sum}' file — যদি $5-এ 'timeout' (কোনো সংখ্যা না) লেখা একটা লাইন থাকে, sum-এ কী প্রভাব পড়বে?",
+      "options": [
+        "awk সেই লাইনটা automatically বাদ দেবে",
+        "'timeout' একটা non-numeric স্ট্রিং হওয়ায় সংখ্যা-যোগে সেটা 0 হিসেবে গণ্য হবে — sum ভুল না হলেও প্রকৃত ডেটা (timeout event) নিরবে চাপা পড়ে যাবে",
+        "awk প্রোগ্রাম error দিয়ে থেমে যাবে",
+        "sum-এ NaN আসবে এবং সব ফলাফল নষ্ট হয়ে যাবে"
+      ],
+      "answerIndex": 1,
+      "explanation": "awk non-numeric ভ্যালুকে numeric context-এ 0 হিসেবে ট্রিট করে, এরর দেয় না — কিন্তু এতে বিশেষ ইভেন্ট (timeout) নিরবে হারিয়ে যায়, তাই আগে থেকে filter করে আলাদা count রাখা ভালো অভ্যাস।"
+    },
+    {
+      "id": "wv1l10-q20",
+      "difficulty": "medium",
+      "question": "head -n 5 file.txt আর tail -n 5 file.txt — এই দুইটা কমান্ডের পার্থক্য কী?",
+      "options": [
+        "দুটোই একই কাজ করে",
+        "head প্রথম ৫ লাইন দেখায়, tail শেষ ৫ লাইন দেখায়",
+        "head সব লাইন দেখায়, tail শুধু প্রথমটা",
+        "tail সবসময় ফাইলের size দেখায়"
+      ],
+      "answerIndex": 1,
+      "explanation": "head ফাইলের শুরু থেকে, tail ফাইলের শেষ থেকে নির্দিষ্ট সংখ্যক লাইন দেখায়।"
+    },
+    {
+      "id": "wv1l10-q21",
+      "difficulty": "medium",
+      "question": "একটা multi-stage pipeline চলাকালীন মাঝপথের ডেটাও একটা ফাইলে সেভ রাখতে চাও, কিন্তু pipe-টা ভাঙতে চাও না। কোন কমান্ড এই কাজে ব্যবহার হয়?",
+      "options": ["cat", "tee", "cp", "cut"],
+      "answerIndex": 1,
+      "explanation": "tee stdin দিয়ে আসা ডেটা হুবহু একটা ফাইলে লেখে, আবার একই ডেটা stdout দিয়ে পরের কমান্ডেও পাঠিয়ে দেয় — pipe না ভেঙে মাঝপথে সেভ করার এটাই উপায়।"
+    },
+    {
+      "id": "wv1l10-q22",
+      "difficulty": "easy",
+      "question": "sed 's/x/y/g' — এখানে g flag কী করে?",
+      "options": [
+        "শুধু প্রথম match বদলায়",
+        "প্রতিটা লাইনে সব match বদলায় (global), শুধু প্রথমটা না",
+        "case-insensitive করে",
+        "লাইন মুছে ফেলে"
+      ],
+      "answerIndex": 1,
+      "explanation": "g (global) flag ছাড়া sed ডিফল্টে প্রতি লাইনে শুধু প্রথম match বদলায় — g দিলে সেই লাইনের সবগুলো match বদলে যায়।"
+    },
+    {
+      "id": "wv1l10-q23",
+      "difficulty": "hard",
+      "question": "grep \"ERROR\" log1.txt log2.txt | sort | uniq -c | sort -rn — একাধিক ফাইলে grep চালানোর সময় এই চেইনের সম্ভাব্য সমস্যা কী?",
+      "options": [
+        "কোনো সমস্যা নেই",
+        "grep একাধিক ফাইলে চালালে প্রতি লাইনের আগে filename: prefix বসায় — এই চেইনটা ফাইল-প্রতি মোট সংখ্যা না, বরং filename-সহ ইউনিক লাইন গুনছে",
+        "sort একাধিক ফাইলে কাজ করে না",
+        "uniq -c error দেবে"
+      ],
+      "answerIndex": 1,
+      "explanation": "grep একাধিক ফাইলে চালালে প্রতিটা match-এর আগে filename: prefix যোগ হয় — এটা মাথায় না রাখলে ভুল জিনিস (ইউনিক লাইন কনটেন্ট, ফাইলপ্রতি সংখ্যা না) গোনা হয়ে যায়। ফাইলপ্রতি গুনতে grep -c আলাদাভাবে ব্যবহার করা ভালো।"
+    },
+    {
+      "id": "wv1l10-q24",
+      "difficulty": "medium",
+      "question": "wc -l < file.txt আর wc -l file.txt — আউটপুটে পার্থক্য কী?",
+      "options": [
+        "কোনো পার্থক্য নেই",
+        "< দিলে filename ছাড়া শুধু সংখ্যা দেখায় (stdin হিসেবে যায় বলে), filename argument দিলে filename-সহ দেখায়",
+        "< দিলে error দেয়",
+        "< দিলে লাইন গণনা ভুল হয়"
+      ],
+      "answerIndex": 1,
+      "explanation": "< দিয়ে ফাইলটা wc-এর stdin হিসেবে যায় — wc জানে না ফাইলের নাম কী, তাই শুধু সংখ্যা প্রিন্ট করে; filename argument দিলে filename-সহ দেখায়।"
+    }
+  ]
+}

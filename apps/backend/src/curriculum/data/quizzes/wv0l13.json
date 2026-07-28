@@ -1,0 +1,309 @@
+{
+  "lessonId": "wv0l13",
+  "passPercent": 85,
+  "sample": { "easy": 6, "medium": 10, "hard": 6 },
+  "questions": [
+    {
+      "id": "wv0l13-q01",
+      "difficulty": "easy",
+      "question": "একটা কোম্পানির নতুন developer জয়েন করলে, তার account-এর জন্য সবচেয়ে basic দুটো কাজ কী?",
+      "options": [
+        "শুধু password সেট করা",
+        "useradd দিয়ে user বানানো, আর -m দিয়ে home directory নিশ্চিত করা",
+        "শুধু root access দেওয়া",
+        "শুধু sudo group-এ যোগ করা"
+      ],
+      "answerIndex": 1,
+      "explanation": "প্রতিটা মানুষের জন্য user + home directory (-m) — এটাই ভিত্তি, তারপর group/permission/sudo আসে।"
+    },
+    {
+      "id": "wv0l13-q02",
+      "difficulty": "easy",
+      "question": "root-এর UID কত?",
+      "options": ["1", "100", "0", "1000"],
+      "answerIndex": 2,
+      "explanation": "root সবসময় UID 0 — সাধারণ user সাধারণত 1000 থেকে শুরু হয়।"
+    },
+    {
+      "id": "wv0l13-q03",
+      "difficulty": "easy",
+      "question": "একজন user-এর primary group কতটা থাকতে পারে?",
+      "options": [
+        "যত খুশি",
+        "ঠিক একটা",
+        "সর্বোচ্চ ৫টা",
+        "শূন্য, primary group বলে কিছু নেই"
+      ],
+      "answerIndex": 1,
+      "explanation": "primary group সবসময় একটাই — supplementary group যত খুশি থাকতে পারে।"
+    },
+    {
+      "id": "wv0l13-q04",
+      "difficulty": "easy",
+      "question": "chmod 755 একটা ফাইলে দিলে owner কী কী করতে পারবে?",
+      "options": [
+        "শুধু পড়তে",
+        "read, write, execute — সব",
+        "শুধু execute",
+        "কিছুই না"
+      ],
+      "answerIndex": 1,
+      "explanation": "755-এর প্রথম অংক 7 (rwx) — owner-এর সব ক্ষমতা।"
+    },
+    {
+      "id": "wv0l13-q05",
+      "difficulty": "easy",
+      "question": "sudo group-এ থাকা মানে কী?",
+      "options": [
+        "কিছুই না, শুধু নাম",
+        "root-এর ক্ষমতা ধার করতে পারা (sudo চালিয়ে)",
+        "password ছাড়াই login করা যায়",
+        "home directory বড় হয়ে যায়"
+      ],
+      "answerIndex": 1,
+      "explanation": "sudo group-এর সদস্যরা sudo চালিয়ে root-এর সমতুল্য ক্ষমতা ব্যবহার করতে পারে।"
+    },
+    {
+      "id": "wv0l13-q06",
+      "difficulty": "easy",
+      "question": "/etc/skel-এর কাজ কী?",
+      "options": [
+        "root-এর home directory",
+        "নতুন user তৈরির সময় home-এ কপি হওয়া টেমপ্লেট ফাইল",
+        "সব user-এর password রাখা",
+        "system log রাখা"
+      ],
+      "answerIndex": 1,
+      "explanation": "useradd -m চালানোর মুহূর্তে /etc/skel-এর কনটেন্ট নতুন home-এ কপি হয়।"
+    },
+    {
+      "id": "wv0l13-q07",
+      "difficulty": "medium",
+      "question": "একজন user-কে devops group-এ 'supplementary' হিসেবে যোগ করতে হবে, তার primary group অক্ষত রেখে — কোন কমান্ড সঠিক?",
+      "options": [
+        "usermod -g devops user",
+        "usermod -aG devops user",
+        "usermod -G devops user",
+        "groupadd devops user"
+      ],
+      "answerIndex": 1,
+      "explanation": "-aG (append + Groups) — আগের supplementary group রেখে নতুনটা যোগ করে। -g primary বদলায়, -G (append ছাড়া) সব replace করে দেয়।"
+    },
+    {
+      "id": "wv0l13-q08",
+      "difficulty": "medium",
+      "question": "একজন employee ৩ মাসের ছুটিতে যাচ্ছে — সবচেয়ে সঠিক ব্যবস্থা কোনটা?",
+      "options": [
+        "userdel দিয়ে মুছে ফেলা",
+        "userdel -r দিয়ে home-সহ মুছে ফেলা",
+        "usermod -L (বা passwd -l) দিয়ে account লক করা — data/membership অক্ষত থাকবে",
+        "password বদলে দেওয়া"
+      ],
+      "answerIndex": 2,
+      "explanation": "lock করলে login বন্ধ হয় কিন্তু data/group-membership সব থাকে — delete শুধু স্থায়ী বিদায়ের জন্য।"
+    },
+    {
+      "id": "wv0l13-q09",
+      "difficulty": "medium",
+      "question": "/etc/passwd আর /etc/shadow আলাদা রাখার কারণ কী?",
+      "options": [
+        "কোনো বিশেষ কারণ নেই",
+        "/etc/passwd সবার পড়ার দরকার (অনেক প্রোগ্রাম ব্যবহার করে), কিন্তু encrypted password (/etc/shadow) শুধু root পড়তে পারলেই নিরাপদ",
+        "/etc/shadow পুরনো, ব্যবহার হয় না",
+        "দুটো ফাইল একই কনটেন্ট রাখে, শুধু backup"
+      ],
+      "answerIndex": 1,
+      "explanation": "passwd-এর তথ্য (নাম, UID, home, shell) সবার জানা দরকার — কিন্তু password hash প্রকাশ্যে থাকলে ক্র্যাক করার চেষ্টা হতে পারে, তাই আলাদা root-only ফাইলে।"
+    },
+    {
+      "id": "wv0l13-q10",
+      "difficulty": "medium",
+      "question": "chmod দিয়ে owner/group/other ছাড়া চতুর্থ কোনো নির্দিষ্ট user/group-কে আলাদা অনুমতি দেওয়া সম্ভব কি?",
+      "options": [
+        "না, chmod-এর তিনটা স্তরই যথেষ্ট",
+        "না chmod দিয়ে না, কিন্তু setfacl দিয়ে সম্ভব — ACL base permission-এর বাইরে বাড়তি নিয়ম যোগ করে",
+        "হ্যাঁ, chmod 4-digit দিয়ে",
+        "হ্যাঁ, chown দিয়ে"
+      ],
+      "answerIndex": 1,
+      "explanation": "chmod-এর মডেল fixed তিন-স্তরের (owner/group/other) — চতুর্থ কোনো group/user-কে আলাদা অনুমতি দিতে setfacl (ACL) লাগে।"
+    },
+    {
+      "id": "wv0l13-q11",
+      "difficulty": "medium",
+      "question": "একটা automation script-কে শুধু 'systemctl restart nginx' চালানোর অনুমতি দিতে চাও, root password ছাড়াই, আর কিছুই না — কোথায়, কীভাবে?",
+      "options": [
+        "script-কে sudo group-এ যোগ করে দাও",
+        "/etc/sudoers.d/-তে আলাদা ফাইলে: user ALL=(ALL) NOPASSWD: /usr/bin/systemctl restart nginx",
+        "root-এর password script-এ hardcode করে দাও",
+        "chmod 777 দিয়ে systemctl-কে সবার জন্য খুলে দাও"
+      ],
+      "answerIndex": 1,
+      "explanation": "sudo group-এ যোগ করলে পূর্ণ ক্ষমতা চলে যায় (Least Privilege ভঙ্গ) — narrow sudoers.d rule দিয়ে ঠিক এই একটা কমান্ডের জন্যই অনুমতি দেওয়া উচিত।"
+    },
+    {
+      "id": "wv0l13-q12",
+      "difficulty": "medium",
+      "question": "uptime-এর load average high, কিন্তু mpstat-এ %usr কম আর %iowait বেশি — bottleneck কোথায়?",
+      "options": ["CPU", "ডিস্ক/স্টোরেজ I/O", "মেমোরি", "network"],
+      "answerIndex": 1,
+      "explanation": "high iowait মানে process-রা CPU-তে কম্পিউট করছে না, disk I/O শেষ হওয়ার অপেক্ষায় — এটা disk bottleneck-এর সিগনেচার।"
+    },
+    {
+      "id": "wv0l13-q13",
+      "difficulty": "medium",
+      "question": "dmesg-এ 'Out of memory: Killed process ...' দেখলে এর মানে কী?",
+      "options": [
+        "ডিস্ক পূর্ণ হয়ে গেছে",
+        "RAM প্রায় শেষ হয়ে যাওয়ায় kernel-এর OOM killer জোর করে একটা process বন্ধ করেছে, সিস্টেম বাঁচাতে",
+        "network সংযোগ বিচ্ছিন্ন হয়েছে",
+        "একটা user-কে delete করা হয়েছে"
+      ],
+      "answerIndex": 1,
+      "explanation": "OOM killer সিস্টেম সম্পূর্ণ freeze হওয়া ঠেকাতে, memory-hungry কোনো process বেছে বন্ধ করে দেয়।"
+    },
+    {
+      "id": "wv0l13-q14",
+      "difficulty": "medium",
+      "question": "logrotate না থাকলে দীর্ঘমেয়াদে কী ঝুঁকি?",
+      "options": [
+        "কোনো ঝুঁকি নেই",
+        "log ফাইল ক্রমাগত বেড়ে ডিস্ক স্পেস শেষ করে দিতে পারে, পুরো সার্ভার/সার্ভিস ডাউন করে দিতে পারে",
+        "log ফাইল নিজে থেকেই মুছে যাবে",
+        "শুধু log পড়া কঠিন হবে"
+      ],
+      "answerIndex": 1,
+      "explanation": "rotate না থাকলে log সীমাহীন বাড়তে থাকে — disk full হলে নতুন লেখাই ব্যর্থ হতে পারে, এমনকি অসম্পর্কিত সার্ভিসও প্রভাবিত হতে পারে।"
+    },
+    {
+      "id": "wv0l13-q15",
+      "difficulty": "medium",
+      "question": "grep -r আর grep -w-এর পার্থক্য কী?",
+      "options": [
+        "-r recursive (folder-সহ), -w whole-word (ভেতরের অংশ না, পুরো শব্দ)",
+        "দুটোই একই কাজ করে",
+        "-r শুধু case-insensitive, -w case-sensitive",
+        "-w recursive, -r whole-word"
+      ],
+      "answerIndex": 0,
+      "explanation": "-r মানে সাব-ফোল্ডারসহ সব ফাইলে খোঁজা; -w মানে পুরো শব্দ মিলতে হবে (যেমন 'active' 'inactive'-এর ভেতরে মিলবে না)।"
+    },
+    {
+      "id": "wv0l13-q16",
+      "difficulty": "hard",
+      "question": "একটা কোম্পানির তিনটা department (dept1/2/3) — access management কীভাবে design করবে?",
+      "options": [
+        "প্রতিটা employee-কে আলাদা করে প্রতিটা ফাইলে permission দাও",
+        "প্রতি department = একটা group; file system-এ department-ভিত্তিক directory, group-কে permission দাও; নতুন employee এলে শুধু group-এ যোগ করো",
+        "সবাইকে sudo group-এ দিয়ে দাও, সহজ সমাধান",
+        "root password সবার সাথে শেয়ার করো"
+      ],
+      "answerIndex": 1,
+      "explanation": "group-ভিত্তিক ডিজাইন স্কেলেবল — user সরাসরি permission পায় না, group-এর মাধ্যমে পায়। নতুন মানুষ এলে শুধু group membership বদলালেই হয়।"
+    },
+    {
+      "id": "wv0l13-q17",
+      "difficulty": "hard",
+      "question": "usermod -l দিয়ে username বদলানোর পর home directory-র কী হয়?",
+      "options": [
+        "home directory-ও নতুন নামে বদলে যায় automatically",
+        "home directory-র path অপরিবর্তিত থাকে (পুরোনো নামেই) — আলাদা করে usermod -d (+ -m) লাগবে",
+        "home directory মুছে যায়",
+        "নতুন home directory তৈরি হয়ে যায়"
+      ],
+      "answerIndex": 1,
+      "explanation": "-l শুধু login name বদলায় — home path বদলাতে/সরাতে সম্পূর্ণ আলাদা flag (-d, আর ফাইল সরাতে -m) লাগে। এটাই সবচেয়ে কমন ফাঁদ।"
+    },
+    {
+      "id": "wv0l13-q18",
+      "difficulty": "hard",
+      "question": "একটা directory-তে +x (execute) permission না থাকলে কী হয়, even যদি +r থাকে?",
+      "options": [
+        "কোনো প্রভাব নেই",
+        "ls দিয়ে ফাইলের নাম হয়তো দেখা যাবে (যদি +r থাকে), কিন্তু সেই directory-তে cd করা বা ভেতরের কোনো ফাইলে পৌঁছানো যাবে না",
+        "directory-টাই মুছে যাবে",
+        "+x ছাড়া +r-ও কাজ করে না"
+      ],
+      "answerIndex": 1,
+      "explanation": "directory-তে execute (+x) মানে 'ভেতরে ঢোকা/traverse করা' — এটা ছাড়া ভেতরের ফাইলে পৌঁছানো যায় না, যদিও read (+r) দিয়ে হয়তো নাম-তালিকা দেখা যায়।"
+    },
+    {
+      "id": "wv0l13-q19",
+      "difficulty": "hard",
+      "question": "একজন user superadmin group-এর সদস্য, আর /etc/sudoers-এ %superadmin ALL=(ALL) ALL আছে — root নিজে যখন কোনো কমান্ড চালায়, তখন কি একই sudoers যাচাই হয়?",
+      "options": [
+        "হ্যাঁ, root-কেও সব নিয়ম মানতে হয়",
+        "না — root সর্বোচ্চ ক্ষমতাধর, sudoers-এর permission-check শুধু non-root user-দের জন্য প্রযোজ্য",
+        "শুধু NOPASSWD থাকলে যাচাই লাগে না",
+        "root sudo চালাতেই পারে না"
+      ],
+      "answerIndex": 1,
+      "explanation": "sudoers rule শুধু non-root ব্যবহারকারীদের জন্য প্রাসঙ্গিক — root স্বভাবতই সবকিছু করতে পারে, কোনো rule-checking দরকার হয় না।"
+    },
+    {
+      "id": "wv0l13-q20",
+      "difficulty": "hard",
+      "question": "একটা 10GB log ফাইলে নির্দিষ্ট একটা IP-র error কতবার এসেছে বের করতে সবচেয়ে efficient উপায় কোনটা?",
+      "options": [
+        "পুরো ফাইল একটা text editor-এ খোলা",
+        "grep \"IP_ADDRESS\" file | grep \"ERROR\" | wc -l — লাইন-বাই-লাইন স্ট্রিম প্রসেস করে, পুরো ফাইল মেমোরিতে না এনেই",
+        "cat file, তারপর চোখ দিয়ে গোনা",
+        "ফাইলটা প্রথমে ছোট ছোট টুকরোয় ভেঙে নেওয়া"
+      ],
+      "answerIndex": 1,
+      "explanation": "grep/pipe লাইন-বাই-লাইন স্ট্রিম করে প্রসেস করে — কখনো পুরো ফাইল মেমোরিতে লোড করে না, তাই বিশাল ফাইলেও দ্রুত ও মেমোরি-সাশ্রয়ী।"
+    },
+    {
+      "id": "wv0l13-q21",
+      "difficulty": "hard",
+      "question": "একজন user-এর home directory /home/olduser থেকে /home/newuser-এ সরাতে হবে, ফাইলসহ — সঠিক কমান্ড কোনটা?",
+      "options": [
+        "usermod -l newuser olduser",
+        "usermod -d /home/newuser -m olduser",
+        "mv /home/olduser /home/newuser",
+        "usermod -m /home/newuser olduser"
+      ],
+      "answerIndex": 1,
+      "explanation": "-d দিয়ে নতুন path রেকর্ড করা হয়, -m দিয়ে আসল ফাইল সেখানে move করা হয় — দুটো একসাথে দিলেই প্রকৃত 'সরানো' ঘটে।"
+    },
+    {
+      "id": "wv0l13-q22",
+      "difficulty": "hard",
+      "question": "সার্ভিস account (যেমন serviceop)-কে narrow sudoers.d rule দেওয়ার পেছনের security নীতির নাম কী?",
+      "options": [
+        "Defense in Depth",
+        "Principle of Least Privilege — যতটুকু দরকার ঠিক ততটুকুই ক্ষমতা, বেশি না",
+        "Zero Trust Architecture",
+        "Separation of Duties শুধু"
+      ],
+      "answerIndex": 1,
+      "explanation": "Least Privilege — একটা account/process-কে শুধু তার কাজের জন্য প্রয়োজনীয় ন্যূনতম ক্ষমতা দেওয়া, যাতে compromise হলেও ক্ষতি সীমিত থাকে।"
+    },
+    {
+      "id": "wv0l13-q23",
+      "difficulty": "medium",
+      "question": "একজন user-কে delete না করে শুধু 'login বন্ধ' করতে চাইলে দুইটা সমতুল্য কমান্ড কী কী?",
+      "options": [
+        "userdel আর userdel -r",
+        "usermod -L আর passwd -l",
+        "useradd আর usermod -aG",
+        "chmod 000 আর chown"
+      ],
+      "answerIndex": 1,
+      "explanation": "usermod -L আর passwd -l দুটোই একই কাজ করে — password hash-এর সামনে ! বসিয়ে authentication বন্ধ করে, data/membership অক্ষত রেখে।"
+    },
+    {
+      "id": "wv0l13-q24",
+      "difficulty": "medium",
+      "question": "find আর grep-এর মূল কাজের পার্থক্য কী?",
+      "options": [
+        "find নামে খোঁজে, grep ফাইলের ভেতরের লেখায় খোঁজে",
+        "দুটোই একই কাজ করে",
+        "find শুধু directory-তে কাজ করে, grep শুধু ফাইলে",
+        "grep নামে খোঁজে, find ভেতরের লেখায়"
+      ],
+      "answerIndex": 0,
+      "explanation": "find ফাইল/ফোল্ডারের নাম (বা type) দিয়ে খোঁজে — গাছ traverse করে (DFS)। grep ফাইলের ভেতরের content-এ pattern খোঁজে।"
+    }
+  ]
+}

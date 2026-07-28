@@ -36,7 +36,7 @@ async function bootstrap() {
   app.useGlobalFilters(new AllExceptionsFilter());
 
   // Enable CORS for frontend (FRONTEND_URL covers the deployed Vercel domain)
-  const corsOrigins = ['http://localhost:3000', 'http://127.0.0.1:3000'];
+  const corsOrigins = ['http://localhost:1000', 'http://127.0.0.1:1000'];
   if (process.env.FRONTEND_URL) {
     corsOrigins.push(process.env.FRONTEND_URL);
   }
@@ -47,10 +47,10 @@ async function bootstrap() {
     allowedHeaders: ['Content-Type', 'Authorization'],
   });
 
-  const port = process.env.PORT || 3001;
+  const port = process.env.PORT || 1001;
   await app.listen(port);
   console.log(`✅ Backend is running on: http://localhost:${port}`);
-  console.log(`✅ CORS enabled for: http://localhost:3000`);
+  console.log(`✅ CORS enabled for: http://localhost:1000`);
   console.log(`✅ Global error handler enabled`);
 }
 bootstrap();

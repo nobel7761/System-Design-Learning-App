@@ -1,0 +1,189 @@
+{
+  "lessonId": "wv1l9",
+  "passPercent": 95,
+  "sample": { "easy": 5, "medium": 6, "hard": 4 },
+  "questions": [
+    {
+      "id": "wv1l9-q01",
+      "difficulty": "easy",
+      "question": "grep -c \" 500 \" access.log — এই কমান্ড কী রিটার্ন করে?",
+      "options": [
+        "500 status-এর সব লাইন দেখায়",
+        "শুধু একটা সংখ্যা — কয়টা লাইনে মিললো",
+        "প্রথম match-টা দেখায়",
+        "error দেয়"
+      ],
+      "answerIndex": 1,
+      "explanation": "-c (count) flag দিলে grep লাইনগুলো না দেখিয়ে শুধু কয়টা লাইন match হলো, সেই সংখ্যাটা দেখায়।"
+    },
+    {
+      "id": "wv1l9-q02",
+      "difficulty": "easy",
+      "question": "grep -v \" 200 \" access.log — এখানে -v কী করে?",
+      "options": [
+        "শুধু 200 status দেখায়",
+        "উল্টো — যেসব লাইনে ' 200 ' নেই, শুধু সেগুলো দেখায়",
+        "verbose mode চালু করে",
+        "ফাইল version দেখায়"
+      ],
+      "answerIndex": 1,
+      "explanation": "-v (invert match) দিলে grep তার উল্টোটা করে — pattern-এর সাথে না মেলা লাইনগুলো দেখায়।"
+    },
+    {
+      "id": "wv1l9-q03",
+      "difficulty": "easy",
+      "question": "awk-এ count[$3]++ — এখানে $3 কী বোঝায়?",
+      "options": [
+        "তৃতীয় লাইন",
+        "প্রতিটা লাইনের তৃতীয় কলাম (field)",
+        "৩ নম্বর ফাইল",
+        "৩ সেকেন্ড অপেক্ষা"
+      ],
+      "answerIndex": 1,
+      "explanation": "$N মানে বর্তমান লাইনের N-তম কলাম (space দিয়ে ভাগ করা, ডিফল্টে) — $3 মানে তৃতীয় ফিল্ড।"
+    },
+    {
+      "id": "wv1l9-q04",
+      "difficulty": "easy",
+      "question": "sort -rn — এখানে r আর n আলাদা করে কী করে?",
+      "options": [
+        "r মানে random, n মানে name",
+        "n মানে numeric sort (সংখ্যা হিসেবে তুলনা), r মানে সেটাকে উল্টে (descending) দেখানো",
+        "দুটোই একই কাজ করে",
+        "r মানে remove duplicates"
+      ],
+      "answerIndex": 1,
+      "explanation": "n (numeric) flag সংখ্যা হিসেবে সাজায় (স্ট্রিং হিসেবে না), r (reverse) সেটাকে বড় থেকে ছোট ক্রমে দেখায়।"
+    },
+    {
+      "id": "wv1l9-q05",
+      "difficulty": "easy",
+      "question": "gsub(/ms/, \"\", $5) — এই awk ফাংশনটা কী করে?",
+      "options": [
+        "৫ম কলামে 'ms' টেক্সট খুঁজে সব জায়গায় মুছে ফেলে (খালি স্ট্রিং দিয়ে বদলে)",
+        "৫ সেকেন্ড অপেক্ষা করে",
+        "৫ম কলাম মুছে ফেলে পুরোটাই",
+        "'ms' শব্দটা প্রিন্ট করে"
+      ],
+      "answerIndex": 0,
+      "explanation": "gsub(pattern, replacement, target) — target-এর ভেতর pattern-এর সব occurrence replacement দিয়ে বদলে দেয়; এখানে 'ms' মুছে ফেলে সংখ্যাটা ব্যবহারযোগ্য করা হচ্ছে।"
+    },
+    {
+      "id": "wv1l9-q06",
+      "difficulty": "medium",
+      "question": "grep -cE \" 4[0-9]{2} \" access.log — এই regex দিয়ে কী ধরনের status code ধরা পড়ে?",
+      "options": [
+        "শুধু 400",
+        "400 থেকে 499 পর্যন্ত যেকোনো ৩-অঙ্কের status যেটা 4 দিয়ে শুরু (401, 404, 403...)",
+        "শুধু জোড় সংখ্যার status",
+        "সব status code"
+      ],
+      "answerIndex": 1,
+      "explanation": "4[0-9]{2} মানে 4 দিয়ে শুরু, তারপর ঠিক দুইটা যেকোনো digit — এটা 400-499 রেঞ্জের সব 4xx client-error status ধরবে।"
+    },
+    {
+      "id": "wv1l9-q07",
+      "difficulty": "medium",
+      "question": "awk '{count[$1]++} END {for (ip in count) print count[ip], ip}' access.log | sort -rn — এখানে count-কে ip-এর আগে print করার কারণ কী?",
+      "options": [
+        "এটা লেখার নিয়ম, কোনো কারণ নেই",
+        "sort -n প্রতিটা লাইনের শুরুর সংখ্যা দিয়ে সাজায় — সংখ্যাটা আগে না থাকলে সঠিকভাবে numeric sort করা যেত না",
+        "IP address আগে লিখলে error হয়",
+        "ip-কে string হিসেবে গণ্য করার জন্য"
+      ],
+      "answerIndex": 1,
+      "explanation": "sort -n লাইনের শুরুর দিকের সংখ্যা দেখে সাজায় — তাই count-কে প্রথমে না রাখলে sort সঠিক ক্রম বের করতে পারতো না।"
+    },
+    {
+      "id": "wv1l9-q08",
+      "difficulty": "medium",
+      "question": "awk '$4 == 500 {count[$3]++} END {...}' — এখানে $4 == 500 (কোনো action block-এর আগে) কী কাজ করে?",
+      "options": [
+        "সবসময় true, কোনো ফিল্টার নেই",
+        "একটা pattern/condition — শুধু যেসব লাইনে ৪র্থ কলাম ঠিক 500, সেই লাইনগুলোতেই পরের {} ব্লক চলবে",
+        "৪র্থ কলাম মুছে ফেলে",
+        "৪র্থ কলামের মান 500 বসিয়ে দেয়"
+      ],
+      "answerIndex": 1,
+      "explanation": "awk-এ 'pattern {action}' — pattern সত্যি হলে তবেই action চলে। $4 == 500 একটা filter, শুধু 500-status লাইনগুলোতেই count[$3]++ চলবে।"
+    },
+    {
+      "id": "wv1l9-q09",
+      "difficulty": "medium",
+      "question": "endpoint-ভিত্তিক গড় response time বের করতে sum[$3] += $5 আর count[$3]++ — দুটো আলাদা array কেন লাগে?",
+      "options": [
+        "একটা array দিয়েই সম্ভব, দুটো লাগার কোনো কারণ নেই",
+        "গড় বের করতে দুটো জিনিস দরকার — মোট যোগফল (sum) আর কতগুলো ডেটা পয়েন্ট (count), শেষে sum/count করে গড় বের হয়",
+        "sum আর count একই জিনিস, শুধু নাম আলাদা",
+        "awk-এ একসাথে দুইটার বেশি array রাখা যায় না"
+      ],
+      "answerIndex": 1,
+      "explanation": "গড় (average) = সব মানের যোগফল ÷ কতগুলো মান — তাই প্রতিটা endpoint-এর জন্য যোগফল (sum) আর গণনা (count) আলাদা আলাদা ট্র্যাক করা লাগে।"
+    },
+    {
+      "id": "wv1l9-q10",
+      "difficulty": "medium",
+      "question": "awk '...' access.log | tee report.txt — এখানে tee ব্যবহার না করে শুধু > report.txt করলে কী পার্থক্য হতো?",
+      "options": [
+        "কোনো পার্থক্য হতো না",
+        "> দিলে ফলাফল শুধু ফাইলে যেত, স্ক্রিনে সাথে সাথে কিছু দেখা যেত না — tee দুটোই করে (ফাইলেও লেখে, স্ক্রিনেও দেখায়)",
+        "> দিলে error হতো",
+        "tee সবসময় ধীরগতির"
+      ],
+      "answerIndex": 1,
+      "explanation": "> শুধু ফাইলে redirect করে (stdout স্ক্রিন থেকে সরে যায়), কিন্তু tee একই ডেটা ফাইলেও লেখে আবার স্ক্রিনেও দেখায় — দুটো একসাথে দরকার হলে tee ব্যবহার হয়।"
+    },
+    {
+      "id": "wv1l9-q11",
+      "difficulty": "hard",
+      "question": "একটা ৫০ হাজার লাইনের access log-এ সবচেয়ে বেশি hit হওয়া endpoint বের করতে awk '{count[$3]++} END {...}' | sort -rn চালানো হলো, কিন্তু ফলাফল দেখে মনে হচ্ছে ভুল endpoint top-এ আছে। সবচেয়ে সম্ভাব্য কারণ কী?",
+      "options": [
+        "awk বড় ফাইলে কাজ করে না",
+        "sort -rn-এর আগে awk-এর print অর্ডার (count, endpoint) ঠিক না থাকলে sort ভুল কলাম দিয়ে সাজাবে — যেমন endpoint আগে আর count পরে থাকলে",
+        "$3 সবসময় ভুল কলাম দেখায়",
+        "END ব্লক ৫০ হাজার লাইনে কাজ করে না"
+      ],
+      "answerIndex": 1,
+      "explanation": "sort -n লাইনের শুরুতে থাকা সংখ্যা দিয়ে সাজায় — যদি awk endpoint-কে count-এর আগে print করে ('endpoint count' ফরম্যাটে), sort সেটাকে লেক্সিকোগ্রাফিক্যালি (শব্দ হিসেবে) সাজাবে, সংখ্যা হিসেবে না, ফলে ভুল র‍্যাংকিং আসবে।"
+    },
+    {
+      "id": "wv1l9-q12",
+      "difficulty": "hard",
+      "question": "log-এ যদি কোনো লাইনে response time '—' (ড্যাশ, মানে টাইমআউট/কোনো রেসপন্স না) লেখা থাকে (সংখ্যা না), gsub(/ms/, \"\", $5) দিয়ে সেই লাইনটা প্রসেস করলে গড় হিসাবে কী সমস্যা হবে?",
+      "options": [
+        "কোনো সমস্যা হবে না, awk automatically বাদ দেয়",
+        "'—'-কে সংখ্যা হিসেবে যোগ করার চেষ্টা করলে সেটা 0 হিসেবে গণ্য হবে (বা ভুল ফলাফল দেবে), ফলে গড়-টা প্রকৃতপক্ষে কম দেখাবে — timeout-হওয়া রিকোয়েস্টগুলো বাদ দিয়ে (ফিল্টার করে) গড় বের করা উচিত",
+        "awk error দিয়ে থেমে যাবে",
+        "gsub সয়ংক্রিয়ভাবে ড্যাশ-যুক্ত লাইন বাদ দেয়"
+      ],
+      "answerIndex": 1,
+      "explanation": "awk non-numeric স্ট্রিংকে সংখ্যা যোগফলে ব্যবহার করলে সেটাকে 0 হিসেবে ধরে — timeout-এর মতো বিশেষ মান থাকলে সেগুলো আগে ফিল্টার করে (pattern দিয়ে বাদ দিয়ে) তারপর গড় বের করা উচিত, নাহলে ফলাফল বিভ্রান্তিকর হবে।"
+    },
+    {
+      "id": "wv1l9-q13",
+      "difficulty": "hard",
+      "question": "error-rate বের করার জন্য awk '$4 == 500 {count[$3]++} END {...}' ব্যবহার করা হলো, কিন্তু আসল 'error rate' (percentage) বের করতে এই কমান্ডটা যথেষ্ট না কেন?",
+      "options": [
+        "এটা যথেষ্ট, error rate মানেই মোট error সংখ্যা",
+        "error rate = (সেই endpoint-এ error সংখ্যা) ÷ (সেই endpoint-এ মোট রিকোয়েস্ট) — এই কমান্ডটা শুধু error সংখ্যা দেয়, মোট রিকোয়েস্ট সংখ্যা না, তাই percentage বের করতে আরেকটা total count array লাগবে",
+        "awk percentage বের করতে পারে না",
+        "$4 == 500 ভুল শর্ত"
+      ],
+      "answerIndex": 1,
+      "explanation": "'Rate' মানে অনুপাত (percentage) — শুধু error সংখ্যা জানলেই হবে না, প্রতিটা endpoint-এ মোট কতবার রিকোয়েস্ট এসেছে সেটাও লাগবে (total[$3]++ কোনো ফিল্টার ছাড়া), তারপর error/total × 100 করে rate বের করতে হবে।"
+    },
+    {
+      "id": "wv1l9-q14",
+      "difficulty": "hard",
+      "question": "একটা on-call ইঞ্জিনিয়ার হিসেবে, রাত ৩টায় alert পেয়ে access log বিশ্লেষণ করতে হলে grep → awk এই ক্রমে যাওয়ার সুবিধা কী?",
+      "options": [
+        "কোনো সুবিধা নেই, সরাসরি awk দিয়েই সব করা যায়",
+        "grep দিয়ে দ্রুত একটা প্রাথমিক ধারণা (কয়টা error, কোন pattern) পাওয়া যায় — সেটা দেখে ঠিক করা যায় awk দিয়ে ঠিক কোন aggregation চালানো দরকার, পুরো লগ না ঘেঁটেই সমস্যার জায়গাটা দ্রুত সংকুচিত করা যায়",
+        "grep awk-এর চেয়ে দ্রুত সবসময়",
+        "awk শুধু grep-এর আউটপুটে কাজ করে, সরাসরি ফাইলে করতে পারে না"
+      ],
+      "answerIndex": 1,
+      "explanation": "চাপের মুহূর্তে grep দিয়ে দ্রুত 'কী ধরনের সমস্যা' (কতগুলো error, কোন pattern) বোঝা যায়, তারপর awk দিয়ে নির্দিষ্ট প্রশ্নের (কোন endpoint, কত রেট) উত্তর বের করা যায় — এটাই বাস্তব incident-response workflow।"
+    }
+  ]
+}

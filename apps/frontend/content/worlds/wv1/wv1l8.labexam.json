@@ -1,0 +1,362 @@
+{
+  "lessonId": "wv1l8",
+  "title": "LAB EXAM: Text Processing with grep, sed, and awk",
+  "passPercent": 95,
+  "intro": "Poridhi.io-র employee ডেটাবেস — নোংরা (মিশ্র কেসের) CSV পরিষ্কার করা থেকে শুরু করে ফিল্টার আর aggregation পর্যন্ত, grep + sed + awk তিনটাই এক workflow-এ। প্রথম চেষ্টায় সঠিক হলেই পুরো নম্বর।",
+  "targets": [
+    { "path": "textlab/data", "type": "dir" },
+    { "path": "textlab/data/employees.csv", "type": "file" }
+  ],
+  "tasks": [
+    {
+      "id": "t01",
+      "points": 2,
+      "section": {
+        "title": "🏗️ পর্ব ১: employee ডেটা বানাও",
+        "note": "department কলামে ইচ্ছাকৃতভাবে মিশ্র কেস (Engineering/MARKETING/engineering...) রাখা হয়েছে — এটাই আজকের আসল সমস্যা।"
+      },
+      "prompt": "textlab/data ফোল্ডার বানাও।",
+      "check": {
+        "require": ["mkdir"],
+        "paths": [{ "path": "textlab/data", "type": "dir" }]
+      }
+    },
+    {
+      "id": "t02",
+      "points": 2,
+      "prompt": "employees.csv বানাও, header: id,name,department,salary,status",
+      "check": {
+        "require": ["echo", ">"],
+        "forbid": [">>"],
+        "paths": [
+          {
+            "path": "textlab/data/employees.csv",
+            "type": "file",
+            "content": "id,name,department,salary,status"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t03",
+      "points": 1,
+      "prompt": "যোগ করো: 1,Alice Rahman,Engineering,95000,active",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "textlab/data/employees.csv",
+            "type": "file",
+            "content": "id,name,department,salary,status\n1,Alice Rahman,Engineering,95000,active"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t04",
+      "points": 1,
+      "prompt": "যোগ করো: 2,Bob Karim,MARKETING,62000,active",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "textlab/data/employees.csv",
+            "type": "file",
+            "content": "id,name,department,salary,status\n1,Alice Rahman,Engineering,95000,active\n2,Bob Karim,MARKETING,62000,active"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t05",
+      "points": 1,
+      "prompt": "যোগ করো: 3,Carol Islam,engineering,78000,inactive",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "textlab/data/employees.csv",
+            "type": "file",
+            "content": "id,name,department,salary,status\n1,Alice Rahman,Engineering,95000,active\n2,Bob Karim,MARKETING,62000,active\n3,Carol Islam,engineering,78000,inactive"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t06",
+      "points": 1,
+      "prompt": "যোগ করো: 4,David Chowdhury,Sales,55000,active",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "textlab/data/employees.csv",
+            "type": "file",
+            "content": "id,name,department,salary,status\n1,Alice Rahman,Engineering,95000,active\n2,Bob Karim,MARKETING,62000,active\n3,Carol Islam,engineering,78000,inactive\n4,David Chowdhury,Sales,55000,active"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t07",
+      "points": 1,
+      "prompt": "যোগ করো: 5,Eve Ahmed,ENGINEERING,110000,active",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "textlab/data/employees.csv",
+            "type": "file",
+            "content": "id,name,department,salary,status\n1,Alice Rahman,Engineering,95000,active\n2,Bob Karim,MARKETING,62000,active\n3,Carol Islam,engineering,78000,inactive\n4,David Chowdhury,Sales,55000,active\n5,Eve Ahmed,ENGINEERING,110000,active"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t08",
+      "points": 1,
+      "prompt": "যোগ করো: 6,Frank Hossain,Marketing,48000,inactive",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "textlab/data/employees.csv",
+            "type": "file",
+            "content": "id,name,department,salary,status\n1,Alice Rahman,Engineering,95000,active\n2,Bob Karim,MARKETING,62000,active\n3,Carol Islam,engineering,78000,inactive\n4,David Chowdhury,Sales,55000,active\n5,Eve Ahmed,ENGINEERING,110000,active\n6,Frank Hossain,Marketing,48000,inactive"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t09",
+      "points": 1,
+      "prompt": "যোগ করো: 7,Grace Akter,sales,67000,active",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "textlab/data/employees.csv",
+            "type": "file",
+            "content": "id,name,department,salary,status\n1,Alice Rahman,Engineering,95000,active\n2,Bob Karim,MARKETING,62000,active\n3,Carol Islam,engineering,78000,inactive\n4,David Chowdhury,Sales,55000,active\n5,Eve Ahmed,ENGINEERING,110000,active\n6,Frank Hossain,Marketing,48000,inactive\n7,Grace Akter,sales,67000,active"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t10",
+      "points": 1,
+      "prompt": "যোগ করো: 8,Henry Sarkar,SALES,72000,active",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "textlab/data/employees.csv",
+            "type": "file",
+            "content": "id,name,department,salary,status\n1,Alice Rahman,Engineering,95000,active\n2,Bob Karim,MARKETING,62000,active\n3,Carol Islam,engineering,78000,inactive\n4,David Chowdhury,Sales,55000,active\n5,Eve Ahmed,ENGINEERING,110000,active\n6,Frank Hossain,Marketing,48000,inactive\n7,Grace Akter,sales,67000,active\n8,Henry Sarkar,SALES,72000,active"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t11",
+      "points": 1,
+      "prompt": "যোগ করো: 9,Ivy Talukder,marketing,58000,inactive",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "textlab/data/employees.csv",
+            "type": "file",
+            "content": "id,name,department,salary,status\n1,Alice Rahman,Engineering,95000,active\n2,Bob Karim,MARKETING,62000,active\n3,Carol Islam,engineering,78000,inactive\n4,David Chowdhury,Sales,55000,active\n5,Eve Ahmed,ENGINEERING,110000,active\n6,Frank Hossain,Marketing,48000,inactive\n7,Grace Akter,sales,67000,active\n8,Henry Sarkar,SALES,72000,active\n9,Ivy Talukder,marketing,58000,inactive"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t12",
+      "points": 1,
+      "prompt": "যোগ করো (শেষ সারি): 10,Jack Miah,Engineering,89000,active",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "textlab/data/employees.csv",
+            "type": "file",
+            "content": "id,name,department,salary,status\n1,Alice Rahman,Engineering,95000,active\n2,Bob Karim,MARKETING,62000,active\n3,Carol Islam,engineering,78000,inactive\n4,David Chowdhury,Sales,55000,active\n5,Eve Ahmed,ENGINEERING,110000,active\n6,Frank Hossain,Marketing,48000,inactive\n7,Grace Akter,sales,67000,active\n8,Henry Sarkar,SALES,72000,active\n9,Ivy Talukder,marketing,58000,inactive\n10,Jack Miah,Engineering,89000,active"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t13",
+      "points": 3,
+      "section": {
+        "title": "🔍 পর্ব ২: grep — case sensitivity, -w, -c",
+        "note": "grep ডিফল্টে case-sensitive — lowercase 'engineering' খুঁজলে Engineering/ENGINEERING বাদ পড়ে যাবে।"
+      },
+      "prompt": "শুধু lowercase 'engineering' (exact কেস) দিয়ে department খোঁজো — দেখো কয়টা লাইন পাও।",
+      "check": {
+        "require": ["grep"],
+        "forbid": ["-i"],
+        "ref": "grep engineering textlab/data/employees.csv"
+      }
+    },
+    {
+      "id": "t14",
+      "points": 3,
+      "prompt": "এবার case-insensitive-ভাবে খোঁজো — Engineering/engineering/ENGINEERING সবগুলো ধরা পড়ুক।",
+      "check": {
+        "require": ["grep", "-i"],
+        "ref": "grep -i engineering textlab/data/employees.csv"
+      }
+    },
+    {
+      "id": "t15",
+      "points": 3,
+      "prompt": "case-insensitive-ভাবে মোট কয়টা engineering-department লাইন আছে, সেই সংখ্যাটা বের করো (লাইন না দেখিয়ে, শুধু সংখ্যা)।",
+      "check": {
+        "require": ["grep", "-c"],
+        "ref": "grep -ci engineering textlab/data/employees.csv"
+      }
+    },
+    {
+      "id": "t16",
+      "points": 4,
+      "prompt": "'active' দিয়ে সরাসরি খোঁজো (whole-word flag ছাড়া) — খেয়াল করো 'inactive' status-এর লাইনগুলোও চলে আসে কিনা।",
+      "check": {
+        "require": ["grep"],
+        "forbid": ["-w"],
+        "ref": "grep active textlab/data/employees.csv"
+      }
+    },
+    {
+      "id": "t17",
+      "points": 4,
+      "prompt": "এবার whole-word match দিয়ে খোঁজো, যাতে 'inactive' বাদ পড়ে আর শুধু আসল 'active' status-এর লাইনগুলোই আসে।",
+      "check": {
+        "require": ["grep", "-w"],
+        "ref": "grep -w active textlab/data/employees.csv"
+      },
+      "hints": [
+        "grep -w active — 'active' শব্দটা 'inactive'-এর ভেতরের substring, -w ছাড়া দুটোই ধরা পড়ে"
+      ]
+    },
+    {
+      "id": "t18",
+      "points": 3,
+      "prompt": "whole-word active-এর মোট সংখ্যাটা বের করো (লাইন না দেখিয়ে)।",
+      "check": {
+        "require": ["grep", "-c", "-w"],
+        "ref": "grep -cw active textlab/data/employees.csv"
+      }
+    },
+    {
+      "id": "t19",
+      "points": 10,
+      "section": {
+        "title": "🔄 পর্ব ৩: sed দিয়ে department নাম পরিষ্কার করা",
+        "note": "তিনটা নিয়ম, একবারে, case-insensitive (I flag) — মূল ফাইল অক্ষত রেখে ফলাফল একটা নতুন ফাইলে।"
+      },
+      "prompt": "employees.csv-এর তিনটা department-ই (engineering, marketing, sales — যেকোনো কেসে) standard কেসে (Engineering, Marketing, Sales) বদলে দাও, আর ফলাফলটা মূল ফাইল না ঘেঁটে নতুন ফাইল textlab/data/employees_clean.csv-এ সেভ করো।",
+      "check": {
+        "require": ["sed", "engineering", "marketing", "sales", ">"],
+        "paths": [
+          {
+            "path": "textlab/data/employees_clean.csv",
+            "type": "file",
+            "content": "id,name,department,salary,status\n1,Alice Rahman,Engineering,95000,active\n2,Bob Karim,Marketing,62000,active\n3,Carol Islam,Engineering,78000,inactive\n4,David Chowdhury,Sales,55000,active\n5,Eve Ahmed,Engineering,110000,active\n6,Frank Hossain,Marketing,48000,inactive\n7,Grace Akter,Sales,67000,active\n8,Henry Sarkar,Sales,72000,active\n9,Ivy Talukder,Marketing,58000,inactive\n10,Jack Miah,Engineering,89000,active"
+          }
+        ]
+      },
+      "hints": [
+        "sed 's/engineering/Engineering/gI;s/marketing/Marketing/gI;s/sales/Sales/gI' textlab/data/employees.csv > textlab/data/employees_clean.csv",
+        "I flag মানে case-insensitive substitution — Engineering/ENGINEERING/engineering সবগুলোই ধরা পড়বে একটা নিয়মে"
+      ]
+    },
+    {
+      "id": "t20",
+      "points": 4,
+      "prompt": "employees_clean.csv-এর কনটেন্ট দেখো — সব department নাম কি এখন এক রকম কেসে আছে?",
+      "check": {
+        "require": ["cat"],
+        "ref": "cat textlab/data/employees_clean.csv"
+      }
+    },
+    {
+      "id": "t21",
+      "points": 4,
+      "prompt": "নিশ্চিত হও — মূল employees.csv ফাইলটা এখনো আগের মতোই মিশ্র-কেসেই আছে তো (sed মূল ফাইল বদলায়নি)?",
+      "check": { "require": ["cat"], "ref": "cat textlab/data/employees.csv" }
+    },
+    {
+      "id": "t22",
+      "points": 6,
+      "section": {
+        "title": "🧮 পর্ব ৪: awk — field extraction, filter, aggregation",
+        "note": "employees_clean.csv (পরিষ্কার ডেটা) ব্যবহার করবে এখন থেকে।"
+      },
+      "prompt": "header বাদ দিয়ে প্রতিটা employee-র নাম আর department (২য় আর ৩য় কলাম) প্রিন্ট করো।",
+      "check": {
+        "require": ["awk"],
+        "ref": "awk -F',' 'NR > 1 {print $2, $3}' textlab/data/employees_clean.csv"
+      }
+    },
+    {
+      "id": "t23",
+      "points": 6,
+      "prompt": "শুধু যাদের department ঠিক 'Engineering', তাদের নাম আর salary (২য় আর ৪র্থ কলাম) প্রিন্ট করো।",
+      "check": {
+        "require": ["awk"],
+        "ref": "awk -F',' '$3 == \"Engineering\" {print $2, $4}' textlab/data/employees_clean.csv"
+      },
+      "hints": [
+        "awk -F',' '$3 == \"Engineering\" {print $2, $4}' file — string compare করতে double-quote লাগবে"
+      ]
+    },
+    {
+      "id": "t24",
+      "points": 10,
+      "prompt": "যাদের status active এবং salary 80000-এর বেশি — দুটো শর্তই মিলিয়ে, তাদের নাম আর salary প্রিন্ট করো (header বাদ দিয়ে)।",
+      "check": {
+        "require": ["awk"],
+        "ref": "awk -F',' 'NR > 1 && $5 == \"active\" && $4 > 80000 {print $2, $4}' textlab/data/employees_clean.csv"
+      },
+      "hints": [
+        "awk -F',' 'NR > 1 && $5 == \"active\" && $4 > 80000 {print $2, $4}' file"
+      ]
+    },
+    {
+      "id": "t25",
+      "points": 10,
+      "prompt": "প্রতিটা department-এ কতজন করে employee আছে, সেই count টেবিলটা বানাও (associative array + END ব্লক দিয়ে)।",
+      "check": {
+        "require": ["awk", "END"],
+        "ref": "awk -F',' 'NR > 1 {count[$3]++} END {for (d in count) print d, count[d]}' textlab/data/employees_clean.csv"
+      },
+      "hints": [
+        "awk -F',' 'NR > 1 {count[$3]++} END {for (d in count) print d, count[d]}' file"
+      ]
+    },
+    {
+      "id": "t26",
+      "points": 10,
+      "prompt": "সব employee-র গড় (average) salary বের করো, ২ দশমিক ঘর পর্যন্ত (printf দিয়ে)।",
+      "check": {
+        "require": ["awk", "printf", "END"],
+        "ref": "awk -F',' 'NR > 1 {sum += $4; n++} END {printf \"%.2f\", sum/n}' textlab/data/employees_clean.csv"
+      },
+      "hints": [
+        "awk -F',' 'NR > 1 {sum += $4; n++} END {printf \"%.2f\", sum/n}' file"
+      ]
+    },
+    {
+      "id": "t27",
+      "points": 6,
+      "prompt": "প্রতিটা status (active/inactive)-এ কতজন করে আছে, সেই count টেবিলটাও একইভাবে বানাও।",
+      "check": {
+        "require": ["awk", "END"],
+        "ref": "awk -F',' 'NR > 1 {count[$5]++} END {for (st in count) print st, count[st]}' textlab/data/employees_clean.csv"
+      }
+    }
+  ]
+}

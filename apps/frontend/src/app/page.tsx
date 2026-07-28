@@ -1,5 +1,10 @@
 import { DashboardScreen } from "@/components/dashboard/DashboardScreen";
+import { RequireAuth } from "@/components/layout/RequireAuth";
 
 export default function Home() {
-  return <DashboardScreen />;
+  return (
+    <RequireAuth>
+      <DashboardScreen />
+    </RequireAuth>
+  );
 }

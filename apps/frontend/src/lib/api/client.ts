@@ -1,7 +1,7 @@
 import axios, { AxiosInstance, InternalAxiosRequestConfig } from "axios";
 
 const client: AxiosInstance = axios.create({
-  baseURL: `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001"}/api`,
+  baseURL: `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:1001"}/api`,
   timeout: 30000,
   headers: {
     "Content-Type": "application/json",
@@ -80,7 +80,7 @@ client.interceptors.response.use(
       // Request was made but no response received
       console.error(
         "Network Error: Could not connect to backend. Is the server running on",
-        process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001",
+        process.env.NEXT_PUBLIC_API_URL || "http://localhost:1001",
         "?",
       );
     } else {

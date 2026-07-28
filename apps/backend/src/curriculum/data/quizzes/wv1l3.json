@@ -1,0 +1,185 @@
+{
+  "lessonId": "wv1l3",
+  "questions": [
+    {
+      "id": "wv1l3-q01",
+      "difficulty": "easy",
+      "question": "sed মানে কী?",
+      "options": [
+        "Stream Editor",
+        "Search Editor Delete",
+        "Simple Edit Document",
+        "System Edit"
+      ],
+      "answerIndex": 0,
+      "explanation": "sed = stream editor — ফাইলকে একটা স্রোত (stream) হিসেবে লাইন-বাই-লাইন প্রসেস করে।"
+    },
+    {
+      "id": "wv1l3-q02",
+      "difficulty": "easy",
+      "question": "sed 's/old/new/' file.txt চালানোর পর file.txt-এর কী হয় (কোনো extra flag ছাড়া)?",
+      "options": [
+        "file.txt সরাসরি বদলে যায়",
+        "কিছুই বদলায় না — বদলানো টেক্সট শুধু স্ক্রিনে দেখানো হয়",
+        "file.txt মুছে যায়",
+        "একটা নতুন file.txt.new তৈরি হয়"
+      ],
+      "answerIndex": 1,
+      "explanation": "sed ডিফল্টে ফাইল বদলায় না — ফলাফল শুধু stdout-এ দেখায়। ফাইলে লিখতে -i লাগে।"
+    },
+    {
+      "id": "wv1l3-q03",
+      "difficulty": "easy",
+      "question": "sed-এ আসল ফাইলেই বদল লিখতে কোন flag লাগে?",
+      "options": ["-g", "-i", "-n", "-p"],
+      "answerIndex": 1,
+      "explanation": "-i (in-place) দিলে sed সরাসরি ফাইলটাই আপডেট করে দেয়।"
+    },
+    {
+      "id": "wv1l3-q04",
+      "difficulty": "easy",
+      "question": "একই লাইনে pattern একাধিকবার থাকলে, সবগুলো বদলাতে s///-এর কোন flag লাগবে?",
+      "options": ["-a", "g", "-r", "p"],
+      "answerIndex": 1,
+      "explanation": "g (global) flag ছাড়া প্রতি লাইনে শুধু প্রথম মিলটাই বদলায়।"
+    },
+    {
+      "id": "wv1l3-q05",
+      "difficulty": "easy",
+      "question": "sed '/pattern/d' file — এই কমান্ড কী করে?",
+      "options": [
+        "pattern-যুক্ত লাইনগুলো বদলে ফেলে",
+        "pattern-যুক্ত পুরো লাইনগুলো মুছে ফেলে",
+        "শুধু pattern-যুক্ত লাইন দেখায়",
+        "pattern খুঁজে বের করে গণনা করে"
+      ],
+      "answerIndex": 1,
+      "explanation": "d = delete — যে লাইনে pattern মেলে, সেই পুরো লাইনটাই আউটপুট থেকে বাদ পড়ে যায়।"
+    },
+    {
+      "id": "wv1l3-q06",
+      "difficulty": "easy",
+      "question": "sed -i.bak 's/x/y/' file.txt চালালে কী হয়?",
+      "options": [
+        "শুধু .bak ফাইল বানায়, আসল ফাইল বদলায় না",
+        "ফাইল বদলে যায় এবং বদলানোর আগের কপি file.txt.bak নামে সেভ হয়",
+        "error দেয়, .bak একটা ভুল flag",
+        "শুধু .bak extension-এর ফাইলে কাজ করে"
+      ],
+      "answerIndex": 1,
+      "explanation": "-i.bak একই সাথে in-place edit করে আর আগের version-টা .bak extension-সহ backup রাখে।"
+    },
+    {
+      "id": "wv1l3-q07",
+      "difficulty": "medium",
+      "question": "sed '/^HOST=/s/staging/prod/' file.conf — এই কমান্ডের মানে কী?",
+      "options": [
+        "পুরো ফাইলের সব staging বদলে দেবে",
+        "শুধু যে লাইন 'HOST=' দিয়ে শুরু, সেই লাইনেই staging বদলাবে",
+        "HOST= লাইনটাই মুছে ফেলবে",
+        "শুধু প্রথম লাইনে কাজ করবে"
+      ],
+      "answerIndex": 1,
+      "explanation": "/^HOST=/ একটা pattern-address — শুধু সেই ফিল্টার হওয়া লাইনেই পরের s/// কমান্ড প্রয়োগ হয়।"
+    },
+    {
+      "id": "wv1l3-q08",
+      "difficulty": "medium",
+      "question": "sed -i '/^DEBUG=/d; /^$/d' file.conf — এখানে সেমিকোলন (;) কী কাজ করছে?",
+      "options": [
+        "কমান্ডটা ভুল, সেমিকোলন allowed না",
+        "একাধিক sed নিয়ম একই কমান্ডে জোড়া লাগাচ্ছে — DEBUG লাইন আর ফাঁকা লাইন, দুটোই মুছবে",
+        "শুধু প্রথম নিয়মটাই কাজ করবে",
+        "সেমিকোলন মানে OR — যেকোনো একটা মিললেই যথেষ্ট"
+      ],
+      "answerIndex": 1,
+      "explanation": "সেমিকোলন দিয়ে একাধিক sed কমান্ড একই লাইনে জোড়া লাগানো যায় — প্রতিটা নিয়ম আলাদাভাবে, ক্রমানুসারে প্রয়োগ হয়।"
+    },
+    {
+      "id": "wv1l3-q09",
+      "difficulty": "medium",
+      "question": "path-এর মধ্যে / থাকলে (যেমন /var/www বদলে /srv/app) sed-এর জন্য সবচেয়ে পরিষ্কার উপায় কোনটা?",
+      "options": [
+        "প্রতিটা / escape করে \\/var\\/www লেখা",
+        "path পুরোপুরি এড়িয়ে চলা",
+        "delimiter হিসেবে / এর বদলে অন্য চিহ্ন (যেমন #) ব্যবহার করা: sed 's#/var/www#/srv/app#'",
+        "sed দিয়ে path বদলানোই যায় না"
+      ],
+      "answerIndex": 2,
+      "explanation": "sed-এর delimiter বদলানো যায় — # বা | ব্যবহার করলে path-এর ভেতরের / নিয়ে escape করার ঝামেলা লাগে না, পড়তেও সহজ হয়।"
+    },
+    {
+      "id": "wv1l3-q10",
+      "difficulty": "medium",
+      "question": "sed -E 's/([0-9]{4})-([0-9]{2})-([0-9]{2})/\\3-\\2-\\1/' file — এই কমান্ড 2024-01-15-কে কী বানাবে?",
+      "options": [
+        "2024-01-15 (অপরিবর্তিত)",
+        "15-01-2024",
+        "01-15-2024",
+        "error দেবে"
+      ],
+      "answerIndex": 1,
+      "explanation": "তিনটা capture group (\\1=বছর, \\2=মাস, \\3=দিন) replacement-এ উল্টো ক্রমে (\\3-\\2-\\1) বসানো হয়েছে — dd-mm-yyyy ফরম্যাট।"
+    },
+    {
+      "id": "wv1l3-q11",
+      "difficulty": "medium",
+      "question": "sed -n '/ERROR/p' file — এই কমান্ড আসলে কোন টুলের মতো আচরণ করছে?",
+      "options": ["awk", "grep", "sort", "cut"],
+      "answerIndex": 1,
+      "explanation": "-n (auto-print বন্ধ) + p (matched লাইন প্রিন্ট) মিলে sed-কে grep-এর মতো 'শুধু matched লাইন দেখাও' আচরণ দেয়।"
+    },
+    {
+      "id": "wv1l3-q12",
+      "difficulty": "hard",
+      "question": "একই কমান্ড (sed -i 's/x/y/' file) Linux CI pipeline-এ ঠিকমতো চলছে, কিন্তু macOS-এ error দিচ্ছে বা অদ্ভুত আচরণ করছে — কেন?",
+      "options": [
+        "macOS-এ sed নামে কোনো কমান্ডই নেই",
+        "macOS-এর ডিফল্ট BSD sed-এ -i-র সাথে backup extension আর্গুমেন্ট আলাদাভাবে দিতে হয় (sed -i '' 's/x/y/' file); Linux-এর GNU sed-এ সেটা optional",
+        "macOS sed case-insensitive হয়ে যায় ডিফল্টে",
+        "macOS-এ sed শুধু .txt ফাইলে কাজ করে"
+      ],
+      "answerIndex": 1,
+      "explanation": "GNU sed (Linux) আর BSD sed (macOS)-এর -i flag-এর syntax আলাদা — BSD sed backup extension-কে বাধ্যতামূলক আলাদা argument হিসেবে চায়, খালি রাখতে চাইলেও '' লিখতে হয়। এটা cross-platform script লেখার একটা পরিচিত সমস্যা।"
+    },
+    {
+      "id": "wv1l3-q13",
+      "difficulty": "hard",
+      "question": "sed 's/error/ERROR/' log.txt চালিয়ে টার্মিনালে ঠিক ফলাফল দেখে, ভেবে নিলে কাজ শেষ। পরে দেখা গেল log.txt-এর আসল কন্টেন্ট বদলায়নি — সমস্যাটা কোথায়, আর ঠিক করার উপায়?",
+      "options": [
+        "sed-এর bug, আবার চালাতে হবে",
+        "-i flag দেওয়া হয়নি — sed শুধু stdout-এ দেখিয়েছিল, ফাইলে লেখেনি। ঠিক করতে sed -i চালাতে হবে",
+        "log.txt-এর permission ভুল ছিল",
+        "sed শুধু .conf ফাইলে কাজ করে, .log-এ না"
+      ],
+      "answerIndex": 1,
+      "explanation": "এটাই sed-এর সবচেয়ে কমন ভুল বোঝা — -i ছাড়া sed নিরাপদ preview mode-এ চলে, ফাইল বদলায় না। স্ক্রিনে ঠিক ফলাফল দেখা মানেই ফাইল বদলে গেছে না।"
+    },
+    {
+      "id": "wv1l3-q14",
+      "difficulty": "hard",
+      "question": "production-এ sed -i দিয়ে bulk find-replace চালানোর আগে সবচেয়ে নিরাপদ practice কোনটা?",
+      "options": [
+        "সরাসরি -i দিয়ে চালিয়ে ফেলা, sed নির্ভরযোগ্য টুল",
+        "প্রথমে -i ছাড়া চালিয়ে output preview করা, তারপর -i.bak দিয়ে backup রেখে চালানো, আর script-এ test environment-এ যাচাই করে নেওয়া",
+        "শুধু root user হিসেবে চালানো",
+        "sed-এর বদলে সবসময় vim দিয়ে হাতে বদলানো"
+      ],
+      "answerIndex": 1,
+      "explanation": "-i সরাসরি ফাইল বদলে দেয় বলে ভুল pattern হলে ডেটা নষ্ট হতে পারে। preview → backup-সহ in-place → test environment-এ যাচাই — এই ধাপগুলো production-grade automation-এর standard practice।"
+    },
+    {
+      "id": "wv1l3-q15",
+      "difficulty": "hard",
+      "question": "sed 's/staging/prod/g' *.conf (একাধিক ফাইলে, -i ছাড়া) চালালে আউটপুট ফরম্যাট কেমন হবে?",
+      "options": [
+        "সব ফাইলের কন্টেন্ট মিশে একটা বড় stream হিসেবে দেখাবে, ফাইলের নাম আলাদা করে বলবে না",
+        "প্রতিটা ফাইলের নামসহ আলাদা section আকারে দেখাবে",
+        "শুধু প্রথম ফাইলটাই প্রসেস হবে",
+        "error দেবে, একাধিক ফাইলে sed চলে না"
+      ],
+      "answerIndex": 0,
+      "explanation": "sed (grep-এর বিপরীতে) একাধিক ফাইলকে একটাই continuous stream হিসেবে ধরে প্রসেস করে stdout-এ — filename prefix দেখায় না (grep -r যেমন দেখায়)। তাই -i ছাড়া bulk multi-file preview করতে গেলে কোন লাইন কোন ফাইলের বোঝা কঠিন হতে পারে।"
+    }
+  ]
+}

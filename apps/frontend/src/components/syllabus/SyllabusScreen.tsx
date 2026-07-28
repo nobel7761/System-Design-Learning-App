@@ -40,7 +40,7 @@ function LessonRow({ lesson }: { lesson: SyllabusLesson }) {
 
   const row = (
     <div
-      className={`flex items-center justify-between rounded-lg px-3 py-2 ${
+      className={`flex flex-col gap-1 rounded-lg px-3 py-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3 ${
         lesson.status === "current"
           ? "bg-indigo-50 ring-1 ring-indigo-200"
           : lesson.status === "done"
@@ -48,7 +48,7 @@ function LessonRow({ lesson }: { lesson: SyllabusLesson }) {
             : "opacity-60"
       }`}
     >
-      <div className="flex items-center gap-2 text-sm">
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
         <span>{icon}</span>
         <span
           className={
@@ -68,14 +68,16 @@ function LessonRow({ lesson }: { lesson: SyllabusLesson }) {
           </Badge>
         )}
       </div>
-      <div className="flex items-center gap-3 text-xs text-slate-400">
+      <div className="flex shrink-0 items-center gap-3 text-xs text-slate-400">
         {lesson.bestScore !== null && <span>সেরা: {lesson.bestScore}%</span>}
         <span>{lesson.estMinutes} min</span>
       </div>
     </div>
   );
 
-  if (lesson.status !== "locked" && lesson.contentReady) {
+  // Content is always readable once it exists — only the quiz (inside the
+  // lesson page) stays gated server-side until earlier lessons are done.
+  if (lesson.contentReady) {
     return (
       <Link
         href={`/lesson/${lesson.id}`}

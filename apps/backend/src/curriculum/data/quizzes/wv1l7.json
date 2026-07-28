@@ -1,0 +1,184 @@
+{
+  "lessonId": "wv1l7",
+  "passPercent": 95,
+  "sample": { "easy": 5, "medium": 6, "hard": 4 },
+  "questions": [
+    {
+      "id": "wv1l7-q01",
+      "difficulty": "easy",
+      "question": "cmd > file.txt চালালে file.txt আগে থেকে থাকলে কী হয়?",
+      "options": [
+        "পুরনো কনটেন্ট মুছে নতুন কনটেন্ট লেখা হয় (overwrite)",
+        "নতুন কনটেন্ট শেষে যোগ হয় (append)",
+        "error দেয়",
+        "কিছুই হয় না"
+      ],
+      "answerIndex": 0,
+      "explanation": "> সবসময় ফাইলটাকে শূন্য থেকে লেখে — আগের কনটেন্ট মুছে যায়। যোগ করতে চাইলে >> লাগে।"
+    },
+    {
+      "id": "wv1l7-q02",
+      "difficulty": "easy",
+      "question": "cmd > file.txt একই কমান্ড পরপর দুইবার চালালে file.txt-এর লাইন সংখ্যা কী হবে?",
+      "options": [
+        "দ্বিগুণ হয়ে যাবে",
+        "একই থাকবে — প্রতিবার নতুন করে overwrite হয়",
+        "প্রথমবার যা ছিল তাই মুছে ফাঁকা হয়ে যাবে",
+        "error দেবে দ্বিতীয়বার"
+      ],
+      "answerIndex": 1,
+      "explanation": "> প্রতিবার শূন্য থেকে লেখে, তাই একই কমান্ড যতবারই চালাও, ফলাফল (লাইন সংখ্যা) একই থাকে — জমা হয় না।"
+    },
+    {
+      "id": "wv1l7-q03",
+      "difficulty": "easy",
+      "question": "wc -l < file.txt আর wc -l file.txt — এই দুইটার আউটপুটে পার্থক্য কী?",
+      "options": [
+        "কোনো পার্থক্য নেই",
+        "< দিয়ে দিলে filename ছাড়া শুধু সংখ্যা দেখায়, filename দিলে filename-সহ দেখায়",
+        "< দিয়ে দিলে error দেয়",
+        "< দিয়ে দিলে লাইন সংখ্যা ভুল আসে"
+      ],
+      "answerIndex": 1,
+      "explanation": "< দিয়ে ফাইলটা stdin হিসেবে যায় — wc জানে না ফাইলের নাম কী, তাই শুধু সংখ্যা দেখায়। filename argument দিলে filename-সহ দেখায়।"
+    },
+    {
+      "id": "wv1l7-q04",
+      "difficulty": "easy",
+      "question": "stdout আর stderr — এই দুইটা স্ট্রিমের নম্বর (file descriptor) কী কী?",
+      "options": ["0 আর 1", "1 আর 2", "2 আর 3", "স্ট্রিমের কোনো নম্বর নেই"],
+      "answerIndex": 1,
+      "explanation": "stdin = 0, stdout = 1, stderr = 2 — এই নম্বরগুলোই 2> বা 2>&1-এর মতো redirection সিনট্যাক্সে ব্যবহার হয়।"
+    },
+    {
+      "id": "wv1l7-q05",
+      "difficulty": "easy",
+      "question": "cmd 2>/dev/null চালালে error message-এর কী হয়?",
+      "options": [
+        "স্ক্রিনে দেখায়",
+        "একটা ফাইলে সেভ হয়",
+        "সম্পূর্ণ discard হয়ে যায়, কোথাও থাকে না",
+        "প্রোগ্রাম বন্ধ হয়ে যায়"
+      ],
+      "answerIndex": 2,
+      "explanation": "/dev/null একটা বিশেষ 'ব্ল্যাক হোল' ফাইল — যা কিছু সেখানে redirect করা হয়, তা চিরতরে হারিয়ে যায়।"
+    },
+    {
+      "id": "wv1l7-q06",
+      "difficulty": "medium",
+      "question": "cmd 2> err.txt চালালে stdout-এর কী হয় (কমান্ড সফল হলে)?",
+      "options": [
+        "stdout-ও err.txt-এ চলে যায়",
+        "stdout স্বাভাবিকভাবে স্ক্রিনে দেখায়, শুধু stderr err.txt-এ যায়",
+        "stdout discard হয়ে যায়",
+        "কমান্ড error দেয়"
+      ],
+      "answerIndex": 1,
+      "explanation": "2> শুধু stderr (channel 2) redirect করে — stdout (channel 1) অপরিবর্তিত থাকে, স্বাভাবিকভাবে স্ক্রিনে দেখায়।"
+    },
+    {
+      "id": "wv1l7-q07",
+      "difficulty": "medium",
+      "question": "cmd > out.txt 2>&1 — এখানে 2>&1-এর কাজ কী?",
+      "options": [
+        "stderr-কে বন্ধ করে দেওয়া",
+        "stderr-কে stdout-এর মতো একই জায়গায় (এখানে out.txt) পাঠানো",
+        "stdout-কে বন্ধ করে দেওয়া",
+        "শুধু error কোড 1 হলে কাজ করে"
+      ],
+      "answerIndex": 1,
+      "explanation": "2>&1 মানে 'stderr-কে stdout যেখানে যাচ্ছে সেখানেই পাঠাও' — > out.txt-এর পরে থাকায় stdout ইতিমধ্যে out.txt-এ যাচ্ছে, তাই stderr-ও সেখানেই যায়, দুটোই এক ফাইলে জমা হয়।"
+    },
+    {
+      "id": "wv1l7-q08",
+      "difficulty": "medium",
+      "question": "grep \"500\" access.log | wc -l — এই pipe-এ wc-এর stdin কোথা থেকে আসে?",
+      "options": [
+        "access.log ফাইল থেকে সরাসরি",
+        "grep-এর stdout থেকে — grep যা match করে দেখায়, সেটাই wc-এর ইনপুট",
+        "wc নিজে access.log পড়ে",
+        "কোনো ইনপুট আসে না, wc ফাঁকা গণনা করে"
+      ],
+      "answerIndex": 1,
+      "explanation": "| (pipe) একটা কমান্ডের stdout-কে পরের কমান্ডের stdin বানিয়ে দেয় — grep-এর ম্যাচ করা লাইনগুলোই wc গোনে।"
+    },
+    {
+      "id": "wv1l7-q09",
+      "difficulty": "medium",
+      "question": "awk '{print $1}' file | sort | uniq -c | sort -rn — এই চেইনে uniq -c-এর ঠিক আগে sort কেন লাগে?",
+      "options": [
+        "sort ছাড়া uniq কাজই করে না",
+        "uniq শুধু পাশাপাশি (adjacent) ডুপ্লিকেট লাইন গোনে, তাই একই মানগুলো আগে sort করে কাছাকাছি আনতে হয়",
+        "sort করলে দ্রুত হয়",
+        "এটা কোনো কারণ ছাড়াই লেখা হয়"
+      ],
+      "answerIndex": 1,
+      "explanation": "uniq শুধু পরপর (adjacent) ডুপ্লিকেট ধরে, পুরো ফাইলে ছড়িয়ে থাকা ডুপ্লিকেট না — তাই আগে sort করে একই মানগুলোকে একসাথে আনতে হয়।"
+    },
+    {
+      "id": "wv1l7-q10",
+      "difficulty": "medium",
+      "question": "grep \"200\" access.log | tee saved.txt | wc -l — এখানে tee কী করে?",
+      "options": [
+        "শুধু ফাইলে সেভ করে, পরের কমান্ডে কিছু পাঠায় না",
+        "ডেটাটা একই সাথে saved.txt-এ লেখে, আবার হুবহু পরের কমান্ডেও (wc) পাঠিয়ে দেয়",
+        "pipe-টা বন্ধ করে দেয়",
+        "শুধু গণনা করে, ফাইলে কিছু লেখে না"
+      ],
+      "answerIndex": 1,
+      "explanation": "tee একটা 'T-জাংশন'-এর মতো — stdin দিয়ে যা আসে তা হুবহু একটা ফাইলে লেখে, আবার একই ডেটা stdout দিয়ে পরের কমান্ডেও পাঠিয়ে দেয়, pipe না ভেঙে।"
+    },
+    {
+      "id": "wv1l7-q11",
+      "difficulty": "hard",
+      "question": "একটা deployment script-এ cmd > out.txt 2>err.txt লেখা আছে — কিন্তু পরে দেখা গেল out.txt আর err.txt দুটোতেই মিলিয়ে ডেটা আছে, আলাদা হয়নি। এমনটা কেন হতে পারে?",
+      "options": [
+        "bash-এর bug",
+        "আসলে ভুলবশত 2>&1 লেখা হয়েছিল (out.txt আর err.txt আলাদা রাখতে হলে সত্যিই 2> err.txt লাগে, 2>&1 না)",
+        "script permission ভুল ছিল",
+        "> আর 2> একসাথে ব্যবহার করা যায় না"
+      ],
+      "answerIndex": 1,
+      "explanation": "2>&1 stderr-কে stdout-এর destination-এই পাঠায় (মিলিয়ে ফেলে) — আলাদা ফাইলে stderr রাখতে হলে ঠিক 2> err.txt (আলাদা target) লাগে, &1 ছাড়া।"
+    },
+    {
+      "id": "wv1l7-q12",
+      "difficulty": "hard",
+      "question": "একটা cron job-এর আউটপুট পুরোপুরি silent রাখতে চাও (কোনো email/log যেন না জমে) — stdout আর stderr দুটোই discard করতে সবচেয়ে সঠিক syntax কোনটা?",
+      "options": [
+        "cmd > /dev/null",
+        "cmd 2>/dev/null",
+        "cmd > /dev/null 2>&1",
+        "cmd | /dev/null"
+      ],
+      "answerIndex": 2,
+      "explanation": "cmd > /dev/null শুধু stdout discard করে, stderr স্ক্রিনে/মেইলে থেকে যায়। পুরোপুরি silent করতে stdout-কে /dev/null-এ পাঠিয়ে, তারপর stderr-কে সেই stdout-এর (এখন /dev/null) সাথে merge করতে হয় — cmd | /dev/null সিনট্যাক্সগতভাবেই ভুল, pipe কোনো ফাইলে যায় না।"
+    },
+    {
+      "id": "wv1l7-q13",
+      "difficulty": "hard",
+      "question": "grep \"ERROR\" log1.txt log2.txt | sort | uniq -c | sort -rn — কোন লগ ফাইলে ERROR সবচেয়ে বেশি এসেছে সেটা বের করতে চাইলে এই চেইনে কী সমস্যা হতে পারে?",
+      "options": [
+        "কোনো সমস্যা নেই, ঠিকভাবেই ফাইল-ভিত্তিক গণনা দেবে",
+        "grep একাধিক ফাইলে চালালে প্রতি লাইনের আগে filename prefix বসায় (log1.txt:...) — এটা মাথায় না রাখলে uniq/sort ভুল জিনিস গুনবে (লাইনের কনটেন্ট গুনছে, ফাইলপ্রতি সংখ্যা না)",
+        "sort -rn ভুল ফলাফল দেবে সবসময়",
+        "uniq -c একাধিক ফাইলে কাজ করে না"
+      ],
+      "answerIndex": 1,
+      "explanation": "একাধিক ফাইলে grep চালালে প্রতি ম্যাচের আগে filename: prefix বসে — এই চেইনটা আসলে ইউনিক ERROR লাইন গুনছে filename-সহ, ফাইলপ্রতি মোট সংখ্যা না। ফাইলপ্রতি গুনতে চাইলে grep -c ব্যবহার করা ভালো।"
+    },
+    {
+      "id": "wv1l7-q14",
+      "difficulty": "hard",
+      "question": "cmd < input.txt > output.txt চালানো সম্ভব — এখানে < আর > একসাথে কী বোঝায়?",
+      "options": [
+        "input.txt-কে output.txt-এ কপি করে",
+        "cmd input.txt থেকে পড়বে (stdin), আর output.txt-এ লিখবে (stdout) — দুই দিকই redirect করা",
+        "এটা একটা syntax error",
+        "শুধু < কাজ করবে, > ইগনোর হবে"
+      ],
+      "answerIndex": 1,
+      "explanation": "< আর > সম্পূর্ণ স্বাধীন — একসাথে ব্যবহার করলে stdin আর stdout দুটোই আলাদা ফাইলে redirect হয়, যেমন একটা filter কমান্ড ইনপুট ফাইল থেকে পড়ে আউটপুট ফাইলে লিখতে পারে।"
+    }
+  ]
+}

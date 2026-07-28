@@ -10,6 +10,11 @@ import {
 
 interface AuthContextType {
   token: string | null;
+  // True until the initial localStorage read completes. Consumers must wait
+  // for this to go false before treating a null token as "logged out" —
+  // otherwise a protected page fires its API call (and 401s) during the one
+  // tick before the stored token is loaded.
+  isLoading: boolean;
   setToken: (token: string | null) => void;
 }
 
@@ -17,6 +22,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [token, setTokenState] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     // Load token from localStorage on mount
@@ -25,6 +31,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         localStorage.getItem("accessToken") || localStorage.getItem("token");
       setTokenState(storedToken);
     }
+    setIsLoading(false);
   }, []);
 
   const setToken = (newToken: string | null) => {
@@ -40,7 +47,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ token, setToken }}>
+    <AuthContext.Provider value={{ token, isLoading, setToken }}>
       {children}
     </AuthContext.Provider>
   );

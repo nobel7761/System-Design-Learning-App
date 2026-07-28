@@ -1,0 +1,184 @@
+{
+  "lessonId": "wv1l8",
+  "passPercent": 95,
+  "sample": { "easy": 5, "medium": 6, "hard": 4 },
+  "questions": [
+    {
+      "id": "wv1l8-q01",
+      "difficulty": "easy",
+      "question": "grep engineering file.csv চালালে file-এ থাকা 'Engineering' (বড় হাতের E) লাইনটা কি ধরা পড়বে?",
+      "options": [
+        "হ্যাঁ, ধরা পড়বে",
+        "না, grep ডিফল্টে case-sensitive — শুধু lowercase 'engineering'-ই মিলবে",
+        "error দেবে",
+        "সব লাইনই ধরা পড়বে"
+      ],
+      "answerIndex": 1,
+      "explanation": "grep ডিফল্টে case-sensitive — 'Engineering' আর 'engineering' আলাদা স্ট্রিং হিসেবে গণ্য হয়, -i ছাড়া মিলবে না।"
+    },
+    {
+      "id": "wv1l8-q02",
+      "difficulty": "easy",
+      "question": "সব কেসের (Engineering/ENGINEERING/engineering) variant একসাথে ধরতে কোন flag লাগবে?",
+      "options": ["-w", "-c", "-i", "-v"],
+      "answerIndex": 2,
+      "explanation": "-i (ignore case) দিলে grep case-insensitive হয়ে যায় — বড়-ছোট হাতের অক্ষর একই ধরা হয়।"
+    },
+    {
+      "id": "wv1l8-q03",
+      "difficulty": "easy",
+      "question": "grep active file.csv চালালে status কলামে 'inactive' থাকা লাইনগুলোরও কী হয়?",
+      "options": [
+        "বাদ পড়ে যায়",
+        "সেগুলোও ধরা পড়ে — কারণ 'active' শব্দটা 'inactive'-এর ভেতরেও আছে (substring)",
+        "error দেয়",
+        "শুধু 'inactive' লাইনই দেখায়"
+      ],
+      "answerIndex": 1,
+      "explanation": "grep substring match করে — 'active' 'inactive'-এর ভেতরেও present, তাই -w ছাড়া দুটোই মেলে।"
+    },
+    {
+      "id": "wv1l8-q04",
+      "difficulty": "easy",
+      "question": "শুধু আসল 'active' status ধরতে (inactive বাদ দিয়ে) কোন flag লাগবে?",
+      "options": [
+        "-w (whole word)",
+        "-r (recursive)",
+        "-l (filename only)",
+        "-x"
+      ],
+      "answerIndex": 0,
+      "explanation": "-w দিয়ে grep পুরো শব্দ হিসেবে মেলায় — 'active' শব্দটা larger word (inactive)-এর অংশ হলে সেটা বাদ যায়।"
+    },
+    {
+      "id": "wv1l8-q05",
+      "difficulty": "easy",
+      "question": "sed 's/engineering/Engineering/gI' — এখানে I flag (বড় হাতের I) কী করে?",
+      "options": [
+        "global replace করে",
+        "case-insensitive ভাবে match করে (Engineering/ENGINEERING/engineering সবগুলো)",
+        "শুধু প্রথম লাইনে কাজ করে",
+        "ফাইল মুছে ফেলে"
+      ],
+      "answerIndex": 1,
+      "explanation": "sed-এ I (বড় হাতের) flag মানে case-insensitive substitution — pattern-টা যেকোনো কেসেই মিললেই বদলে দেবে।"
+    },
+    {
+      "id": "wv1l8-q06",
+      "difficulty": "medium",
+      "question": "sed '...' employees.csv > employees_clean.csv (কোনো -i ছাড়া, > দিয়ে নতুন ফাইলে) চালানোর পর employees.csv-এর কী হয়?",
+      "options": [
+        "employees.csv বদলে যায়",
+        "employees.csv অপরিবর্তিত থাকে — ফলাফল শুধু নতুন ফাইলে (employees_clean.csv) যায়",
+        "employees.csv মুছে যায়",
+        "দুটো ফাইলই একসাথে বদলে যায়"
+      ],
+      "answerIndex": 1,
+      "explanation": "-i ছাড়া sed শুধু ফলাফল stdout-এ দেয় — সেটা > দিয়ে redirect করলে নতুন ফাইলে যায়, মূল ফাইল টাচও হয় না।"
+    },
+    {
+      "id": "wv1l8-q07",
+      "difficulty": "medium",
+      "question": "awk -F',' '$3 == \"Engineering\" {print $2, $4}' file — এখানে \"Engineering\"-এর চারপাশে double-quote কেন লাগবে?",
+      "options": [
+        "awk-এ string literal compare করতে quote লাগে, নাহলে Engineering-কে একটা variable নাম ভাবা হবে",
+        "quote ছাড়া awk error দেয় সবসময়",
+        "শুধু style, কোনো কারণ নেই",
+        "quote দিলে case-insensitive হয়ে যায়"
+      ],
+      "answerIndex": 0,
+      "explanation": "quote ছাড়া লিখলে awk Engineering-কে একটা identifier/variable হিসেবে ধরবে (যার মান খালি) — string literal বোঝাতে অবশ্যই quote লাগে।"
+    },
+    {
+      "id": "wv1l8-q08",
+      "difficulty": "medium",
+      "question": "awk -F',' 'NR > 1 && $5 == \"active\" && $4 > 80000 {...}' — এখানে && দিয়ে দুটো শর্ত জোড়া লাগানোর মানে কী?",
+      "options": [
+        "যেকোনো একটা শর্ত মিললেই চলবে (OR)",
+        "দুটো শর্তই একসাথে সত্যি হতে হবে (AND)",
+        "প্রথম শর্তটাই যথেষ্ট, দ্বিতীয়টা ইগনোর হয়",
+        "&& মানে NOT"
+      ],
+      "answerIndex": 1,
+      "explanation": "&& হলো logical AND — দুই পাশের শর্ত দুটোই সত্যি হলে তবেই পুরো condition true হবে এবং action ব্লক চলবে।"
+    },
+    {
+      "id": "wv1l8-q09",
+      "difficulty": "medium",
+      "question": "awk-এ count[$3]++ ... END {for (d in count) print d, count[d]} — এই প্যাটার্নটা কী কাজ করে?",
+      "options": [
+        "শুধু মোট লাইন সংখ্যা গোনে",
+        "প্রতিটা আলাদা $3 মানের (যেমন department) জন্য কতবার এসেছে তার একটা frequency count টেবিল বানায়",
+        "$3 কলামের সব মান যোগ করে",
+        "প্রথম $3 মানটাই শুধু দেখায়"
+      ],
+      "answerIndex": 1,
+      "explanation": "associative array count-এ প্রতিটা department-কে key বানিয়ে প্রতিবার দেখা হলে ++ করা হয় — END ব্লকে সেই key-value জোড়াগুলো (department, তার count) প্রিন্ট হয়।"
+    },
+    {
+      "id": "wv1l8-q10",
+      "difficulty": "medium",
+      "question": "awk 'NR > 1 {sum += $4; n++} END {printf \"%.2f\", sum/n}' — NR > 1 এখানে কেন দরকার?",
+      "options": [
+        "পারফরম্যান্সের জন্য",
+        "প্রথম লাইনটা (header) numeric salary না হওয়ায়, সেটা যোগফলে ঢুকিয়ে ফেলা এড়াতে",
+        "sum ভ্যারিয়েবল ছাড়া কাজ করে না",
+        "এটা আবশ্যিক syntax, বাদ দিলে error"
+      ],
+      "answerIndex": 1,
+      "explanation": "header লাইনের 4th কলাম 'salary' (একটা টেক্সট, সংখ্যা না) — সেটা sum-এ যোগ হলে ভুল ফলাফল আসবে, তাই NR > 1 দিয়ে header বাদ দেওয়া হয়।"
+    },
+    {
+      "id": "wv1l8-q11",
+      "difficulty": "hard",
+      "question": "একটা প্রোডাকশন CSV-তে department কলামে ৫ রকম কেস-ভ্যারিয়েন্ট আছে। sed দিয়ে normalize করার আগে grep -ci দিয়ে যাচাই করাটা কেন গুরুত্বপূর্ণ অভ্যাস?",
+      "options": [
+        "grep ছাড়া sed কাজ করে না",
+        "normalize করার আগে বোঝা দরকার আসলে কতগুলো লাইন/ভ্যারিয়েন্ট প্রভাবিত হবে — যাতে sed-এর ফলাফল পরে যাচাই করা যায় (প্রত্যাশিত সংখ্যার সাথে মিলছে কিনা)",
+        "grep -ci দিয়ে ফাইল ব্যাকআপ হয়ে যায়",
+        "এটা কোনো বাস্তব সুবিধা দেয় না"
+      ],
+      "answerIndex": 1,
+      "explanation": "আগে থেকে জানা থাকলে (যেমন 'engineering-ভ্যারিয়েন্ট সব মিলিয়ে ৪টা লাইন') normalize করার পরের ফলাফল সহজে verify করা যায় — সংখ্যা না মিললেই বোঝা যাবে কোনো ভ্যারিয়েন্ট বাদ পড়েছে বা regex ভুল হয়েছে।"
+    },
+    {
+      "id": "wv1l8-q12",
+      "difficulty": "hard",
+      "question": "grep -w active file.csv দিয়ে 'active' status বের করার সময়, যদি কোনো name কলামে 'Active Solutions Ltd'-এর মতো টেক্সট থাকতো, তাহলে কী সমস্যা হতে পারতো?",
+      "options": [
+        "কোনো সমস্যা হতো না",
+        "-w শুধু 'word boundary' দেখে, কোন কলামে match হলো তা বোঝে না — তাই ভুল কলামে (company name-এ) থাকা 'Active' শব্দও লাইন হিসেবে ধরা পড়ে যেতে পারে",
+        "grep automatically শুধু status কলামেই সার্চ করে",
+        "-w থাকলে অন্য কলাম ইগনোর হয়ে যায়"
+      ],
+      "answerIndex": 1,
+      "explanation": "grep পুরো লাইনে প্যাটার্ন খোঁজে, কলাম বোঝে না — -w দিয়ে শুধু 'সম্পূর্ণ শব্দ' নিশ্চিত হয়, কিন্তু কোন কলামে সেটা আছে তা না। কলাম-নির্দিষ্ট শর্তের জন্য awk-এর $N ব্যবহার করা বেশি নির্ভরযোগ্য।"
+    },
+    {
+      "id": "wv1l8-q13",
+      "difficulty": "hard",
+      "question": "awk-এ count[$3]++ ব্যবহার করার সময় $3-এ যদি normalize-না-করা মিশ্র কেসের মান থাকতো (sed চালানোর আগেই), তাহলে count টেবিলে কী সমস্যা হতো?",
+      "options": [
+        "কোনো সমস্যা হতো না, awk automatically case-insensitive",
+        "'Engineering', 'engineering', 'ENGINEERING' — প্রতিটাকে আলাদা key হিসেবে গণনা করতো, একটা department-এর প্রকৃত মোট সংখ্যা তিন ভাগে ভাগ হয়ে যেত",
+        "awk error দিত",
+        "count শুধু প্রথম variant-টাই গণনা করতো"
+      ],
+      "answerIndex": 1,
+      "explanation": "awk-এর string comparison/array key case-sensitive — normalize না করলে একই department-এর কেস-ভ্যারিয়েন্টগুলো আলাদা আলাদা key হয়ে যেত, ফলে ভুল (বিভক্ত) count আসতো। এজন্যই aggregation-এর আগে sed দিয়ে normalize করাটা জরুরি ছিল।"
+    },
+    {
+      "id": "wv1l8-q14",
+      "difficulty": "hard",
+      "question": "একটা workflow-এ প্রথমে grep দিয়ে explore, তারপর sed দিয়ে clean, তারপর awk দিয়ে aggregate করা হলো — এই ক্রমে কাজ করার সবচেয়ে বড় সুবিধা কী?",
+      "options": [
+        "এটা শুধু style, কোনো বাস্তব সুবিধা নেই",
+        "প্রতিটা ধাপ পরেরটার জন্য নির্ভরযোগ্য ইনপুট তৈরি করে — explore করে সমস্যা বোঝা, clean করে ডেটা normalize করা, তারপরই aggregation করলে ভুল বিভক্ত ফলাফল (যেমন একই department তিনভাগে ভাগ হওয়া) এড়ানো যায়",
+        "grep, sed, awk আলাদাভাবে ব্যবহার করা যায় না",
+        "এই ক্রমে না করলে কমান্ড error দেয়"
+      ],
+      "answerIndex": 1,
+      "explanation": "নোংরা ডেটার উপর সরাসরি aggregation চালালে ভুল ফলাফল আসে (কেস-ভ্যারিয়েন্ট আলাদা গণনা হয়) — তাই explore → clean → aggregate এই ক্রমটা বাস্তব ডেটা ইঞ্জিনিয়ারিং-এর একটা standard pattern।"
+    }
+  ]
+}

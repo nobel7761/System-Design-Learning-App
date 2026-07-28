@@ -1,0 +1,85 @@
+{
+  "lessonId": "wv1l4",
+  "commands": [
+    {
+      "command": "awk '{print $1, $3}' file",
+      "usage": "প্রতিটা লাইনকে field-এ ভেঙে নির্দিষ্ট কলাম দেখায়।",
+      "parts": [
+        { "token": "$0", "meaning": "পুরো লাইন" },
+        { "token": "$1, $2...", "meaning": "১ম, ২য়... field" },
+        { "token": "NF", "meaning": "এই লাইনে মোট field সংখ্যা" },
+        { "token": "NR", "meaning": "এখন পর্যন্ত মোট লাইন সংখ্যা" }
+      ],
+      "example": "awk '{print $1, $3}' access.log"
+    },
+    {
+      "command": "awk -F',' '{...}' file",
+      "usage": "field আলাদা করার delimiter বদলায় (ডিফল্ট স্পেস/ট্যাব)।",
+      "parts": [
+        { "token": "-F','", "meaning": "কমা দিয়ে field ভাগ করো — CSV-র জন্য" }
+      ],
+      "example": "awk -F',' '{print $2}' employees.csv"
+    },
+    {
+      "command": "awk 'NR>1 {...}' file",
+      "usage": "CSV-র header (১ম লাইন) বাদ দিয়ে বাকি সব লাইনে কাজ করে।",
+      "parts": [{ "token": "NR > 1", "meaning": "১ নম্বর লাইন বাদে সব" }],
+      "example": "awk -F',' 'NR>1 {print $2}' employees.csv"
+    },
+    {
+      "command": "awk '$3 == \"X\" {...}' file",
+      "usage": "field-এর মান শর্ত মেলালে action চালায় — &&/|| দিয়ে একাধিক শর্ত।",
+      "parts": [
+        {
+          "token": "==",
+          "meaning": "সমান (quote দিলে string তুলনা, না দিলে numeric)"
+        },
+        { "token": "&&", "meaning": "এবং" },
+        { "token": "||", "meaning": "অথবা" }
+      ],
+      "example": "awk -F',' 'NR>1 && $5==\"active\" && $4>80000 {print $2}' employees.csv"
+    },
+    {
+      "command": "awk 'BEGIN{...} {...} END{...}' file",
+      "usage": "BEGIN ইনপুট পড়ার আগে একবার, END সব পড়া শেষে একবার চলে।",
+      "parts": [
+        { "token": "BEGIN", "meaning": "শুরুর আগে — header/init" },
+        { "token": "END", "meaning": "শেষে — summary/total" }
+      ],
+      "example": "awk 'BEGIN{print \"Report:\"} NR>1{print $2} END{print \"Total:\", NR-1}' file.csv"
+    },
+    {
+      "command": "arr[$key]++ ... for (k in arr)",
+      "usage": "associative array দিয়ে group-by/frequency-count — awk-এর সবচেয়ে শক্তিশালী idiom।",
+      "parts": [
+        {
+          "token": "arr[$3]++",
+          "meaning": "৩ নম্বর field-কে key ধরে counter বাড়াও"
+        },
+        {
+          "token": "for (k in arr)",
+          "meaning": "প্রতিটা unique key ঘুরে দেখাও (ক্রম গ্যারান্টিড না)"
+        }
+      ],
+      "example": "awk -F',' 'NR>1{count[$3]++} END{for(d in count) print count[d], d}' employees.csv"
+    },
+    {
+      "command": "printf \"%.1f\\n\", x",
+      "usage": "C-স্টাইল ফরম্যাট করা আউটপুট — দশমিক স্থান/প্রস্থ নিয়ন্ত্রণ।",
+      "parts": [
+        { "token": "%s", "meaning": "string" },
+        { "token": "%d", "meaning": "integer" },
+        { "token": "%.1f", "meaning": "float, ১ দশমিক স্থান" }
+      ],
+      "example": "awk '{sum+=$4; n++} END {printf \"Average: %.0f\\n\", sum/n}' file"
+    },
+    {
+      "command": "gsub(/pat/, \"repl\")",
+      "usage": "awk-এর ভেতরে sed-স্টাইল global substitution।",
+      "parts": [
+        { "token": "gsub", "meaning": "global substitute — sed-এর s///g-র মতো" }
+      ],
+      "example": "awk '{gsub(/ms/, \"\"); sum+=$5} END{print sum}' access.log"
+    }
+  ]
+}

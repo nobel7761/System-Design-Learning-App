@@ -1,0 +1,185 @@
+{
+  "lessonId": "wv1l4",
+  "questions": [
+    {
+      "id": "wv1l4-q01",
+      "difficulty": "easy",
+      "question": "awk-এ $1, $2, $3... আসলে কী বোঝায়?",
+      "options": [
+        "লাইন নম্বর",
+        "প্রতিটা লাইনের ১ম, ২য়, ৩য়... field/কলাম",
+        "ফাইলের প্রথম, দ্বিতীয়, তৃতীয় লাইন",
+        "shell variable"
+      ],
+      "answerIndex": 1,
+      "explanation": "awk প্রতিটা লাইনকে field-এ ভাগ করে ($1, $2, $3...) — $0 পুরো লাইন বোঝায়।"
+    },
+    {
+      "id": "wv1l4-q02",
+      "difficulty": "easy",
+      "question": "awk-এর ডিফল্ট field delimiter কী?",
+      "options": ["কমা", "স্পেস/ট্যাব", "সেমিকোলন", "পাইপ (|)"],
+      "answerIndex": 1,
+      "explanation": "ডিফল্টে awk স্পেস/ট্যাব দিয়ে field আলাদা করে — CSV-র জন্য -F দিয়ে বদলাতে হয়।"
+    },
+    {
+      "id": "wv1l4-q03",
+      "difficulty": "easy",
+      "question": "CSV ফাইলে কমা দিয়ে field ভাগ করতে awk-এর কোন flag লাগবে?",
+      "options": ["-d", "-F", "-c", "-s"],
+      "answerIndex": 1,
+      "explanation": "awk -F',' — কমাকে delimiter হিসেবে ব্যবহার করে।"
+    },
+    {
+      "id": "wv1l4-q04",
+      "difficulty": "easy",
+      "question": "awk-এ NR কী বোঝায়?",
+      "options": [
+        "বর্তমান লাইনের field সংখ্যা",
+        "এখন পর্যন্ত মোট কতগুলো লাইন (রেকর্ড) পড়া হয়েছে",
+        "ফাইলের নাম",
+        "delimiter-এর সংখ্যা"
+      ],
+      "answerIndex": 1,
+      "explanation": "NR = Number of Records — একটা running counter, প্রতি লাইনে ১ করে বাড়ে।"
+    },
+    {
+      "id": "wv1l4-q05",
+      "difficulty": "easy",
+      "question": "CSV-র header (প্রথম লাইন) বাদ দিয়ে বাকি ডেটা প্রসেস করার awk-idiom কোনটা?",
+      "options": ["NF==1", "NR>1", "$0==1", "FS>1"],
+      "answerIndex": 1,
+      "explanation": "NR>1 মানে ১ নম্বর লাইন (header) বাদে বাকি সব লাইনে action চালাও — সবচেয়ে কমন awk প্যাটার্ন।"
+    },
+    {
+      "id": "wv1l4-q06",
+      "difficulty": "easy",
+      "question": "awk-এ BEGIN ব্লক কখন চলে?",
+      "options": [
+        "প্রতিটা লাইনের জন্য একবার করে",
+        "ইনপুট পড়া শুরু হওয়ার আগে, মাত্র একবার",
+        "সব লাইন পড়া শেষ হওয়ার পরে",
+        "শুধু error হলে"
+      ],
+      "answerIndex": 1,
+      "explanation": "BEGIN ব্লক ইনপুট প্রসেসিং শুরুর আগেই, একবার মাত্র চলে — header প্রিন্ট বা variable initialize করতে ব্যবহার হয়।"
+    },
+    {
+      "id": "wv1l4-q07",
+      "difficulty": "medium",
+      "question": "awk -F',' '$3 == \"Engineering\" {print $2}' file.csv — এই কমান্ড কী করে?",
+      "options": [
+        "৩ নম্বর কলাম \"Engineering\" দিয়ে replace করে",
+        "যেসব লাইনে ৩ নম্বর field ঠিক \"Engineering\", সেসব লাইনের ২ নম্বর field প্রিন্ট করে",
+        "শুধু \"Engineering\" শব্দটা কতবার আছে গোনে",
+        "৩ নম্বর কলাম মুছে ফেলে"
+      ],
+      "answerIndex": 1,
+      "explanation": "এটা pattern-action গঠন — শর্ত ($3==\"Engineering\") মেলা লাইনে action ($2 প্রিন্ট) চালানো।"
+    },
+    {
+      "id": "wv1l4-q08",
+      "difficulty": "medium",
+      "question": "arr[$3]++ — এই লাইনটা মূলত কী করছে?",
+      "options": [
+        "$3-এর মান মুছে ফেলছে",
+        "$3-এর মানকে key ধরে, সেই key-র counter ১ বাড়াচ্ছে (frequency count)",
+        "$3-কে ১ দিয়ে ভাগ করছে",
+        "শুধু $3 প্রিন্ট করছে"
+      ],
+      "answerIndex": 1,
+      "explanation": "এটা associative array-তে ৩ নম্বর field-এর মানকে key বানিয়ে, প্রতিবার সেই key-র সাথে যুক্ত counter এক করে বাড়ায় — group-by/frequency-count-এর মূল idiom।"
+    },
+    {
+      "id": "wv1l4-q09",
+      "difficulty": "medium",
+      "question": "awk-তে count[\"Engineering\"] ব্যবহারের আগে আলাদাভাবে কিছু declare/initialize করতে হয় কি?",
+      "options": [
+        "হ্যাঁ, var count = {} লিখতে হয়",
+        "না — awk-এ variable/array প্রথমবার ব্যবহারেই তৈরি হয়ে যায় (default 0 বা \"\")",
+        "হ্যাঁ, int count[] লিখতে হয়",
+        "শুধু -F দিলে তবেই কাজ করে"
+      ],
+      "answerIndex": 1,
+      "explanation": "awk-তে variable/array আলাদা declare করা লাগে না — প্রথম ব্যবহারেই স্বয়ংক্রিয়ভাবে তৈরি হয়, সংখ্যার জন্য ডিফল্ট ০, স্ট্রিং-এর জন্য ফাঁকা।"
+    },
+    {
+      "id": "wv1l4-q10",
+      "difficulty": "medium",
+      "question": "awk-এ END ব্লক কেন দরকার হয় (BEGIN দিয়ে কেন হয় না)?",
+      "options": [
+        "END আসলে BEGIN-এর সমার্থক, পার্থক্য নেই",
+        "END সব লাইন পড়া শেষে চলে বলে, সেখানেই সব যোগফল/গণনা সম্পূর্ণ থাকে — summary/average বের করার জন্য এটাই সঠিক জায়গা",
+        "END দিলে script দ্রুত চলে",
+        "END শুধু error হ্যান্ডলিং-এর জন্য"
+      ],
+      "answerIndex": 1,
+      "explanation": "যোগফল/গণনা সব লাইন প্রসেস হওয়ার পরই সম্পূর্ণ হয় — তাই summary/average দেখানো END ব্লকে করতে হয়, BEGIN-এ (যেটা এখনো কোনো ডেটাই দেখেনি) সেটা সম্ভব না।"
+    },
+    {
+      "id": "wv1l4-q11",
+      "difficulty": "medium",
+      "question": "awk '{print toupper($1)}' file — এই কমান্ড কী করে?",
+      "options": [
+        "১ নম্বর field-কে বড় হাতের অক্ষরে বদলে দেখায়",
+        "পুরো ফাইল বড় হাতের করে দেয় (in-place)",
+        "শুধু প্রথম লাইন uppercase করে",
+        "১ নম্বর field মুছে ফেলে"
+      ],
+      "answerIndex": 0,
+      "explanation": "toupper() একটা string function — নির্দিষ্ট field/string-কে uppercase করে দেখায়, ফাইল বদলায় না (awk ডিফল্টে ফাইল বদলায় না, sed-এর মতোই)।"
+    },
+    {
+      "id": "wv1l4-q12",
+      "difficulty": "hard",
+      "question": "awk -F',' '$4 == \"500\"' file.csv আর awk -F',' '$4 == 500' file.csv — এই দুইয়ের মধ্যে সম্ভাব্য পার্থক্য কী?",
+      "options": [
+        "কোনো পার্থক্য নেই, সবসময় একই ফলাফল",
+        "প্রথমটা string তুলনা করে (হুবহু \"500\" টেক্সট লাগবে), দ্বিতীয়টা numeric তুলনা করে (500, 500.0, 0500 সবই সমান ধরবে)",
+        "প্রথমটা দ্রুত চলে, দ্বিতীয়টা ধীরে",
+        "দ্বিতীয়টা error দেবে কারণ quote ছাড়া সংখ্যা লেখা যায় না"
+      ],
+      "answerIndex": 1,
+      "explanation": "quote দিলে awk বাধ্য হয়ে string comparison করে — leading zero বা formatting ভিন্ন হলে মিলবে না। quote ছাড়া দিলে numeric comparison হয়, value হিসেবে তুলনা হয়।"
+    },
+    {
+      "id": "wv1l4-q13",
+      "difficulty": "hard",
+      "question": "awk '{count[$3]++} END {for (k in count) print k, count[k]}' file — আউটপুটের ক্রম নিয়ে কোন কথাটা সত্যি?",
+      "options": [
+        "সবসময় বর্ণানুক্রমে (alphabetical) আসবে",
+        "যে ক্রমে key-গুলো প্রথম দেখা গিয়েছিল, সেই ক্রমেই আসবে",
+        "for...in লুপের ক্রম গ্যারান্টিড না — নির্দিষ্ট order আশা করা উচিত না, দরকার হলে আলাদা sort করতে হবে",
+        "সংখ্যার মান (count) অনুযায়ী সাজানো আসবে"
+      ],
+      "answerIndex": 2,
+      "explanation": "awk associative array-র for...in লুপ কোনো নির্দিষ্ট ক্রমের নিশ্চয়তা দেয় না — sorted/predictable output চাইলে আউটপুটকে আলাদাভাবে sort-এ pipe করতে হয়।"
+    },
+    {
+      "id": "wv1l4-q14",
+      "difficulty": "hard",
+      "question": "একটা log ফাইলের প্রতিটা endpoint-এর গড় response time বের করতে চাও (ms বাদ দিয়ে সংখ্যা হিসেবে গণনা করে) — সবচেয়ে সঠিক awk-approach কোনটা?",
+      "options": [
+        "শুধু grep দিয়ে ms-এর লাইন খুঁজে বের করা",
+        "gsub দিয়ে 'ms' সরিয়ে সংখ্যা বানানো, sum[endpoint] আর count[endpoint] array-তে জমানো, END-এ প্রতিটার sum/count বের করা",
+        "sort দিয়ে response time-গুলো সাজিয়ে মাঝেরটা নেওয়া",
+        "cut দিয়ে শুধু সংখ্যা অংশ কাটা, awk-এর দরকার নেই"
+      ],
+      "answerIndex": 1,
+      "explanation": "gsub(/ms/,\"\") দিয়ে টেক্সট অংশ সরিয়ে বিশুদ্ধ সংখ্যা বানানো, তারপর endpoint-ভিত্তিক sum/count array-তে জমিয়ে END ব্লকে গড় বের করা — এটাই awk-এর group-by + aggregation-এর আদর্শ combo।"
+    },
+    {
+      "id": "wv1l4-q15",
+      "difficulty": "hard",
+      "question": "sed আর awk দুটোই টেক্সট বদলাতে পারে (gsub/s///) — তাহলে কখন awk বেছে নেবে, sed না?",
+      "options": [
+        "awk সবসময় দ্রুত, তাই সবসময় awk",
+        "যখন শুধু টেক্সট বদল না, field-ভিত্তিক শর্ত/হিসাব-নিকাশ (sum, average, group-by, conditional filtering) লাগবে — তখন awk; শুধু সরল find-replace হলে sed যথেষ্ট এবং সহজ",
+        "sed শুধু ছোট ফাইলে কাজ করে, বড় ফাইলে awk লাগে",
+        "awk শুধু CSV ফাইলে কাজ করে, sed যেকোনো ফাইলে"
+      ],
+      "answerIndex": 1,
+      "explanation": "দুটোরই gsub/substitution ক্ষমতা আছে, কিন্তু awk-এর আসল শক্তি field-awareness আর গাণিতিক/conditional logic-এ — sum, average, group-by, numeric condition এসবে awk-ই সঠিক টুল। সরল টেক্সট বদলে sed সহজ এবং প্রচলিত পছন্দ।"
+    }
+  ]
+}

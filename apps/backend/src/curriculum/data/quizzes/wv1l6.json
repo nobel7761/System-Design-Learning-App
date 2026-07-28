@@ -1,0 +1,189 @@
+{
+  "lessonId": "wv1l6",
+  "passPercent": 95,
+  "sample": { "easy": 5, "medium": 6, "hard": 4 },
+  "questions": [
+    {
+      "id": "wv1l6-q01",
+      "difficulty": "easy",
+      "question": "grep -E \"^U00[12]\" file — এখানে [12] দিয়ে কী বোঝায়?",
+      "options": [
+        "1 আর 2 এই দুইটার যেকোনো একটা",
+        "1 থেকে 2 এর মধ্যে যেকোনো সংখ্যা",
+        "শুধু 12 সংখ্যাটা",
+        "1 আর 2 দুটোই একসাথে থাকতে হবে"
+      ],
+      "answerIndex": 0,
+      "explanation": "[...] একটা character class — ভেতরের যেকোনো একটা character-এর সাথে মিললেই যথেষ্ট, তাই [12] মানে 1 অথবা 2।"
+    },
+    {
+      "id": "wv1l6-q02",
+      "difficulty": "easy",
+      "question": "grep -E \"ERROR|WARN\" file — এখানে | চিহ্নটা কী কাজ করে?",
+      "options": [
+        "pipe (আউটপুট পরের কমান্ডে পাঠায়)",
+        "alternation — ERROR অথবা WARN, যেকোনো একটা মিললেই match",
+        "দুটো শব্দই একসাথে থাকতে হবে",
+        "শুধু ERROR-কে ইগনোর করে"
+      ],
+      "answerIndex": 1,
+      "explanation": "-E (extended regex) মোডে | মানে alternation — বাম বা ডান পাশের প্যাটার্নের যেকোনো একটা মিললেই লাইনটা match হয়।"
+    },
+    {
+      "id": "wv1l6-q03",
+      "difficulty": "easy",
+      "question": "regex-এ [0-9]+ দিয়ে কী বোঝায়?",
+      "options": [
+        "ঠিক একটা সংখ্যা",
+        "একটা বা তার বেশি সংখ্যা (digit) পরপর",
+        "শূন্য বা তার বেশি সংখ্যা",
+        "0 থেকে 9 পর্যন্ত সবগুলো সংখ্যা একসাথে থাকতে হবে"
+      ],
+      "answerIndex": 1,
+      "explanation": "+ quantifier মানে আগের token (এখানে [0-9], মানে যেকোনো digit) কমপক্ষে একবার, তবে যতবার খুশি পরপর থাকতে পারে।"
+    },
+    {
+      "id": "wv1l6-q04",
+      "difficulty": "easy",
+      "question": "[0-9]{3} regex-এ {3} দিয়ে কী বোঝায়?",
+      "options": [
+        "ঠিক ৩ বার repeat",
+        "কমপক্ষে ৩ বার",
+        "সর্বোচ্চ ৩ বার",
+        "৩ থেকে অসীম বার"
+      ],
+      "answerIndex": 0,
+      "explanation": "{n} quantifier মানে আগের token ঠিক n বার — বেশিও না, কমও না।"
+    },
+    {
+      "id": "wv1l6-q05",
+      "difficulty": "easy",
+      "question": "sed -E \"s/([0-9]{4})-([0-9]{2})-([0-9]{2})/\\3-\\2-\\1/\" — এখানে () এর কাজ কী?",
+      "options": [
+        "শুধু গ্রুপ করে দেখানোর জন্য, কোনো কাজ নেই",
+        "capture group বানায়, যা replacement-এ \\1 \\2 \\3 দিয়ে reference করা যায়",
+        "কমেন্ট হিসেবে ইগনোর হয়",
+        "regex-কে case-insensitive করে"
+      ],
+      "answerIndex": 1,
+      "explanation": "() দিয়ে ধরা অংশটুকু একটা capture group হয়ে যায় — replacement অংশে \\1, \\2, \\3 দিয়ে সেই group-এর মান আবার ব্যবহার করা যায়।"
+    },
+    {
+      "id": "wv1l6-q06",
+      "difficulty": "medium",
+      "question": "grep -E \"^U[0-9]{3},[a-zA-Z0-9_]+,\" — [a-zA-Z0-9_]+ অংশটা কেন লেখা হয়েছে dot (.) বাদ দিয়ে?",
+      "options": [
+        "dot লেখা যায় না regex-এ",
+        "যাতে bob.smith-এর মতো dot-যুক্ত username বাদ পড়ে, শুধু letter/number/underscore-ওয়ালা username-ই মিলে",
+        "পারফরম্যান্স ভালো হয় বলে",
+        "এটা কোনো বিশেষ কারণ ছাড়াই লেখা হয়েছে"
+      ],
+      "answerIndex": 1,
+      "explanation": "character class-এ শুধু যা যা allow করতে চাই সেগুলোই রাখা হয় — dot বাদ দেওয়া মানে dot-যুক্ত username সেই class-এ মিলবে না।"
+    },
+    {
+      "id": "wv1l6-q07",
+      "difficulty": "medium",
+      "question": "sed -E \"s/.../\\3-\\2-\\1/\" (কোনো -i ছাড়া) চালানোর পর ফাইলের আসল কনটেন্টের কী হয়?",
+      "options": [
+        "ফাইল বদলে যায়",
+        "ফাইল অপরিবর্তিত থাকে — শুধু স্ক্রিনে preview দেখানো হয়েছে",
+        "ফাইল মুছে যায়",
+        "প্রথম লাইনটাই শুধু বদলায়"
+      ],
+      "answerIndex": 1,
+      "explanation": "sed ডিফল্টে stdout-এ ফলাফল দেখায়, ফাইল টাচও করে না — স্থায়ী বদলের জন্য -i লাগে।"
+    },
+    {
+      "id": "wv1l6-q08",
+      "difficulty": "medium",
+      "question": "awk -F',' 'NR > 1 && $3 !~ /poridhi\\.io$/' file — এখানে !~ অপারেটর কী চেক করে?",
+      "options": [
+        "$3 কলামটা regex-এর সাথে মিলছে কিনা",
+        "$3 কলামটা regex-এর সাথে মিলছে না — অর্থাৎ 'না-মিলা' কেস",
+        "$3 খালি আছে কিনা",
+        "$3 আর regex সমান কিনা (string equality)"
+      ],
+      "answerIndex": 1,
+      "explanation": "~ মানে regex match (মিললে true), !~ তার উল্টো — regex-টা মিললে false, না মিললে true।"
+    },
+    {
+      "id": "wv1l6-q09",
+      "difficulty": "medium",
+      "question": "awk-এ /poridhi\\.io$/ regex-এ dot-এর আগে backslash (\\.) কেন দরকার?",
+      "options": [
+        "backslash ছাড়া dot syntax error দেয়",
+        "regex-এ plain dot (.) মানে 'যেকোনো character' — literal dot বোঝাতে \\. লিখতে হয়",
+        "backslash দিয়ে case-insensitive হয়",
+        "backslash regex-কে দ্রুত করে"
+      ],
+      "answerIndex": 1,
+      "explanation": "regex-এ . একটা special metacharacter (যেকোনো একটা character বোঝায়) — সত্যিকারের dot (.) match করতে চাইলে escape করে \\. লিখতে হয়।"
+    },
+    {
+      "id": "wv1l6-q10",
+      "difficulty": "medium",
+      "question": "grep, sed, আর awk — এই তিনটাতেই ^ আর $ চিহ্নের মানে কী?",
+      "options": [
+        "তিনটাতে আলাদা আলাদা মানে",
+        "^ মানে লাইনের শুরু, $ মানে লাইনের শেষ — তিনটা টুলেই একই regex-ভাষা ব্যবহার হয়",
+        "^ মানে শেষ, $ মানে শুরু",
+        "এগুলো শুধু sed-এ কাজ করে, grep/awk-এ না"
+      ],
+      "answerIndex": 1,
+      "explanation": "grep -E, sed -E, আর awk — তিনটাই একই ধরনের extended regular expression syntax ব্যবহার করে, তাই ^ (শুরু) আর $ (শেষ) সব জায়গায় একই আচরণ করে।"
+    },
+    {
+      "id": "wv1l6-q11",
+      "difficulty": "hard",
+      "question": "একটা লগ ফাইলে user সার্চ করতে চাও যার username-এ ঠিক 'admin' শব্দটাই আছে, কিন্তু 'administrator' বা 'preadmin'-এর মতো larger word-এর অংশ হিসেবে না। কোন regex সবচেয়ে সঠিক?",
+      "options": [
+        "admin",
+        "^admin$",
+        "\\badmin\\b (word boundary সহ)",
+        ".*admin.*"
+      ],
+      "answerIndex": 2,
+      "explanation": "\\b (word boundary) দিয়ে 'admin' শব্দটা আলাদা word হিসেবে মিলবে, কিন্তু administrator বা preadmin-এর ভেতরের অংশ হিসেবে মিলবে না — শুধু admin বা ^admin$ পুরো স্ট্রিং-নির্ভর, larger word-এর অংশ আটকাতে পারে না।"
+    },
+    {
+      "id": "wv1l6-q12",
+      "difficulty": "hard",
+      "question": "sed -E \"s/([0-9]{4})-([0-9]{2})-([0-9]{2})/\\3-\\2-\\1/\" -i দিয়ে ফাইলে প্রয়োগ করার পর যদি ভুল ক্রমে backreference লেখা হয় (\\1-\\2-\\3 এর বদলে ভুল কিছু), সবচেয়ে বড় ঝুঁকি কী?",
+      "options": [
+        "sed error দিয়ে থেমে যাবে",
+        "ফাইলে ভুল ফরম্যাটে ডেটা স্থায়ীভাবে লেখা হয়ে যাবে, আর -i.bak ছাড়া ফিরে পাওয়ার উপায় থাকবে না",
+        "কিছুই হবে না, sed নিজে থেকে ঠিক করে নেয়",
+        "ফাইলের নাম বদলে যাবে"
+      ],
+      "answerIndex": 1,
+      "explanation": "-i সরাসরি ফাইল বদলে দেয় — backreference-এর ক্রম ভুল হলে ভুল ডেটা স্থায়ীভাবে লেখা হয়ে যাবে, তাই in-place চালানোর আগে preview (-i ছাড়া) দিয়ে যাচাই আর backup রাখা জরুরি।"
+    },
+    {
+      "id": "wv1l6-q13",
+      "difficulty": "hard",
+      "question": "awk -F',' 'NR > 1 && $3 ~ /poridhi\\.io$/ && $5 ~ /^active/' file — এই কমান্ডে NR > 1 কেন রাখা হয়েছে?",
+      "options": [
+        "পারফরম্যান্সের জন্য",
+        "প্রথম লাইনটা header (id,username,email,...) — সেটাকে ডেটা হিসেবে ধরে ফেলা এড়াতে",
+        "কমপক্ষে ২টা row না থাকলে awk কাজ করে না",
+        "এটা ছাড়া $3, $5 কাজ করবে না"
+      ],
+      "answerIndex": 1,
+      "explanation": "NR হলো বর্তমান লাইন নম্বর — NR > 1 দিয়ে প্রথম (header) লাইনটা বাদ দিয়ে শুধু আসল ডেটা রো-গুলোর উপর ফিল্টার/ম্যাচ চালানো হয়।"
+    },
+    {
+      "id": "wv1l6-q14",
+      "difficulty": "hard",
+      "question": "একটা audit স্ক্রিপ্টে চারটা আলাদা ধাপ আছে: (1) grep দিয়ে প্রাথমিক ফিল্টার, (2) sed দিয়ে ফরম্যাট বদলে দেখা, (3) sed -i দিয়ে স্থায়ী বদল, (4) cat দিয়ে ফলাফল যাচাই — এই ক্রমে কাজ করার সবচেয়ে বড় সুবিধা কী?",
+      "options": [
+        "প্রতিটা ধাপ আলাদাভাবে দ্রুত রান হয়",
+        "প্রতিটা destructive (ফাইল-বদলানো) পদক্ষেপের আগে preview আর পরে যাচাই থাকায়, ভুল regex দিয়ে ডেটা নষ্ট হওয়ার ঝুঁকি কমে",
+        "এটা শুধু style, বাস্তবে কোনো সুবিধা নেই",
+        "cat ছাড়া sed -i কাজ করে না"
+      ],
+      "answerIndex": 1,
+      "explanation": "preview → in-place বদল → verify — এই workflow-টা production ডেটার উপর regex-ভিত্তিক bulk বদল করার সময় নিরাপত্তার জন্য standard practice, কারণ ভুল pattern সরাসরি ডেটা নষ্ট করে দিতে পারে।"
+    }
+  ]
+}

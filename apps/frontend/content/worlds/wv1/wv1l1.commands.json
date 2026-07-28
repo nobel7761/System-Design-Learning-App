@@ -1,0 +1,111 @@
+{
+  "lessonId": "wv1l1",
+  "commands": [
+    {
+      "command": "grep \"pattern\" file",
+      "usage": "ফাইলের মধ্যে যে লাইনে pattern মেলে, শুধু সেগুলো দেখায়।",
+      "parts": [
+        { "token": "grep", "meaning": "Global Regular Expression Print" },
+        {
+          "token": "\"pattern\"",
+          "meaning": "যা খুঁজছ (quote-এ মোড়া ভালো অভ্যাস)"
+        },
+        { "token": "file", "meaning": "কোন ফাইলে খুঁজবে" }
+      ],
+      "example": "grep \"ERROR\" app.log"
+    },
+    {
+      "command": "grep -i / -v / -c / -w",
+      "usage": "সবচেয়ে ব্যবহৃত চারটা flag — case-insensitive, invert, count, whole-word।",
+      "parts": [
+        { "token": "-i", "meaning": "case-insensitive — বড়/ছোট হাত উপেক্ষা" },
+        { "token": "-v", "meaning": "invert — যা মেলে না, তা দেখাও" },
+        { "token": "-c", "meaning": "শুধু কতগুলো লাইনে মিলেছে (সংখ্যা)" },
+        { "token": "-w", "meaning": "পুরো শব্দ মিলতে হবে (ভেতরের অংশ না)" }
+      ],
+      "example": "grep -iw \"active\" employees.csv"
+    },
+    {
+      "command": "grep -A / -B / -C n \"pattern\" file",
+      "usage": "matched লাইনের আশেপাশের লাইনও দেখায় — লগ-ডিবাগিং-এ খুব দরকারি।",
+      "parts": [
+        { "token": "-A n", "meaning": "After — matched লাইনের পরের n লাইন" },
+        { "token": "-B n", "meaning": "Before — matched লাইনের আগের n লাইন" },
+        { "token": "-C n", "meaning": "Context — দুই দিকেই n লাইন করে" }
+      ],
+      "example": "grep -B 3 -A 2 \"CRITICAL\" app.log"
+    },
+    {
+      "command": "grep -r / -rl \"pattern\" dir/",
+      "usage": "পুরো ফোল্ডার (আর তার সাব-ফোল্ডার) জুড়ে খোঁজে।",
+      "parts": [
+        { "token": "-r", "meaning": "recursive — সব সাব-ফোল্ডার সহ" },
+        { "token": "-l", "meaning": "শুধু ফাইলের নাম দেখাও, matched লাইন না" },
+        {
+          "token": "--include=\"*.js\"",
+          "meaning": "(optional) শুধু নির্দিষ্ট extension-এর ফাইলে সীমিত করো"
+        }
+      ],
+      "example": "grep -rl \"TODO\" ./src"
+    },
+    {
+      "command": "grep -E \"a|b\"",
+      "usage": "Extended regex মোড চালু করে — +, ?, |, {n} এখন বিশেষ অর্থ পায়।",
+      "parts": [
+        { "token": "-E", "meaning": "Extended Regular Expression (ERE)" },
+        { "token": "|", "meaning": "alternation — এইটা অথবা ওইটা" },
+        { "token": "+", "meaning": "আগেরটা এক বা একাধিকবার" },
+        { "token": "{n}", "meaning": "আগেরটা ঠিক n বার" }
+      ],
+      "example": "grep -E \"ERROR|WARN\" app.log"
+    },
+    {
+      "command": "cmd1 | cmd2",
+      "usage": "বাঁ পাশের stdout, ডান পাশের stdin হয়ে যায় — RAM-buffer দিয়ে সরাসরি, কোনো temp ফাইল না।",
+      "parts": [
+        { "token": "|", "meaning": "pipe operator" },
+        { "token": "stdout (fd 1)", "meaning": "বাঁ পাশের normal output" },
+        { "token": "stdin (fd 0)", "meaning": "ডান পাশের input" }
+      ],
+      "example": "ls -l /var/log | grep \".log\""
+    },
+    {
+      "command": "sort | uniq -c | sort -rn",
+      "usage": "frequency-table idiom — কোনটা কতবার এসেছে, বড় থেকে ছোট।",
+      "parts": [
+        { "token": "sort", "meaning": "প্রথমে সাজাও — uniq-এর পূর্বশর্ত" },
+        {
+          "token": "uniq -c",
+          "meaning": "পাশাপাশি ডুপ্লিকেট গুনে সামনে বসায়"
+        },
+        {
+          "token": "sort -rn",
+          "meaning": "সংখ্যা অনুযায়ী (n), উল্টো (r) সাজাও"
+        }
+      ],
+      "example": "awk '{print $3}' access.log | sort | uniq -c | sort -rn | head -5"
+    },
+    {
+      "command": "cmd | tee file",
+      "usage": "pipeline-এর মাঝপথে একটা copy ফাইলে রাখে, আরেকটা copy পরের কমান্ডে পাঠায়।",
+      "parts": [
+        {
+          "token": "tee",
+          "meaning": "নলের জোড়ের মতো — একদিক থেকে দুইদিকে ভাগ"
+        }
+      ],
+      "example": "grep \"ERROR\" app.log | tee errors.txt | wc -l"
+    },
+    {
+      "command": "set -o pipefail",
+      "usage": "script-এর শুরুতে দিলে, pipeline-এর যেকোনো ধাপ ব্যর্থ হলে গোটা pipeline-ই ব্যর্থ ধরা হয়।",
+      "parts": [
+        {
+          "token": "pipefail",
+          "meaning": "ডিফল্ট আচরণ বদলে দেয় — নাহলে শুধু শেষ কমান্ডের exit code গোনা হয়"
+        }
+      ],
+      "example": "set -o pipefail\ngrep pattern missing_file | wc -l   # এখন এই pipeline ব্যর্থ ধরা হবে"
+    }
+  ]
+}

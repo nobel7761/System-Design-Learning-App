@@ -1,0 +1,90 @@
+{
+  "lessonId": "wv1l2",
+  "commands": [
+    {
+      "command": "cut -d',' -f2,3 file",
+      "usage": "delimiter দিয়ে ভাগ করে নির্দিষ্ট field(গুলো) বের করে।",
+      "parts": [
+        {
+          "token": "-d','",
+          "meaning": "delimiter — field আলাদা করার চিহ্ন (ডিফল্ট: TAB, ভুলো না বদলাতে)"
+        },
+        {
+          "token": "-f2,3",
+          "meaning": "কোন কোন field দেখাবে (কমা দিয়ে একাধিক)"
+        }
+      ],
+      "example": "cut -d',' -f2,3 employees.csv"
+    },
+    {
+      "command": "cut -c1-10 file",
+      "usage": "character-position ধরে কাটে — delimiter লাগে না।",
+      "parts": [
+        { "token": "-c1-10", "meaning": "প্রতি লাইনের ১ থেকে ১০ নম্বর অক্ষর" }
+      ],
+      "example": "cut -c1-19 access.log   # timestamp অংশটুকু"
+    },
+    {
+      "command": "tr 'a-z' 'A-Z' < file",
+      "usage": "এক অক্ষরকে আরেক অক্ষরে বদলায় — stdin-only, ফাইলনেম সরাসরি নেয় না।",
+      "parts": [
+        { "token": "tr", "meaning": "translate — অক্ষর-থেকে-অক্ষর ম্যাপিং" },
+        {
+          "token": "-s",
+          "meaning": "squeeze — একাধিক পুনরাবৃত্তি একটায় নামিয়ে আনো"
+        },
+        { "token": "-d", "meaning": "delete — নির্দিষ্ট অক্ষর মুছে ফেলো" }
+      ],
+      "example": "echo \"Hello   World\" | tr -s ' '"
+    },
+    {
+      "command": "wc -l / -w / -c file",
+      "usage": "লাইন, শব্দ, বা byte সংখ্যা গোনে।",
+      "parts": [
+        { "token": "-l", "meaning": "line count" },
+        { "token": "-w", "meaning": "word count" },
+        { "token": "-c", "meaning": "byte count" }
+      ],
+      "example": "wc -l access.log"
+    },
+    {
+      "command": "head -n N / tail -n N file",
+      "usage": "ফাইলের শুরু বা শেষের N লাইন দেখায়।",
+      "parts": [
+        { "token": "head -n N", "meaning": "প্রথম N লাইন" },
+        { "token": "tail -n N", "meaning": "শেষ N লাইন" },
+        {
+          "token": "tail -n +N",
+          "meaning": "N নম্বর লাইন থেকে বাকি সবটুকু (header বাদ দিতে +2)"
+        }
+      ],
+      "example": "tail -n +2 employees.csv   # header বাদে সব রেকর্ড"
+    },
+    {
+      "command": "tail -f file",
+      "usage": "ফাইলে নতুন লাইন যোগ হওয়ার সাথে সাথে দেখায় — live follow।",
+      "parts": [
+        { "token": "-f", "meaning": "follow — Ctrl+C দিয়ে থামাতে হয়" }
+      ],
+      "example": "tail -f /var/log/app.log"
+    },
+    {
+      "command": "sort -n / -r / -k / -t / -u",
+      "usage": "টেক্সট সাজানোর পূর্ণাঙ্গ flag-সেট।",
+      "parts": [
+        {
+          "token": "-n",
+          "meaning": "numeric — সংখ্যা হিসেবে সাজাও (ডিফল্টে টেক্সট-ক্রম)"
+        },
+        { "token": "-r", "meaning": "reverse — উল্টো ক্রম" },
+        { "token": "-k2", "meaning": "কোন field/column ধরে সাজাবে" },
+        {
+          "token": "-t','",
+          "meaning": "delimiter — কমা/অন্য চিহ্ন দিয়ে field আলাদা"
+        },
+        { "token": "-u", "meaning": "unique — ডুপ্লিকেট বাদ দিয়ে সাজাও" }
+      ],
+      "example": "sort -t',' -k4 -n employees.csv"
+    }
+  ]
+}

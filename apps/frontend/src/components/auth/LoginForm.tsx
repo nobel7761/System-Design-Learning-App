@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { z } from "zod";
@@ -82,6 +83,14 @@ export function LoginForm() {
                   autoComplete="current-password"
                   required
                 />
+                <p className="text-sm text-right">
+                  <Link
+                    href="/forgot-password"
+                    className="text-indigo-600 hover:underline"
+                  >
+                    পাসওয়ার্ড ভুলে গেছেন?
+                  </Link>
+                </p>
                 {serverError && (
                   <p className="text-sm text-red-600">{serverError}</p>
                 )}

@@ -1,0 +1,372 @@
+{
+  "lessonId": "wv1l5",
+  "title": "LAB EXAM: Bulk File Editing with sed",
+  "passPercent": 95,
+  "intro": "Poridhi.io-র staging-থেকে-production রিলিজ — sed দিয়ে বদলাও, মোছো, একাধিক ফাইলে একসাথে চালাও। প্রথম চেষ্টায় সঠিক হলেই পুরো নম্বর।",
+  "targets": [
+    {
+      "path": "deploylab/configs/api.conf",
+      "type": "file"
+    },
+    {
+      "path": "deploylab/configs/worker.conf",
+      "type": "file"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t01",
+      "points": 3,
+      "section": {
+        "title": "🏗️ পর্ব ১: config ফাইল বানাও",
+        "note": "একটা staging config, লাইনে লাইনে।"
+      },
+      "prompt": "deploylab/configs ফোল্ডারটা বানাও (মাঝের সব directory-সহ)।",
+      "check": {
+        "require": ["mkdir"],
+        "paths": [
+          {
+            "path": "deploylab/configs",
+            "type": "dir"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t02",
+      "points": 2,
+      "prompt": "api.conf বানাও, প্রথম লাইন: # Poridhi.io API Service Configuration",
+      "check": {
+        "require": ["echo", ">"],
+        "forbid": [">>"],
+        "paths": [
+          {
+            "path": "deploylab/configs/api.conf",
+            "type": "file",
+            "content": "# Poridhi.io API Service Configuration"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t03",
+      "points": 2,
+      "prompt": "পরের লাইন যোগ করো (মুছে না): HOST=staging-host.poridhi.io",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "deploylab/configs/api.conf",
+            "type": "file",
+            "content": "# Poridhi.io API Service Configuration\nHOST=staging-host.poridhi.io"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t04",
+      "points": 2,
+      "prompt": "যোগ করো: PORT=8080",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "deploylab/configs/api.conf",
+            "type": "file",
+            "content": "# Poridhi.io API Service Configuration\nHOST=staging-host.poridhi.io\nPORT=8080"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t05",
+      "points": 2,
+      "prompt": "যোগ করো: DEBUG=true",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "deploylab/configs/api.conf",
+            "type": "file",
+            "content": "# Poridhi.io API Service Configuration\nHOST=staging-host.poridhi.io\nPORT=8080\nDEBUG=true"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t06",
+      "points": 2,
+      "prompt": "একটা ফাঁকা লাইন যোগ করো (কিছু না লিখে শুধু Enter-এর মতো)।",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "deploylab/configs/api.conf",
+            "type": "file",
+            "content": "# Poridhi.io API Service Configuration\nHOST=staging-host.poridhi.io\nPORT=8080\nDEBUG=true\n"
+          }
+        ]
+      },
+      "hints": ["echo \"\" >> deploylab/configs/api.conf — ফাঁকা quote"]
+    },
+    {
+      "id": "t07",
+      "points": 3,
+      "prompt": "শেষে যোগ করো: CACHE_HOST=staging-cache.poridhi.io",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "deploylab/configs/api.conf",
+            "type": "file",
+            "content": "# Poridhi.io API Service Configuration\nHOST=staging-host.poridhi.io\nPORT=8080\nDEBUG=true\n\nCACHE_HOST=staging-cache.poridhi.io"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t08",
+      "points": 5,
+      "section": {
+        "title": "👀 পর্ব ২: preview আর in-place substitution",
+        "note": "-i ছাড়া আগে দেখে নাও, তারপর সত্যিই বদলাও।"
+      },
+      "prompt": "api.conf-এ সব staging বদলে prod করলে কেমন দেখাবে, শুধু স্ক্রিনে দেখাও (ফাইল বদলিও না)।",
+      "check": {
+        "require": ["sed"],
+        "forbid": ["-i"],
+        "ref": "sed \"s/staging/prod/g\" deploylab/configs/api.conf"
+      }
+    },
+    {
+      "id": "t09",
+      "points": 4,
+      "prompt": "নিশ্চিত হও — আসল ফাইলটা এখনো অপরিবর্তিত (staging-ই আছে)।",
+      "check": {
+        "require": ["cat"],
+        "ref": "cat deploylab/configs/api.conf"
+      }
+    },
+    {
+      "id": "t10",
+      "points": 7,
+      "prompt": "এবার সত্যিই ফাইলেই বদলে ফেলো — সব staging → prod।",
+      "check": {
+        "require": ["sed", "-i"],
+        "paths": [
+          {
+            "path": "deploylab/configs/api.conf",
+            "content": "# Poridhi.io API Service Configuration\nHOST=prod-host.poridhi.io\nPORT=8080\nDEBUG=true\n\nCACHE_HOST=prod-cache.poridhi.io",
+            "type": "file"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t11",
+      "points": 3,
+      "prompt": "যাচাই করো — ফাইলটা সত্যিই স্থায়ীভাবে বদলে গেছে।",
+      "check": {
+        "require": ["cat"],
+        "ref": "cat deploylab/configs/api.conf"
+      }
+    },
+    {
+      "id": "t12",
+      "points": 7,
+      "section": {
+        "title": "🧹 পর্ব ৩: লাইন মোছা",
+        "note": "DEBUG আর ফাঁকা লাইন — production-এ এগুলোর দরকার নেই।"
+      },
+      "prompt": "DEBUG= দিয়ে শুরু লাইনটা স্থায়ীভাবে মুছে ফেলো।",
+      "check": {
+        "require": ["sed", "-i"],
+        "paths": [
+          {
+            "path": "deploylab/configs/api.conf",
+            "content": "# Poridhi.io API Service Configuration\nHOST=prod-host.poridhi.io\nPORT=8080\n\nCACHE_HOST=prod-cache.poridhi.io",
+            "type": "file"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t13",
+      "points": 3,
+      "prompt": "যাচাই করো — DEBUG লাইন সত্যিই নেই।",
+      "check": {
+        "require": ["cat"],
+        "ref": "cat deploylab/configs/api.conf"
+      }
+    },
+    {
+      "id": "t14",
+      "points": 7,
+      "prompt": "ফাঁকা লাইনটাও মুছে ফেলো।",
+      "check": {
+        "require": ["sed", "-i"],
+        "paths": [
+          {
+            "path": "deploylab/configs/api.conf",
+            "content": "# Poridhi.io API Service Configuration\nHOST=prod-host.poridhi.io\nPORT=8080\nCACHE_HOST=prod-cache.poridhi.io",
+            "type": "file"
+          }
+        ]
+      },
+      "hints": ["sed -i '/^$/d' — ^$ মানে সম্পূর্ণ ফাঁকা লাইন"]
+    },
+    {
+      "id": "t15",
+      "points": 4,
+      "prompt": "চূড়ান্ত api.conf দেখাও।",
+      "check": {
+        "require": ["cat"],
+        "ref": "cat deploylab/configs/api.conf"
+      }
+    },
+    {
+      "id": "t16",
+      "points": 2,
+      "section": {
+        "title": "🔗 পর্ব ৪: একাধিক ফাইলে একসাথে",
+        "note": "worker.conf-এও একই staging সমস্যা — একসাথে সমাধান।"
+      },
+      "prompt": "worker.conf বানাও, প্রথম লাইন: HOST=staging-host.poridhi.io",
+      "check": {
+        "require": ["echo", ">"],
+        "forbid": [">>"],
+        "paths": [
+          {
+            "path": "deploylab/configs/worker.conf",
+            "type": "file",
+            "content": "HOST=staging-host.poridhi.io"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t17",
+      "points": 2,
+      "prompt": "যোগ করো: QUEUE_HOST=staging-queue.poridhi.io",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "deploylab/configs/worker.conf",
+            "type": "file",
+            "content": "HOST=staging-host.poridhi.io\nQUEUE_HOST=staging-queue.poridhi.io"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t18",
+      "points": 8,
+      "prompt": "এবার configs ফোল্ডারের সব .conf ফাইলে (glob দিয়ে, একটা কমান্ডে) staging বদলে prod করো।",
+      "check": {
+        "require": ["sed", "-i", "*.conf"],
+        "paths": [
+          {
+            "path": "deploylab/configs/worker.conf",
+            "content": "HOST=prod-host.poridhi.io\nQUEUE_HOST=prod-queue.poridhi.io",
+            "type": "file"
+          }
+        ]
+      },
+      "hints": ["sed -i 's/staging/prod/g' deploylab/configs/*.conf"]
+    },
+    {
+      "id": "t19",
+      "points": 4,
+      "prompt": "worker.conf-এ যাচাই করো বদল হয়েছে।",
+      "check": {
+        "require": ["cat"],
+        "ref": "cat deploylab/configs/worker.conf"
+      }
+    },
+    {
+      "id": "t20",
+      "points": 6,
+      "prompt": "উভয় ফাইলেই 'poridhi.io' শব্দটা কোথায় কোথায় আছে, একসাথে দেখাও (একই কমান্ডে দুটো ফাইল)।",
+      "check": {
+        "require": ["grep"],
+        "ref": "grep poridhi.io deploylab/configs/api.conf deploylab/configs/worker.conf"
+      }
+    },
+    {
+      "id": "t21",
+      "points": 5,
+      "section": {
+        "title": "📜 পর্ব ৫: script ফাইল দিয়ে পুনর্ব্যবহার",
+        "note": "একই cleanup নিয়ম বারবার লাগবে — script ফাইলে রাখাই বুদ্ধিমানের কাজ।"
+      },
+      "prompt": "একটা sed script ফাইল বানাও (deploylab/cleanup.sed), প্রথম নিয়ম: s/staging/prod/g",
+      "check": {
+        "require": ["echo", ">"],
+        "forbid": [">>"],
+        "paths": [
+          {
+            "path": "deploylab/cleanup.sed",
+            "type": "file",
+            "content": "s/staging/prod/g"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t22",
+      "points": 4,
+      "prompt": "script-এ আরেকটা নিয়ম যোগ করো (মুছে না): /^DEBUG=/d",
+      "check": {
+        "require": ["echo", ">>"],
+        "paths": [
+          {
+            "path": "deploylab/cleanup.sed",
+            "type": "file",
+            "content": "s/staging/prod/g\n/^DEBUG=/d"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t23",
+      "points": 2,
+      "prompt": "একটা টেস্ট ফাইল বানাও (deploylab/configs/test.conf): HOST=staging-host.poridhi.io",
+      "check": {
+        "require": ["echo", ">"],
+        "paths": [
+          {
+            "path": "deploylab/configs/test.conf",
+            "type": "file",
+            "content": "HOST=staging-host.poridhi.io"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t24",
+      "points": 6,
+      "prompt": "script ফাইলটা ব্যবহার করে test.conf-এ in-place cleanup চালাও।",
+      "check": {
+        "require": ["sed", "-i", "-f"],
+        "paths": [
+          {
+            "path": "deploylab/configs/test.conf",
+            "content": "HOST=prod-host.poridhi.io",
+            "type": "file"
+          }
+        ]
+      },
+      "hints": ["sed -i -f deploylab/cleanup.sed deploylab/configs/test.conf"]
+    },
+    {
+      "id": "t25",
+      "points": 5,
+      "prompt": "চূড়ান্ত test.conf দেখাও — script-এর নিয়ম সত্যিই কাজ করেছে তো?",
+      "check": {
+        "require": ["cat"],
+        "ref": "cat deploylab/configs/test.conf"
+      }
+    }
+  ]
+}

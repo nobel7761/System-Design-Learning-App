@@ -5,6 +5,7 @@ import { useMemo, useRef, useState } from "react";
 import { Badge, Progress } from "@/components/shared/shadcn";
 import {
   createShell,
+  currentUser,
   displayCwd,
   evaluateCheck,
   execute,
@@ -229,6 +230,12 @@ function GroupsPanel({
 
 /* ── Terminal ──────────────────────────────────────────────────────────── */
 
+/** root gets the classic `#`; anyone su'd/logged-in as another user gets `$`. */
+function shellPrompt(shell: ShellState): string {
+  const user = currentUser(shell);
+  return `${user}@lab:${displayCwd(shell.cwd)}${user === "root" ? "#" : "$"}`;
+}
+
 interface HistoryEntry {
   prompt: string;
   cmd: string;
@@ -274,7 +281,7 @@ export default function LabExam({ spec }: { spec: LabExamSpec }) {
 
   const submit = () => {
     if (finished || !input.trim()) return;
-    const prompt = `root@lab:${displayCwd(shell.cwd)}#`;
+    const prompt = shellPrompt(shell);
     const result = execute(shell, input);
     const check = evaluateCheck(task.check, {
       input,
@@ -494,7 +501,7 @@ export default function LabExam({ spec }: { spec: LabExamSpec }) {
               {!finished && (
                 <div className="flex items-center">
                   <span className="shrink-0 text-emerald-400">
-                    root@lab:{displayCwd(shell.cwd)}#
+                    {shellPrompt(shell)}
                   </span>
                   <input
                     ref={inputRef}

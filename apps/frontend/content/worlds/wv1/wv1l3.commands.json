@@ -1,0 +1,89 @@
+{
+  "lessonId": "wv1l3",
+  "commands": [
+    {
+      "command": "sed 's/old/new/' file",
+      "usage": "প্রতি লাইনের প্রথম মিল বদলে দেখায় (স্ক্রিনে) — ফাইল বদলায় না।",
+      "parts": [
+        { "token": "s", "meaning": "substitute" },
+        {
+          "token": "/old/",
+          "meaning": "যা খুঁজবে (pattern, regex-ও হতে পারে)"
+        },
+        { "token": "/new/", "meaning": "যা দিয়ে বদলাবে" }
+      ],
+      "example": "sed 's/staging/prod/' api.conf"
+    },
+    {
+      "command": "sed 's/old/new/g' file",
+      "usage": "লাইনের সব মিল বদলায় (global) — g ছাড়া শুধু প্রথমটা।",
+      "parts": [
+        { "token": "g", "meaning": "global flag — এই লাইনের সব occurrence" }
+      ],
+      "example": "sed 's/staging/prod/g' api.conf"
+    },
+    {
+      "command": "sed -i / -i.bak",
+      "usage": "সরাসরি ফাইলেই বদল লেখে (in-place) — .bak দিলে আগের কপি রাখে।",
+      "parts": [
+        { "token": "-i", "meaning": "in-place — আসল ফাইল বদলে যায়" },
+        { "token": "-i.bak", "meaning": "বদলানোর আগে file.bak নামে backup" },
+        {
+          "token": "-i ''",
+          "meaning": "macOS/BSD sed-এ backup extension আলাদা argument হিসেবে বাধ্যতামূলক"
+        }
+      ],
+      "example": "sed -i.bak 's/staging/prod/g' worker.conf"
+    },
+    {
+      "command": "sed 'N,Ms/.../.../' / '/pattern/s/.../.../' file",
+      "usage": "নির্দিষ্ট লাইন বা pattern-এ মেলা লাইনেই শুধু কাজ করে।",
+      "parts": [
+        { "token": "N,M", "meaning": "N থেকে M নম্বর লাইন" },
+        { "token": "$", "meaning": "শেষ লাইন" },
+        {
+          "token": "/pattern/",
+          "meaning": "যে লাইন pattern-এ মেলে, শুধু সেখানে"
+        }
+      ],
+      "example": "sed '/^HOST=/s/staging/prod/' api.conf"
+    },
+    {
+      "command": "sed '/pattern/d' file",
+      "usage": "যে লাইন pattern-এ মেলে, সেই পুরো লাইনটাই মুছে ফেলে।",
+      "parts": [{ "token": "d", "meaning": "delete — পুরো লাইন" }],
+      "example": "sed -i '/^DEBUG=/d; /^$/d' api.conf"
+    },
+    {
+      "command": "sed -E 's/(a)(b)/\\2\\1/' file",
+      "usage": "Extended regex + capture group — শুধু বদলানো না, পুনর্বিন্যাসও করা যায়।",
+      "parts": [
+        {
+          "token": "-E",
+          "meaning": "extended regex মোড (+, ?, |, {n}, () কাজ করবে)"
+        },
+        { "token": "()", "meaning": "capture group" },
+        {
+          "token": "\\1 \\2",
+          "meaning": "replacement-এ group-গুলো আবার ব্যবহার"
+        }
+      ],
+      "example": "sed -E 's/([0-9]{4})-([0-9]{2})-([0-9]{2})/\\3-\\2-\\1/' file"
+    },
+    {
+      "command": "sed -i -f script.sed file",
+      "usage": "অনেকগুলো নিয়ম একটা আলাদা script ফাইলে রেখে reuse করা।",
+      "parts": [{ "token": "-f", "meaning": "script ফাইল থেকে নিয়ম পড়ো" }],
+      "example": "sed -i -f cleanup.sed test.conf"
+    },
+    {
+      "command": "sed -n '/pattern/p' file",
+      "usage": "grep-এর মতো আচরণ — শুধু matched লাইন দেখায়, বাকি সব চুপ।",
+      "parts": [
+        { "token": "-n", "meaning": "ডিফল্ট auto-print বন্ধ করো" },
+        { "token": "p", "meaning": "matched লাইন স্পষ্ট করে প্রিন্ট করো" }
+      ],
+      "example": "sed -n '/ERROR/p' app.log"
+    }
+  ]
+}
