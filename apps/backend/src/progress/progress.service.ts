@@ -3,7 +3,11 @@ import { ConfigService } from '@nestjs/config';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { AuthService } from '../auth/auth.service';
+import { TrackAccess, canAccessTrack } from '../auth/track-access.util';
+import { UsersService } from '../users/users.service';
+import { UserDocument } from '../users/schemas/user.schema';
 import { CurriculumService } from '../curriculum/curriculum.service';
+import { Track } from '../curriculum/curriculum.types';
 import {
   LessonProgress,
   LessonProgressDocument,
@@ -11,7 +15,6 @@ import {
 import { SessionLog, SessionLogDocument } from './schemas/session-log.schema';
 import { Streak, StreakDocument } from './schemas/streak.schema';
 
-const STREAK_KEY = 'me';
 const WEEKLY_GOAL = 4;
 
 const LEVELS: { xp: number; title: string }[] = [
@@ -24,6 +27,14 @@ const LEVELS: { xp: number; title: string }[] = [
   { xp: 7000, title: 'Distinguished Architect' },
 ];
 
+const ALL_TRACKS: Track[] = [
+  'system-design',
+  'docker',
+  'ai-mastery',
+  'dsa',
+  'devops',
+];
+
 export type LessonStatus = 'done' | 'current' | 'locked';
 
 @Injectable()
@@ -33,6 +44,7 @@ export class ProgressService {
   constructor(
     private readonly curriculumService: CurriculumService,
     private readonly authService: AuthService,
+    private readonly usersService: UsersService,
     private readonly configService: ConfigService,
     @InjectModel(LessonProgress.name)
     private readonly lessonProgressModel: Model<LessonProgressDocument>,
@@ -118,9 +130,9 @@ export class ProgressService {
     return { current, longest };
   }
 
-  async getDoneLessonIds(): Promise<Set<string>> {
+  async getDoneLessonIds(userId: string): Promise<Set<string>> {
     const docs = await this.lessonProgressModel
-      .find()
+      .find({ userId })
       .select('lessonId bestScore')
       .lean()
       .exec();
@@ -128,14 +140,17 @@ export class ProgressService {
   }
 
   /** The first lesson in course order that is not done = today's lesson */
-  async getCurrentLessonId(): Promise<string | null> {
-    const done = await this.getDoneLessonIds();
+  async getCurrentLessonId(userId: string): Promise<string | null> {
+    const done = await this.getDoneLessonIds(userId);
     const ordered = this.curriculumService.getOrderedLessonIds();
     return ordered.find((id) => !done.has(id)) ?? null;
   }
 
-  async getLessonStatus(lessonId: string): Promise<LessonStatus> {
-    const done = await this.getDoneLessonIds();
+  async getLessonStatus(
+    userId: string,
+    lessonId: string,
+  ): Promise<LessonStatus> {
+    const done = await this.getDoneLessonIds(userId);
     if (done.has(lessonId)) return 'done';
     const track = this.curriculumService.getLessonTrack(lessonId);
     // Content-less placeholders must not block progression — the "current"
@@ -150,6 +165,7 @@ export class ProgressService {
   }
 
   async completeLesson(
+    userId: string,
     lessonId: string,
     score: number,
     xpEarned: number,
@@ -159,7 +175,7 @@ export class ProgressService {
     const today = this.localDateStr(now);
 
     const existing = await this.lessonProgressModel
-      .findOne({ lessonId })
+      .findOne({ userId, lessonId })
       .exec();
     if (existing) {
       if (score > existing.bestScore) {
@@ -168,6 +184,7 @@ export class ProgressService {
       }
     } else {
       await this.lessonProgressModel.create({
+        userId,
         lessonId,
         status: 'done',
         bestScore: score,
@@ -177,19 +194,20 @@ export class ProgressService {
     }
 
     await this.sessionLogModel.create({
+      userId,
       date: today,
       lessonId,
       xpEarned,
       timeSpentSec,
     });
 
-    await this.updateStreak(today);
+    await this.updateStreak(userId, today);
   }
 
-  private async updateStreak(today: string): Promise<void> {
-    let streak = await this.streakModel.findOne({ key: STREAK_KEY }).exec();
+  private async updateStreak(userId: string, today: string): Promise<void> {
+    let streak = await this.streakModel.findOne({ userId }).exec();
     if (!streak) {
-      streak = new this.streakModel({ key: STREAK_KEY });
+      streak = new this.streakModel({ userId });
     }
 
     streak.lastStudyDate = today;
@@ -204,7 +222,7 @@ export class ProgressService {
       this.addDays(thisWeekMonday, i),
     );
     const thisWeekLogs = await this.sessionLogModel
-      .find({ date: { $in: thisWeekDates } })
+      .find({ userId, date: { $in: thisWeekDates } })
       .select('date')
       .lean()
       .exec();
@@ -258,10 +276,10 @@ export class ProgressService {
     };
   }
 
-  async getSyllabus() {
-    const done = await this.getDoneLessonIds();
+  async getSyllabus(userId: string, access: TrackAccess) {
+    const done = await this.getDoneLessonIds(userId);
     const scores = await this.lessonProgressModel
-      .find()
+      .find({ userId })
       .select('lessonId bestScore')
       .lean()
       .exec();
@@ -269,13 +287,7 @@ export class ProgressService {
 
     // Per-track current lesson (each track has independent locking)
     const trackCurrentId = new Map<string, string | undefined>();
-    for (const track of [
-      'system-design',
-      'docker',
-      'ai-mastery',
-      'dsa',
-      'devops',
-    ] as const) {
+    for (const track of ALL_TRACKS) {
       const currentId = this.curriculumService
         .getOrderedLessonIdsByTrack(track)
         .find(
@@ -306,6 +318,7 @@ export class ProgressService {
         description: world.description,
         milestone: world.milestone ?? null,
         moduleNo: world.moduleNo ?? null,
+        accessible: canAccessTrack(access, world.track),
         doneCount,
         totalCount: lessons.length,
         percent: lessons.length
@@ -316,12 +329,12 @@ export class ProgressService {
     });
   }
 
-  async getDashboard(userId: string) {
+  async getDashboard(userId: string, access: TrackAccess) {
     const [syllabus, streak, allLogs, loginStats] = await Promise.all([
-      this.getSyllabus(),
-      this.streakModel.findOne({ key: STREAK_KEY }).lean().exec(),
+      this.getSyllabus(userId, access),
+      this.streakModel.findOne({ userId }).lean().exec(),
       this.sessionLogModel
-        .find()
+        .find({ userId })
         .select('lessonId xpEarned timeSpentSec date')
         .lean()
         .exec(),
@@ -349,9 +362,7 @@ export class ProgressService {
     }));
 
     // Per-track current lesson and progress
-    const buildTrackSummary = (
-      track: 'system-design' | 'docker' | 'ai-mastery' | 'dsa' | 'devops',
-    ) => {
+    const buildTrackSummary = (track: Track) => {
       const trackWorlds = syllabus.filter((w) => w.track === track);
       const trackLessonIds = new Set(
         trackWorlds.flatMap((w) => w.lessons.map((l) => l.id)),
@@ -407,6 +418,7 @@ export class ProgressService {
       }));
 
       return {
+        accessible: canAccessTrack(access, track),
         done,
         total,
         percent: total ? Math.round((done / total) * 100) : 0,
@@ -462,11 +474,77 @@ export class ProgressService {
         title: w.title,
         titleEn: w.titleEn,
         description: w.description,
+        accessible: w.accessible,
         doneCount: w.doneCount,
         totalCount: w.totalCount,
         percent: w.percent,
       })),
       activity: loginStats,
     };
+  }
+
+  /** Superadmin viewing another user's dashboard sees it with THAT user's own access, not their own. */
+  async getDashboardAsOwner(userId: string) {
+    const owner = await this.usersService.findOne(userId);
+    return this.getDashboard(userId, {
+      role: owner.role,
+      allowedTracks: owner.allowedTracks,
+    });
+  }
+
+  /** Superadmin-only: every learner ranked by total XP, for the admin leaderboard. */
+  async getLeaderboard() {
+    const [users, xpByUser, doneByUser] = await Promise.all([
+      this.usersService.findAll(),
+      this.sessionLogModel.aggregate<{
+        _id: string;
+        totalXp: number;
+        totalSessions: number;
+        totalTimeSec: number;
+      }>([
+        {
+          $group: {
+            _id: '$userId',
+            totalXp: { $sum: '$xpEarned' },
+            totalSessions: { $sum: 1 },
+            totalTimeSec: { $sum: '$timeSpentSec' },
+          },
+        },
+      ]),
+      this.lessonProgressModel.aggregate<{ _id: string; doneLessons: number }>([
+        { $group: { _id: '$userId', doneLessons: { $sum: 1 } } },
+      ]),
+    ]);
+
+    const xpMap = new Map(xpByUser.map((x) => [x._id, x]));
+    const doneMap = new Map(doneByUser.map((d) => [d._id, d.doneLessons]));
+    const totalLessons = this.curriculumService.getTotalLessonCount();
+
+    const entries = users
+      .filter((u) => u.role === 'user')
+      .map((u) => {
+        const userId = String((u as UserDocument)._id);
+        const xp = xpMap.get(userId);
+        const totalXp = xp?.totalXp ?? 0;
+        const doneLessons = doneMap.get(userId) ?? 0;
+        return {
+          userId,
+          name: u.name,
+          email: u.email,
+          background: u.background,
+          totalXp,
+          ...this.levelFromXp(totalXp),
+          doneLessons,
+          totalLessons,
+          percent: totalLessons
+            ? Math.round((doneLessons / totalLessons) * 100)
+            : 0,
+          totalSessions: xp?.totalSessions ?? 0,
+          totalTimeSec: xp?.totalTimeSec ?? 0,
+        };
+      });
+
+    entries.sort((a, b) => b.totalXp - a.totalXp);
+    return entries;
   }
 }

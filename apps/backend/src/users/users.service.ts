@@ -33,6 +33,26 @@ export class UsersService {
       .exec();
   }
 
+  /** Self-service registration: always role 'user' with no course access yet. */
+  async createFromRegistration(data: {
+    name: string;
+    email: string;
+    passwordHash: string;
+    yearsOfExperience: number;
+    background: string;
+  }): Promise<User> {
+    const createdUser = new this.userModel({
+      name: data.name,
+      email: data.email.toLowerCase(),
+      passwordHash: data.passwordHash,
+      yearsOfExperience: data.yearsOfExperience,
+      background: data.background,
+      role: 'user',
+      allowedTracks: [],
+    });
+    return createdUser.save();
+  }
+
   async updatePasswordHash(id: string, passwordHash: string): Promise<void> {
     await this.userModel.findByIdAndUpdate(id, { passwordHash }).exec();
   }

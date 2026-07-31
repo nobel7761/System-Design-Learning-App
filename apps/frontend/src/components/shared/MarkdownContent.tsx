@@ -1,9 +1,11 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { LessonAnimation, RevealBlock } from "@/components/shared/animation";
+import { useAuth } from "@/contexts/AuthContext";
+import { personalizeTemplate } from "@/lib/personalize";
 
 type MarkdownContentProps = {
   content: string;
@@ -117,6 +119,12 @@ export default function MarkdownContent({
   content,
   className = "",
 }: MarkdownContentProps) {
+  const { user } = useAuth();
+  const personalized = useMemo(
+    () => personalizeTemplate(content, user),
+    [content, user],
+  );
+
   return (
     <div className={`text-slate-700 leading-relaxed ${className}`}>
       <ReactMarkdown
@@ -191,7 +199,7 @@ export default function MarkdownContent({
           ),
         }}
       >
-        {content}
+        {personalized}
       </ReactMarkdown>
     </div>
   );

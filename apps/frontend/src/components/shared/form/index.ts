@@ -7,6 +7,10 @@ export { FormTextarea } from "./form-textarea";
 export { FormSelect } from "./form-select";
 export { FormMultiSelect } from "./form-multi-select";
 export { FormCheckbox } from "./form-checkbox";
+export {
+  FormSortableChecklist,
+  type SortableChecklistItem,
+} from "./form-sortable-checklist";
 export { FormRadioGroup } from "./form-radio-group";
 export { FormDateTimeInput } from "./form-date-time-input";
 export { FormDateInput } from "./form-date-input";

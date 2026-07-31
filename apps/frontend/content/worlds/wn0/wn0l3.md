@@ -10,7 +10,7 @@ type: lesson
 
 ## 🎬 HOOK
 
-রাত ১১টা। তুমি একটা code review করছ। Junior developer-এর PR-এ চোখ বুলাতে বুলাতে তুমি নিজের ৫ বছরের career-টা এক ঝলকে দেখে ফেললে —
+রাত ১১টা। তুমি একটা code review করছ। Junior developer-এর PR-এ চোখ বুলাতে বুলাতে তুমি নিজের {{yearsOfExperience}} বছরের career-টা এক ঝলকে দেখে ফেললে —
 
 ```javascript
 for (let i = 0; i < arr.length; i++) { ... }   // classic, index দরকার হলে
@@ -19,7 +19,7 @@ for (const key in obj) { ... }                  // object-এর key-র জন�
 arr.forEach((x, i) => { ... });                 // callback style, break করা যায় না
 ```
 
-চারটা আলাদা অস্ত্র। প্রতিবার নতুন কাউকে শেখাতে হয় — "না না, array-তে `for...in` দিও না, ওটা index-কে string বানিয়ে দেয়!" "না, `forEach`-এর ভেতরে `break` চলে না!" "না, `for...of`-এ index পাবে না!" পাঁচ বছর ধরে তুমি এই নিয়মগুলো মুখস্থ রেখেছ, interview-তে বলেছ, blog post পড়েছ — "which for loop should you use in JavaScript?"
+চারটা আলাদা অস্ত্র। প্রতিবার নতুন কাউকে শেখাতে হয় — "না না, array-তে `for...in` দিও না, ওটা index-কে string বানিয়ে দেয়!" "না, `forEach`-এর ভেতরে `break` চলে না!" "না, `for...of`-এ index পাবে না!" {{yearsOfExperience}} বছর ধরে তুমি এই নিয়মগুলো মুখস্থ রেখেছ, interview-তে বলেছ, blog post পড়েছ — "which for loop should you use in JavaScript?"
 
 আজ Python তোমার কাঁধে হাত রেখে বলবে — "ভাই, একটাই আছে। `for x in iterable`। বেছে নেওয়ার যন্ত্রণা শেষ।"
 

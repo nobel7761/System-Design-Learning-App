@@ -5,7 +5,10 @@ export type LessonProgressDocument = LessonProgress & Document;
 
 @Schema({ timestamps: true, collection: 'lesson_progress' })
 export class LessonProgress {
-  @Prop({ required: true, unique: true, index: true })
+  @Prop({ required: true, index: true })
+  userId: string;
+
+  @Prop({ required: true, index: true })
   lessonId: string;
 
   @Prop({ required: true, enum: ['done'], default: 'done' })
@@ -23,3 +26,4 @@ export class LessonProgress {
 
 export const LessonProgressSchema =
   SchemaFactory.createForClass(LessonProgress);
+LessonProgressSchema.index({ userId: 1, lessonId: 1 }, { unique: true });

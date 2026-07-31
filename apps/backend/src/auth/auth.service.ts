@@ -1,4 +1,8 @@
-import { Injectable, UnauthorizedException } from '@nestjs/common';
+import {
+  ConflictException,
+  Injectable,
+  UnauthorizedException,
+} from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import { InjectModel } from '@nestjs/mongoose';
@@ -13,7 +17,10 @@ import {
   PasswordResetTokenDocument,
 } from './schemas/password-reset-token.schema';
 import { LoginDto } from './dto/login.dto';
+import { RegisterDto } from './dto/register.dto';
 import { JwtPayload } from './strategies/jwt.strategy';
+import { Track } from '../curriculum/curriculum.types';
+import { UserRole } from '../users/schemas/user.schema';
 
 const RESET_TOKEN_TTL_MS = 15 * 60 * 1000;
 const GENERIC_RESET_MESSAGE =
@@ -21,7 +28,15 @@ const GENERIC_RESET_MESSAGE =
 
 export interface LoginResponse {
   accessToken: string;
-  user: { id: string; name: string; email: string };
+  user: {
+    id: string;
+    name: string;
+    email: string;
+    role: UserRole;
+    allowedTracks: Track[];
+    yearsOfExperience?: number;
+    background?: string;
+  };
 }
 
 @Injectable()
@@ -59,8 +74,42 @@ export class AuthService {
     const payload: JwtPayload = { sub: userId, email: user.email };
     return {
       accessToken: await this.jwtService.signAsync(payload),
-      user: { id: userId, name: user.name, email: user.email },
+      user: {
+        id: userId,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        allowedTracks: user.allowedTracks,
+        yearsOfExperience: user.yearsOfExperience,
+        background: user.background,
+      },
     };
+  }
+
+  async register(
+    registerDto: RegisterDto,
+    userAgent?: string,
+  ): Promise<LoginResponse> {
+    const existing = await this.usersService.findByEmailWithPassword(
+      registerDto.email,
+    );
+    if (existing) {
+      throw new ConflictException('এই email দিয়ে ইতিমধ্যে একটি account আছে');
+    }
+
+    const passwordHash = await bcrypt.hash(registerDto.password, 10);
+    await this.usersService.createFromRegistration({
+      name: registerDto.name,
+      email: registerDto.email,
+      passwordHash,
+      yearsOfExperience: registerDto.yearsOfExperience,
+      background: registerDto.background,
+    });
+
+    return this.login(
+      { email: registerDto.email, password: registerDto.password },
+      userAgent,
+    );
   }
 
   async getLoginStats(userId: string) {

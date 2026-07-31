@@ -5,6 +5,7 @@ import {
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
+import { TrackAccess, canAccessTrack } from '../auth/track-access.util';
 import { CurriculumService } from '../curriculum/curriculum.service';
 import {
   QuizDifficulty,
@@ -60,14 +61,24 @@ export class QuizService {
     return arr;
   }
 
-  private async assertLessonPlayable(lessonId: string) {
+  private async assertLessonPlayable(
+    userId: string,
+    access: TrackAccess,
+    lessonId: string,
+  ) {
     const lesson = this.curriculumService.getLesson(lessonId);
     if (!lesson.contentReady) {
       throw new ForbiddenException(
         'এই lesson-এর content এখনো ready হয়নি — সামনের সপ্তাহগুলোতে আসছে!',
       );
     }
-    const status = await this.progressService.getLessonStatus(lessonId);
+    const track = this.curriculumService.getLessonTrack(lessonId);
+    if (!canAccessTrack(access, track)) {
+      throw new ForbiddenException(
+        'এই course-এর access তোমাকে এখনো দেওয়া হয়নি — admin approval এর জন্য অপেক্ষা করো।',
+      );
+    }
+    const status = await this.progressService.getLessonStatus(userId, lessonId);
     if (status === 'locked') {
       throw new ForbiddenException(
         'এই lesson এখনো locked! আগের lesson শেষ করলেই খুলে যাবে।',
@@ -77,12 +88,20 @@ export class QuizService {
   }
 
   /** Sample a quiz for a lesson by its difficulty mix (answers stripped) */
-  async getQuizForLesson(lessonId: string): Promise<{
+  async getQuizForLesson(
+    userId: string,
+    access: TrackAccess,
+    lessonId: string,
+  ): Promise<{
     lessonId: string;
     passPercent: number;
     questions: ServedQuestion[];
   }> {
-    const { lesson } = await this.assertLessonPlayable(lessonId);
+    const { lesson } = await this.assertLessonPlayable(
+      userId,
+      access,
+      lessonId,
+    );
     const bank = this.curriculumService.getQuizBank(lessonId);
     const isBoss = lesson.type === 'boss';
     const sample = isBoss ? BOSS_SAMPLE : (bank.sample ?? LESSON_SAMPLE);
@@ -125,8 +144,18 @@ export class QuizService {
   }
 
   /** Full quiz: returns ALL questions from the bank (shuffled). Lesson must be done. */
-  async getFullQuizForLesson(lessonId: string) {
-    const status = await this.progressService.getLessonStatus(lessonId);
+  async getFullQuizForLesson(
+    userId: string,
+    access: TrackAccess,
+    lessonId: string,
+  ) {
+    const track = this.curriculumService.getLessonTrack(lessonId);
+    if (!canAccessTrack(access, track)) {
+      throw new ForbiddenException(
+        'এই course-এর access তোমাকে এখনো দেওয়া হয়নি।',
+      );
+    }
+    const status = await this.progressService.getLessonStatus(userId, lessonId);
     if (status !== 'done') {
       throw new ForbiddenException(
         'এই lesson এখনো complete হয়নি — আগে main course-এ 80% পেয়ে pass করো।',
@@ -150,8 +179,19 @@ export class QuizService {
   }
 
   /** Submit full-quiz attempt. Grades all answers but does NOT change lesson progress. */
-  async submitFullQuiz(lessonId: string, dto: SubmitQuizDto) {
-    const status = await this.progressService.getLessonStatus(lessonId);
+  async submitFullQuiz(
+    userId: string,
+    access: TrackAccess,
+    lessonId: string,
+    dto: SubmitQuizDto,
+  ) {
+    const track = this.curriculumService.getLessonTrack(lessonId);
+    if (!canAccessTrack(access, track)) {
+      throw new ForbiddenException(
+        'এই course-এর access তোমাকে এখনো দেওয়া হয়নি।',
+      );
+    }
+    const status = await this.progressService.getLessonStatus(userId, lessonId);
     if (status !== 'done') {
       throw new ForbiddenException('এই lesson এখনো complete হয়নি।');
     }
@@ -192,6 +232,7 @@ export class QuizService {
     const passed = score >= LESSON_PASS_PERCENT;
 
     await this.quizAttemptModel.create({
+      userId,
       lessonId: `review:${lessonId}`,
       attemptNo: 1,
       score,
@@ -215,8 +256,17 @@ export class QuizService {
     };
   }
 
-  async submitQuiz(lessonId: string, dto: SubmitQuizDto) {
-    const { lesson, status } = await this.assertLessonPlayable(lessonId);
+  async submitQuiz(
+    userId: string,
+    access: TrackAccess,
+    lessonId: string,
+    dto: SubmitQuizDto,
+  ) {
+    const { lesson, status } = await this.assertLessonPlayable(
+      userId,
+      access,
+      lessonId,
+    );
     const bank = this.curriculumService.getQuizBank(lessonId);
     const questionById = new Map(bank.questions.map((q) => [q.id, q]));
     const isBoss = lesson.type === 'boss';
@@ -279,6 +329,7 @@ export class QuizService {
         (isBoss ? XP_BOSS_COMPLETE : XP_LESSON_COMPLETE) +
         (isPerfect ? XP_PERFECT_BONUS : 0);
       await this.progressService.completeLesson(
+        userId,
         lessonId,
         score,
         xpEarned,
@@ -287,8 +338,11 @@ export class QuizService {
     }
 
     const attemptNo =
-      (await this.quizAttemptModel.countDocuments({ lessonId }).exec()) + 1;
+      (await this.quizAttemptModel
+        .countDocuments({ userId, lessonId })
+        .exec()) + 1;
     await this.quizAttemptModel.create({
+      userId,
       lessonId,
       attemptNo,
       score,

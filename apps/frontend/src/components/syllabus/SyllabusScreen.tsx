@@ -13,6 +13,7 @@ import {
   Progress,
 } from "@/components/shared/shadcn";
 import useAPI from "@/hooks/api";
+import { useAuth } from "@/contexts/AuthContext";
 import type {
   Milestone,
   SyllabusLesson,
@@ -182,13 +183,35 @@ const TRACKS: { value: Track; label: string; emoji: string; desc: string }[] = [
 export function SyllabusScreen() {
   const searchParams = useSearchParams();
   const router = useRouter();
-  const activeTrack = (searchParams.get("track") as Track) ?? "system-design";
+  const { user, isSuperadmin } = useAuth();
+
+  // Admin-set order first (their own custom sequence), then any other
+  // accessible track not covered by it, so nothing accessible ever goes missing.
+  const orderedValues = [
+    ...(user?.allowedTracks ?? []),
+    ...TRACKS.map((t) => t.value).filter(
+      (v) => !(user?.allowedTracks ?? []).includes(v),
+    ),
+  ];
+  const accessibleTracks = orderedValues
+    .map((v) => TRACKS.find((t) => t.value === v))
+    .filter(
+      (t): t is (typeof TRACKS)[number] =>
+        !!t && (isSuperadmin || !!user?.allowedTracks?.includes(t.value)),
+    );
+  const requestedTrack = searchParams.get("track") as Track | null;
+  const activeTrack =
+    requestedTrack && accessibleTracks.some((t) => t.value === requestedTrack)
+      ? requestedTrack
+      : (accessibleTracks[0]?.value ?? null);
 
   const { data, loading, error } = useAPI<SyllabusWorld[]>({
     url: "/progress/syllabus",
   });
 
-  const filtered = data?.filter((w) => w.track === activeTrack) ?? [];
+  const filtered = activeTrack
+    ? (data?.filter((w) => w.track === activeTrack) ?? [])
+    : [];
   const currentWorldId = filtered.find((w) =>
     w.lessons.some((l) => l.status === "current"),
   )?.id;
@@ -197,9 +220,9 @@ export function SyllabusScreen() {
     <AppShell>
       <h1 className="mb-3 text-2xl font-bold text-slate-800">📋 Syllabus</h1>
 
-      {/* Track tabs */}
+      {/* Track tabs — only courses this user has been granted access to */}
       <div className="mb-5 -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0 sm:pb-0">
-        {TRACKS.map((t) => (
+        {accessibleTracks.map((t) => (
           <button
             key={t.value}
             onClick={() => router.push(`/syllabus?track=${t.value}`)}
@@ -226,7 +249,17 @@ export function SyllabusScreen() {
         ))}
       </div>
 
-      {loading || (!data && !error) ? (
+      {accessibleTracks.length === 0 ? (
+        <div className="rounded-2xl border-2 border-dashed border-slate-200 bg-white/60 py-16 text-center">
+          <p className="text-3xl">🔒</p>
+          <p className="mt-2 text-sm font-semibold text-slate-600">
+            এখনো কোনো course-এর access দেওয়া হয়নি
+          </p>
+          <p className="mt-1 text-xs text-slate-400">
+            Admin approve করলেই এখানে syllabus দেখা যাবে
+          </p>
+        </div>
+      ) : loading || (!data && !error) ? (
         <div className="flex justify-center py-24">
           <Loader size="lg" />
         </div>

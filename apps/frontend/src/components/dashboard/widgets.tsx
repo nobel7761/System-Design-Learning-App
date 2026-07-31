@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Badge, Card, CardContent, Progress } from "@/components/shared/shadcn";
+import { useAuth } from "@/contexts/AuthContext";
 import type { Dashboard, HeatmapDay, TrackSummary } from "@/lib/api/types";
 
 const DAY_LABELS = ["সোম", "মঙ্গল", "বুধ", "বৃহঃ", "শুক্র", "শনি", "রবি"];
@@ -22,8 +23,14 @@ const LESSON_TYPE_ICON: Record<string, string> = {
   dojo: "🥋",
 };
 
-const GRID_5 =
-  "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5";
+/** Splits an array into chunks of at most `size` items each. */
+function chunk<T>(items: T[], size: number): T[][] {
+  const rows: T[][] = [];
+  for (let i = 0; i < items.length; i += size) {
+    rows.push(items.slice(i, i + size));
+  }
+  return rows;
+}
 
 const TRACKS: {
   key: keyof Dashboard["tracks"];
@@ -405,6 +412,22 @@ function ActivityHeatmap({ heatmap }: { heatmap: HeatmapDay[] }) {
 }
 
 export function TrackCards({ dashboard }: { dashboard: Dashboard }) {
+  const { user } = useAuth();
+  // Admin-set order first (their own custom sequence), then any other
+  // accessible track not covered by it, so nothing accessible ever goes missing.
+  const orderedKeys = [
+    ...(user?.allowedTracks ?? []),
+    ...TRACKS.map((t) => t.key).filter(
+      (k) => !(user?.allowedTracks ?? []).includes(k),
+    ),
+  ];
+  const accessibleTracks = orderedKeys
+    .map((key) => TRACKS.find((t) => t.key === key))
+    .filter(
+      (t): t is (typeof TRACKS)[number] =>
+        !!t && dashboard.tracks[t.key].accessible,
+    );
+
   return (
     <div className="flex flex-col gap-8">
       <section>
@@ -412,18 +435,35 @@ export function TrackCards({ dashboard }: { dashboard: Dashboard }) {
           title="তোমার Courses"
           explain="প্রতিটা course-এর সম্পূর্ণ progress, streak ও consistency"
         />
-        <div className={GRID_5}>
-          {TRACKS.map((t) => (
-            <CourseCard
-              key={t.key}
-              emoji={t.emoji}
-              title={t.title}
-              summary={dashboard.tracks[t.key]}
-              syllabusHref={t.syllabusHref}
-              isDark={t.isDark}
-            />
-          ))}
-        </div>
+        {accessibleTracks.length > 0 ? (
+          <div className="flex flex-col gap-3">
+            {chunk(accessibleTracks, 3).map((row, i) => (
+              <div key={i} className="flex flex-col gap-3 sm:flex-row">
+                {row.map((t) => (
+                  <div key={t.key} className="sm:flex-1">
+                    <CourseCard
+                      emoji={t.emoji}
+                      title={t.title}
+                      summary={dashboard.tracks[t.key]}
+                      syllabusHref={t.syllabusHref}
+                      isDark={t.isDark}
+                    />
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="rounded-2xl border-2 border-dashed border-slate-200 bg-white/60 py-12 text-center">
+            <p className="text-3xl">🔒</p>
+            <p className="mt-2 text-sm font-semibold text-slate-600">
+              এখনো কোনো course-এর access দেওয়া হয়নি
+            </p>
+            <p className="mt-1 text-xs text-slate-400">
+              Admin approve করলেই এখানে তোমার course দেখা যাবে
+            </p>
+          </div>
+        )}
       </section>
 
       <section>

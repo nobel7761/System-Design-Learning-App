@@ -1,6 +1,8 @@
 "use client";
 
 import React from "react";
+import { useAuth } from "@/contexts/AuthContext";
+import { personalizeTemplate } from "@/lib/personalize";
 
 type Segment = { type: "block" | "prose"; content: string };
 
@@ -51,7 +53,8 @@ export default function QuizText({
   text: string;
   className?: string;
 }) {
-  const segments = splitFenced(text);
+  const { user } = useAuth();
+  const segments = splitFenced(personalizeTemplate(text, user));
   return (
     <span className={className}>
       {segments.map((seg, i) =>

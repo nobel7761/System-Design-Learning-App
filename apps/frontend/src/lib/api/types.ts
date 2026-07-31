@@ -15,9 +15,42 @@ export type Track =
   | "dsa"
   | "devops";
 
+export type UserRole = "user" | "superadmin";
+
+export interface AuthUser {
+  id: string;
+  name: string;
+  email: string;
+  role: UserRole;
+  allowedTracks: Track[];
+  yearsOfExperience?: number;
+  background?: string;
+}
+
 export interface LoginResponse {
   accessToken: string;
-  user: { id: string; name: string; email: string };
+  user: AuthUser;
+}
+
+export interface AdminUserRow extends AuthUser {
+  isActive: boolean;
+  createdAt: string;
+}
+
+export interface LeaderboardEntry {
+  userId: string;
+  name: string;
+  email: string;
+  background?: string;
+  totalXp: number;
+  level: number;
+  title: string;
+  nextLevelXp: number | null;
+  doneLessons: number;
+  totalLessons: number;
+  percent: number;
+  totalSessions: number;
+  totalTimeSec: number;
 }
 
 export interface SyllabusLesson {
@@ -47,6 +80,8 @@ export interface SyllabusWorld {
   description: string;
   milestone?: Milestone | null;
   moduleNo?: number | null;
+  /** Whether the logged-in user has been granted access to this track */
+  accessible: boolean;
   doneCount: number;
   totalCount: number;
   percent: number;
@@ -87,6 +122,8 @@ export interface TrackWorldMini {
 }
 
 export interface TrackSummary {
+  /** Whether the logged-in user has been granted access to this track */
+  accessible: boolean;
   done: number;
   total: number;
   percent: number;

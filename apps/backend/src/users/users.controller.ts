@@ -7,10 +7,13 @@ import {
   Param,
   Delete,
 } from '@nestjs/common';
+import { Roles } from '../auth/decorators/roles.decorator';
 import { UsersService } from './users.service';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 
+// User management (listing, editing role/allowedTracks, deleting) is a superadmin-only capability.
+@Roles('superadmin')
 @Controller('users')
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}

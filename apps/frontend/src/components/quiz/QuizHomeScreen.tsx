@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { AppShell } from "@/components/layout/AppShell";
+import { useAuth } from "@/contexts/AuthContext";
 
 const TRACKS = [
   {
@@ -70,6 +71,22 @@ const COLOR_MAP = {
 };
 
 export function QuizHomeScreen() {
+  const { user, isSuperadmin } = useAuth();
+  // Admin-set order first (their own custom sequence), then any other
+  // accessible track not covered by it, so nothing accessible ever goes missing.
+  const orderedValues = [
+    ...(user?.allowedTracks ?? []),
+    ...TRACKS.map((t) => t.value).filter(
+      (v) => !(user?.allowedTracks ?? []).includes(v),
+    ),
+  ];
+  const accessibleTracks = orderedValues
+    .map((v) => TRACKS.find((t) => t.value === v))
+    .filter(
+      (t): t is (typeof TRACKS)[number] =>
+        !!t && (isSuperadmin || !!user?.allowedTracks?.includes(t.value)),
+    );
+
   return (
     <AppShell>
       <h1 className="mb-1 text-2xl font-bold text-slate-800">🎯 Quiz Review</h1>
@@ -77,29 +94,38 @@ export function QuizHomeScreen() {
         Completed lessons-এ full 60-question quiz দিয়ে নিজেকে test করো।
       </p>
 
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {TRACKS.map((t) => {
-          const c = COLOR_MAP[t.color];
-          return (
-            <Link
-              key={t.value}
-              href={`/quiz/${t.value}`}
-              className={`flex flex-col gap-4 rounded-2xl border-2 bg-white p-6 transition ${c.card}`}
-            >
-              <div className={`w-fit rounded-xl p-3 text-3xl ${c.emoji}`}>
-                {t.emoji}
-              </div>
-              <div>
-                <p className={`text-lg font-bold ${c.title}`}>{t.label}</p>
-                <p className="mt-1 text-xs text-slate-500">{t.desc}</p>
-              </div>
-              <p className="mt-auto text-xs font-medium text-slate-400">
-                Tap করো →
-              </p>
-            </Link>
-          );
-        })}
-      </div>
+      {accessibleTracks.length === 0 ? (
+        <div className="rounded-2xl border-2 border-dashed border-slate-200 bg-white/60 py-16 text-center">
+          <p className="text-3xl">🔒</p>
+          <p className="mt-2 text-sm font-semibold text-slate-600">
+            এখনো কোনো course-এর access দেওয়া হয়নি
+          </p>
+        </div>
+      ) : (
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {accessibleTracks.map((t) => {
+            const c = COLOR_MAP[t.color];
+            return (
+              <Link
+                key={t.value}
+                href={`/quiz/${t.value}`}
+                className={`flex flex-col gap-4 rounded-2xl border-2 bg-white p-6 transition ${c.card}`}
+              >
+                <div className={`w-fit rounded-xl p-3 text-3xl ${c.emoji}`}>
+                  {t.emoji}
+                </div>
+                <div>
+                  <p className={`text-lg font-bold ${c.title}`}>{t.label}</p>
+                  <p className="mt-1 text-xs text-slate-500">{t.desc}</p>
+                </div>
+                <p className="mt-auto text-xs font-medium text-slate-400">
+                  Tap করো →
+                </p>
+              </Link>
+            );
+          })}
+        </div>
+      )}
 
       <div className="mt-10 rounded-2xl border border-amber-200 bg-amber-50 p-5">
         <p className="text-sm font-semibold text-amber-800">

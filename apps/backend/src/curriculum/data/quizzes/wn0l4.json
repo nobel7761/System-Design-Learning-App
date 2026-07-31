@@ -106,7 +106,7 @@
     {
       "id": "wn0l4-q10",
       "difficulty": "medium",
-      "question": "JS-এ keyword argument নেই — Python-এর `create_user(role=\"admin\", name=\"Nobel\")`-এর মতো ব্যবহার JS-এ সাধারণত কীভাবে emulate করা হয়?",
+      "question": "JS-এ keyword argument নেই — Python-এর `create_user(role=\"admin\", name=\"{{userName}}\")`-এর মতো ব্যবহার JS-এ সাধারণত কীভাবে emulate করা হয়?",
       "options": [
         "JS-এ argument-এর order উল্টালেই automatically নাম ধরে মিলে যায়",
         "eval() ব্যবহার করে",
@@ -114,7 +114,7 @@
         "arguments keyword দিয়ে"
       ],
       "answerIndex": 2,
-      "explanation": "JS-এ call-site-এ নাম ধরে argument দেওয়ার language feature নেই — তাই `createUser({ role: 'admin', name: 'Nobel' })` লিখে function-এ `({ name, role })` destructure করতে হয়। Python-এ যেকোনো সাধারণ function এমনিতেই keyword argument নেয়।"
+      "explanation": "JS-এ call-site-এ নাম ধরে argument দেওয়ার language feature নেই — তাই `createUser({ role: 'admin', name: '{{userName}}' })` লিখে function-এ `({ name, role })` destructure করতে হয়। Python-এ যেকোনো সাধারণ function এমনিতেই keyword argument নেয়।"
     },
     {
       "id": "wn0l4-q11",

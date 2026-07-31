@@ -11,6 +11,7 @@ import {
 import { Request } from 'express';
 import { AuthService } from './auth.service';
 import { LoginDto } from './dto/login.dto';
+import { RegisterDto } from './dto/register.dto';
 import { ForgotPasswordDto } from './dto/forgot-password.dto';
 import { ResetPasswordDto } from './dto/reset-password.dto';
 import { Public } from './decorators/public.decorator';
@@ -24,6 +25,16 @@ export class AuthController {
   @HttpCode(HttpStatus.OK)
   login(@Body() loginDto: LoginDto, @Headers('user-agent') userAgent?: string) {
     return this.authService.login(loginDto, userAgent);
+  }
+
+  @Public()
+  @Post('register')
+  @HttpCode(HttpStatus.CREATED)
+  register(
+    @Body() registerDto: RegisterDto,
+    @Headers('user-agent') userAgent?: string,
+  ) {
+    return this.authService.register(registerDto, userAgent);
   }
 
   @Public()
@@ -45,6 +56,23 @@ export class AuthController {
 
   @Get('me')
   me(@Req() req: Request) {
-    return req.user;
+    const user = req.user as {
+      userId: string;
+      email: string;
+      name: string;
+      role: string;
+      allowedTracks: string[];
+      yearsOfExperience?: number;
+      background?: string;
+    };
+    return {
+      id: user.userId,
+      email: user.email,
+      name: user.name,
+      role: user.role,
+      allowedTracks: user.allowedTracks,
+      yearsOfExperience: user.yearsOfExperience,
+      background: user.background,
+    };
   }
 }

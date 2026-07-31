@@ -17,8 +17,11 @@ const NAV_ITEMS = [
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { setToken } = useAuth();
+  const { setToken, isSuperadmin } = useAuth();
   const { lessonId, lessonTitle, isOpen, toggle, close } = useChatContext();
+  const navItems = isSuperadmin
+    ? [...NAV_ITEMS, { href: "/admin", emoji: "🛠️", label: "Admin" }]
+    : NAV_ITEMS;
 
   return (
     <div className="flex h-screen flex-col bg-linear-to-br from-indigo-50 via-white to-amber-50">
@@ -33,7 +36,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <span className="hidden sm:inline">Achievement Academy</span>
           </Link>
           <nav className="flex items-center gap-0.5 sm:gap-1">
-            {NAV_ITEMS.map((item) => (
+            {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}

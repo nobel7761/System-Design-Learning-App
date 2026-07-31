@@ -25,12 +25,16 @@ export class ChatService {
     });
   }
 
-  async getHistory(lessonId: string): Promise<ChatMessage[]> {
-    const doc = await this.chatModel.findOne({ lessonId }).lean().exec();
+  async getHistory(userId: string, lessonId: string): Promise<ChatMessage[]> {
+    const doc = await this.chatModel
+      .findOne({ userId, lessonId })
+      .lean()
+      .exec();
     return doc?.messages ?? [];
   }
 
   async sendMessage(
+    userId: string,
     lessonId: string,
     userMessage: string,
     imageBase64?: string,
@@ -51,9 +55,9 @@ export class ChatService {
       // continue without context
     }
 
-    let doc = await this.chatModel.findOne({ lessonId }).exec();
+    let doc = await this.chatModel.findOne({ userId, lessonId }).exec();
     if (!doc) {
-      doc = new this.chatModel({ lessonId, messages: [] });
+      doc = new this.chatModel({ userId, lessonId, messages: [] });
     }
 
     const history = doc.messages as ChatMessage[];
@@ -115,9 +119,9 @@ export class ChatService {
     return { reply };
   }
 
-  async clearHistory(lessonId: string): Promise<void> {
+  async clearHistory(userId: string, lessonId: string): Promise<void> {
     await this.chatModel
-      .updateOne({ lessonId }, { $set: { messages: [] } })
+      .updateOne({ userId, lessonId }, { $set: { messages: [] } })
       .exec();
   }
 }

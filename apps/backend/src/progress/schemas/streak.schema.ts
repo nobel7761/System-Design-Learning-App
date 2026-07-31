@@ -5,9 +5,9 @@ export type StreakDocument = Streak & Document;
 
 @Schema({ timestamps: true, collection: 'streaks' })
 export class Streak {
-  /** Single-user app: one streak document, keyed by a fixed id */
-  @Prop({ required: true, unique: true, default: 'me' })
-  key: string;
+  /** One streak document per user */
+  @Prop({ required: true, unique: true, index: true })
+  userId: string;
 
   @Prop({ default: 0 })
   currentCount: number;

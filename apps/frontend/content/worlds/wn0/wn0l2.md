@@ -10,7 +10,7 @@ type: lesson
 
 ## 🎬 HOOK
 
-গল্পটা তোমার চেনা লাগতে পারে। এক senior JS developer — ৫ বছরের experience, ঠিক তোমার মতো — একটা interview-তে বসেছে। Question সহজ: "user-এর order list খালি হলে একটা message দেখাও।" সে confident হাতে লিখল:
+গল্পটা তোমার চেনা লাগতে পারে। এক senior JS developer — {{yearsOfExperience}} বছরের experience, ঠিক তোমার মতো — একটা interview-তে বসেছে। Question সহজ: "user-এর order list খালি হলে একটা message দেখাও।" সে confident হাতে লিখল:
 
 ```javascript
 if (orders) {
@@ -32,7 +32,7 @@ Interviewer মুচকি হাসলেন: "orders যদি `[]` হয়
 
 তুমি NeetCode 150-এর পথে নেমেছ। সেই ১৫০টা problem-এর প্রায় প্রতিটাতে তুমি লিখবে — "array খালি কি না check করো", "value `None` কি না দেখো", "index range-এর মধ্যে আছে কি না যাচাই করো"। মানে: **conditional logic হলো DSA-র শ্বাস-প্রশ্বাস।**
 
-সমস্যা হলো, তোমার আঙুলে ৫ বছরের JS muscle memory। তুমি reflex-এ `&&` লিখবে, `===` খুঁজবে, আর ভাববে `[]` truthy। Python-এ এই তিনটা reflex-ই ভুল। Truthiness-এর পার্থক্যটা সবচেয়ে বিপজ্জনক, কারণ code **error দেবে না** — চুপচাপ ভুল branch-এ চলে যাবে। LeetCode-এ এর মানে: ৯৮টা test case pass, ২টা edge case fail, আর তুমি আধঘণ্টা মাথা চুলকাচ্ছ।
+সমস্যা হলো, তোমার আঙুলে {{yearsOfExperience}} বছরের JS muscle memory। তুমি reflex-এ `&&` লিখবে, `===` খুঁজবে, আর ভাববে `[]` truthy। Python-এ এই তিনটা reflex-ই ভুল। Truthiness-এর পার্থক্যটা সবচেয়ে বিপজ্জনক, কারণ code **error দেবে না** — চুপচাপ ভুল branch-এ চলে যাবে। LeetCode-এ এর মানে: ৯৮টা test case pass, ২টা edge case fail, আর তুমি আধঘণ্টা মাথা চুলকাচ্ছ।
 
 আজ ৩০ মিনিটে তুমি শিখবে Python-এর decision-making — JS-এর সাথে line-by-line তুলনা করে। শেষে তোমার হাতে থাকবে এমন একটা idiom (`if not arr:`) যেটা তুমি সামনের ১৫০টা problem-এ বারবার লিখবে।
 

@@ -10,11 +10,11 @@ type: lesson
 
 ## 🎬 HOOK
 
-গত ৫ বছরে তুমি কয়টা function লিখেছ? হাজার? দশ হাজার? `const formatDate = (date) => {...}` টাইপ করা তোমার জন্য এখন আর চিন্তার বিষয় না — এটা মাংসপেশির স্মৃতি। ঘুমের মধ্যেও তুমি একটা arrow function লিখে ফেলতে পারবে।
+গত {{yearsOfExperience}} বছরে তুমি কয়টা function লিখেছ? হাজার? দশ হাজার? `const formatDate = (date) => {...}` টাইপ করা তোমার জন্য এখন আর চিন্তার বিষয় না — এটা মাংসপেশির স্মৃতি। ঘুমের মধ্যেও তুমি একটা arrow function লিখে ফেলতে পারবে।
 
 আজকের lesson-এ সেই মাংসপেশি নতুন পোশাক পরবে। `function` আর `=>`-এর জায়গায় আসবে `def`, curly braces-এর জায়গায় colon আর indentation। এটুকু শুনে মনে হতে পারে — "ও, শুধু syntax বদল? তাহলে তো ৫ মিনিটের ব্যাপার।"
 
-কিন্তু দাঁড়াও। Python আজ তোমাকে দুটো উপহার দেবে, যেটা JavaScript ৫ বছরেও দেয়নি।
+কিন্তু দাঁড়াও। Python আজ তোমাকে দুটো উপহার দেবে, যেটা JavaScript {{yearsOfExperience}} বছরেও দেয়নি।
 
 **উপহার ১:** function call করার সময় argument-এর নাম ধরে ডাকা — `binary_search(arr, target=5)`। JS-এ এটা করতে তোমাকে object destructuring-এর নাটক করতে হতো।
 
@@ -68,7 +68,7 @@ def greet(name):
 
 > **Analogy:** ধরো তুমি ঢাকা থেকে কলকাতা গেলে। রিকশা সেখানেও আছে, চা-ও আছে — শুধু টাকার নোটগুলো দেখতে আলাদা। Function-ও তাই: ধারণাটা হুবহু এক, শুধু নোটের ছাপ বদলেছে।
 
-Call করার নিয়ম একদম এক: `greet("Nobel")`। কোনো চমক নেই।
+Call করার নিয়ম একদম এক: `greet("{{userName}}")`। কোনো চমক নেই।
 
 ### `return` — আর না লিখলে `None`
 
@@ -105,9 +105,9 @@ def create_user(name, role="member", active=True):
     return f"{name} ({role}, active={active})"
 
 # তিনভাবেই call করা যায়:
-create_user("Nobel")                          # positional
-create_user("Nobel", role="admin")            # নাম ধরে
-create_user(role="admin", name="Nobel")       # order-ও উল্টে দেওয়া যায়!
+create_user("{{userName}}")                          # positional
+create_user("{{userName}}", role="admin")            # নাম ধরে
+create_user(role="admin", name="{{userName}}")       # order-ও উল্টে দেওয়া যায়!
 ```
 
 শেষ লাইনটা আবার দেখো — argument-এর **order বদলে গেছে**, তবু কাজ করছে। কারণ তুমি নাম বলে দিয়েছ, Python আর position গুনছে না।
@@ -117,7 +117,7 @@ JS-এ এই সুবিধা language-এ নেই বলে তোমর�
 ```javascript
 // JS-এ keyword args-এর নকল — একটা object পাঠিয়ে destructure
 function createUser({ name, role = "member", active = true }) { ... }
-createUser({ role: "admin", name: "Nobel" });
+createUser({ role: "admin", name: "{{userName}}" });
 ```
 
 Python-এ এই boilerplate লাগে না — যেকোনো সাধারণ function-কে এমনিতেই নাম ধরে ডাকা যায়।
@@ -216,7 +216,7 @@ double(5)                       # 10
 তাহলে lambda-র আসল কাজ কী? **এক লাইনের ছোট function অন্য function-এর হাতে ধরিয়ে দেওয়া।** সবচেয়ে বিখ্যাত ব্যবহার — sorting-এর key:
 
 ```python
-users = [("Nobel", 30), ("Rafi", 25), ("Sadia", 28)]
+users = [("{{userName}}", 30), ("Rafi", 25), ("Sadia", 28)]
 sorted(users, key=lambda u: u[1])   # বয়স অনুযায়ী sort!
 ```
 
@@ -224,7 +224,7 @@ JS-এ `users.sort((a, b) => a[1] - b[1])` — comparator লিখে দুট
 
 ### Function-ও একটা value — তুমি এটা আগে থেকেই জানো
 
-JS-এ ৫ বছর কাটিয়ে তুমি জানো function হলো first-class citizen — variable-এ রাখা যায়, argument হিসেবে পাঠানো যায়, callback বানানো যায়। Python-এও **হুবহু তাই**:
+JS-এ {{yearsOfExperience}} বছর কাটিয়ে তুমি জানো function হলো first-class citizen — variable-এ রাখা যায়, argument হিসেবে পাঠানো যায়, callback বানানো যায়। Python-এও **হুবহু তাই**:
 
 ```python
 def shout(text):
@@ -385,7 +385,7 @@ def add_task(task, tasks=None):
 
 ### ৩. Keyword-এর পরে positional
 
-❌ **ভুল:** `create_user(role="admin", "Nobel")`
+❌ **ভুল:** `create_user(role="admin", "{{userName}}")`
 ✅ **আসল কথা:** `SyntaxError: positional argument follows keyword argument`। নিয়ম একটাই — positional-রা লাইনের সামনে, keyword-রা পেছনে।
 
 ### ৪. Unpacking-এ সংখ্যা না মেলা

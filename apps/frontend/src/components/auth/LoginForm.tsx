@@ -26,11 +26,11 @@ const loginSchema = z.object({
 
 export function LoginForm() {
   const router = useRouter();
-  const { setToken } = useAuth();
+  const { setToken, setUser } = useAuth();
   const [serverError, setServerError] = useState<string | null>(null);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-50 via-white to-amber-50 px-4">
+    <div className="min-h-screen flex items-center justify-center bg-linear-to-br from-indigo-50 via-white to-amber-50 px-4">
       <Card className="w-full max-w-md shadow-lg">
         <CardHeader className="text-center space-y-2">
           <div className="text-4xl">🎓</div>
@@ -51,6 +51,7 @@ export function LoginForm() {
                   values,
                 );
                 setToken(res.data.accessToken);
+                setUser(res.data.user);
                 router.push("/");
               } catch (err: unknown) {
                 const axiosErr = err as {
@@ -99,6 +100,15 @@ export function LoginForm() {
                   loadingLabel="ঢুকছি..."
                   className="w-full"
                 />
+                <p className="text-center text-sm text-slate-500">
+                  নতুন এখানে?{" "}
+                  <Link
+                    href="/register"
+                    className="text-indigo-600 hover:underline"
+                  >
+                    Account বানাও
+                  </Link>
+                </p>
               </>
             )}
           </RHFZodForm>

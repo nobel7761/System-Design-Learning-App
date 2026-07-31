@@ -73,20 +73,20 @@
       "path": "/etc/passwd",
       "type": "file",
       "desc": "সব user-এর তালিকা — নাম, UID, home, shell",
-      "content": "root:x:0:0:root:/root:/bin/bash\nnobel:x:1000:1000::/home/nobel:/bin/bash",
+      "content": "root:x:0:0:root:/root:/bin/bash\nalex:x:1000:1000::/home/alex:/bin/bash",
       "detail": "x মানে আসল password এখানে নেই — সেটা /etc/shadow-এ, encrypted। useradd/usermod চালালে এই ফাইলই আপডেট হয়।"
     },
     {
       "path": "/etc/shadow",
       "type": "file",
       "desc": "আসল (encrypted) password — শুধু root পড়তে পারে",
-      "content": "root:$6$...:19700:0:99999:7:::\nnobel:$6$...:19800:0:99999:7:::"
+      "content": "root:$6$...:19700:0:99999:7:::\nalex:$6$...:19800:0:99999:7:::"
     },
     {
       "path": "/etc/group",
       "type": "file",
       "desc": "group আর তাদের supplementary member-দের তালিকা",
-      "content": "sudo:x:27:nobel\ndevops:x:1001:nobel,shajal"
+      "content": "sudo:x:27:alex\ndevops:x:1001:alex,shajal"
     },
     {
       "path": "/etc/sudoers",
@@ -144,7 +144,7 @@
       "detail": "প্রতিটা user-এর নিজের ঘর এখানে — /home/<username>। root এখানে থাকে না, তার আলাদা /root আছে।"
     },
     {
-      "path": "/home/nobel",
+      "path": "/home/alex",
       "type": "dir",
       "desc": "একজন user-এর personal home — ফাইল, config, ডাউনলোড"
     },
@@ -275,13 +275,13 @@
       "path": "/var/log/syslog",
       "type": "file",
       "desc": "সিস্টেমের general log — সার্ভিস আর kernel মেসেজ",
-      "content": "Jan 26 20:41:03 server-tower systemd[1]: Started Session 12.\nJan 26 20:42:10 server-tower sshd[1042]: Accepted password for nobel"
+      "content": "Jan 26 20:41:03 server-tower systemd[1]: Started Session 12.\nJan 26 20:42:10 server-tower sshd[1042]: Accepted password for alex"
     },
     {
       "path": "/var/log/auth.log",
       "type": "file",
       "desc": "লগইন/sudo চেষ্টার log — security audit-এ জরুরি",
-      "content": "Jan 26 20:42:10 server-tower sshd[1042]: Accepted password for nobel from 10.0.0.5\nJan 26 20:45:00 server-tower sudo: nobel : COMMAND=/usr/bin/apt update"
+      "content": "Jan 26 20:42:10 server-tower sshd[1042]: Accepted password for alex from 10.0.0.5\nJan 26 20:45:00 server-tower sudo: alex : COMMAND=/usr/bin/apt update"
     },
     {
       "path": "/var/tmp",

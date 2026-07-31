@@ -16,7 +16,10 @@ export class ChatMessage {
 
 @Schema({ timestamps: true, collection: 'lesson_chats' })
 export class LessonChat {
-  @Prop({ required: true, unique: true, index: true })
+  @Prop({ required: true, index: true })
+  userId: string;
+
+  @Prop({ required: true, index: true })
   lessonId: string;
 
   @Prop({ type: [Object], default: [] })
@@ -24,3 +27,4 @@ export class LessonChat {
 }
 
 export const LessonChatSchema = SchemaFactory.createForClass(LessonChat);
+LessonChatSchema.index({ userId: 1, lessonId: 1 }, { unique: true });

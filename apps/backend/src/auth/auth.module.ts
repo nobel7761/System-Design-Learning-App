@@ -9,6 +9,7 @@ import { MailModule } from '../common/mail/mail.module';
 import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
 import { JwtAuthGuard } from './guards/jwt-auth.guard';
+import { RolesGuard } from './guards/roles.guard';
 import { LoginLog, LoginLogSchema } from './schemas/login-log.schema';
 import {
   PasswordResetToken,
@@ -50,6 +51,8 @@ import { JwtStrategy } from './strategies/jwt.strategy';
     JwtStrategy,
     // Every route is protected by default; opt out with @Public()
     { provide: APP_GUARD, useClass: JwtAuthGuard },
+    // Runs after JwtAuthGuard; only enforces role checks where @Roles() is set
+    { provide: APP_GUARD, useClass: RolesGuard },
   ],
   exports: [AuthService],
 })
