@@ -41,8 +41,8 @@ export class User {
   @Prop({ required: true, enum: ['user', 'superadmin'], default: 'user' })
   role: UserRole;
 
-  /** Tracks (courses) this user is allowed to access — set only by a superadmin */
-  @Prop({ type: [String], default: [] })
+  /** Tracks (courses) this user is allowed to access — controlled by a superadmin */
+  @Prop({ type: [String], default: ['devops'] })
   allowedTracks: Track[];
 
   @Prop()

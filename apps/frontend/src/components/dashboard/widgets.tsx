@@ -305,7 +305,7 @@ function heatmapLevel(count: number, maxCount: number) {
   return 1;
 }
 
-/** GitHub-style calendar heatmap of the last 90 days, combined across all courses. */
+/** GitHub-style calendar heatmap of the last year, combined across all courses. */
 function ActivityHeatmap({ heatmap }: { heatmap: HeatmapDay[] }) {
   const [hover, setHover] = useState<{
     day: HeatmapDay;
@@ -469,7 +469,7 @@ export function TrackCards({ dashboard }: { dashboard: Dashboard }) {
       <section>
         <SectionHeader
           title="Activity Heatmap"
-          explain="গত ৯০ দিনে কোন দিন কতটা পড়াশোনা করেছো — সব course মিলিয়ে"
+          explain="গত ১ বছরে কোন দিন কতটা পড়াশোনা করেছো — সব course মিলিয়ে"
         />
         <ActivityHeatmap heatmap={dashboard.heatmap} />
       </section>

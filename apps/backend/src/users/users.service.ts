@@ -4,6 +4,10 @@ import { Model } from 'mongoose';
 import { User, UserDocument } from './schemas/user.schema';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
+import { Track } from '../curriculum/curriculum.types';
+
+/** Every new self-registered account starts with the AWS & DevOps course unlocked. */
+export const DEFAULT_ALLOWED_TRACKS: Track[] = ['devops'];
 
 @Injectable()
 export class UsersService {
@@ -33,7 +37,7 @@ export class UsersService {
       .exec();
   }
 
-  /** Self-service registration: always role 'user' with no course access yet. */
+  /** Self-service registration: always role 'user', starts with the default course access. */
   async createFromRegistration(data: {
     name: string;
     email: string;
@@ -48,7 +52,7 @@ export class UsersService {
       yearsOfExperience: data.yearsOfExperience,
       background: data.background,
       role: 'user',
-      allowedTracks: [],
+      allowedTracks: DEFAULT_ALLOWED_TRACKS,
     });
     return createdUser.save();
   }

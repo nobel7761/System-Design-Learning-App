@@ -467,7 +467,7 @@ export class ProgressService {
         totalTimeSec,
         totalSessions: allLogs.length,
       },
-      heatmap: this.buildHeatmap(allLogs, today, 90),
+      heatmap: this.buildHeatmap(allLogs, today, 365),
       worlds: syllabus.map((w) => ({
         id: w.id,
         order: w.order,
