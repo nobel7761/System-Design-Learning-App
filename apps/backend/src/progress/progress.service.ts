@@ -7,7 +7,7 @@ import { TrackAccess, canAccessTrack } from '../auth/track-access.util';
 import { UsersService } from '../users/users.service';
 import { UserDocument } from '../users/schemas/user.schema';
 import { CurriculumService } from '../curriculum/curriculum.service';
-import { Track } from '../curriculum/curriculum.types';
+import { LessonType, Track } from '../curriculum/curriculum.types';
 import {
   LessonProgress,
   LessonProgressDocument,
@@ -146,22 +146,53 @@ export class ProgressService {
     return ordered.find((id) => !done.has(id)) ?? null;
   }
 
+  /**
+   * Devops labs (type 'workshop') and exams (type 'mock') are optional —
+   * they can be taken any time and never block or gate progression. Only
+   * regular class lectures (type 'lesson') form the sequential lock chain.
+   */
+  private isOptionalLesson(track: Track, type: LessonType): boolean {
+    return track === 'devops' && type !== 'lesson';
+  }
+
+  /** Per-track lesson statuses, honoring optional (non-gating) lesson types. */
+  private computeStatusesForTrack(
+    track: Track,
+    done: Set<string>,
+  ): Map<string, LessonStatus> {
+    const ordered = this.curriculumService.getOrderedLessonIdsByTrack(track);
+    // Content-less placeholders and optional lessons must not block
+    // progression — the gating "current" lesson is the first unfinished,
+    // content-ready, non-optional lesson.
+    const gatingCurrentId = ordered.find((id) => {
+      if (done.has(id)) return false;
+      const lesson = this.curriculumService.getLesson(id);
+      return lesson.contentReady && !this.isOptionalLesson(track, lesson.type);
+    });
+
+    const statuses = new Map<string, LessonStatus>();
+    for (const id of ordered) {
+      if (done.has(id)) {
+        statuses.set(id, 'done');
+        continue;
+      }
+      const lesson = this.curriculumService.getLesson(id);
+      if (this.isOptionalLesson(track, lesson.type)) {
+        statuses.set(id, lesson.contentReady ? 'current' : 'locked');
+        continue;
+      }
+      statuses.set(id, id === gatingCurrentId ? 'current' : 'locked');
+    }
+    return statuses;
+  }
+
   async getLessonStatus(
     userId: string,
     lessonId: string,
   ): Promise<LessonStatus> {
     const done = await this.getDoneLessonIds(userId);
-    if (done.has(lessonId)) return 'done';
     const track = this.curriculumService.getLessonTrack(lessonId);
-    // Content-less placeholders must not block progression — the "current"
-    // lesson is the first unfinished one that actually has content.
-    const currentId = this.curriculumService
-      .getOrderedLessonIdsByTrack(track)
-      .find(
-        (id) =>
-          !done.has(id) && this.curriculumService.getLesson(id).contentReady,
-      );
-    return lessonId === currentId ? 'current' : 'locked';
+    return this.computeStatusesForTrack(track, done).get(lessonId) ?? 'locked';
   }
 
   async completeLesson(
@@ -285,27 +316,17 @@ export class ProgressService {
       .exec();
     const scoreByLesson = new Map(scores.map((s) => [s.lessonId, s.bestScore]));
 
-    // Per-track current lesson (each track has independent locking)
-    const trackCurrentId = new Map<string, string | undefined>();
+    // Per-track lesson statuses (each track has independent locking)
+    const trackStatuses = new Map<Track, Map<string, LessonStatus>>();
     for (const track of ALL_TRACKS) {
-      const currentId = this.curriculumService
-        .getOrderedLessonIdsByTrack(track)
-        .find(
-          (id) =>
-            !done.has(id) && this.curriculumService.getLesson(id).contentReady,
-        );
-      trackCurrentId.set(track, currentId);
+      trackStatuses.set(track, this.computeStatusesForTrack(track, done));
     }
 
     return this.curriculumService.getWorlds().map((world) => {
-      const currentId = trackCurrentId.get(world.track);
+      const statuses = trackStatuses.get(world.track);
       const lessons = world.lessons.map((lesson) => ({
         ...lesson,
-        status: (done.has(lesson.id)
-          ? 'done'
-          : lesson.id === currentId
-            ? 'current'
-            : 'locked') as LessonStatus,
+        status: statuses?.get(lesson.id) ?? ('locked' as LessonStatus),
         bestScore: scoreByLesson.get(lesson.id) ?? null,
       }));
       const doneCount = lessons.filter((l) => l.status === 'done').length;
@@ -379,7 +400,13 @@ export class ProgressService {
 
       let currentLesson: Record<string, unknown> | null = null;
       for (const world of trackWorlds) {
-        const cur = world.lessons.find((l) => l.status === 'current');
+        // Prefer the gating lecture over an optional (always-open) lab/exam
+        // that happens to also be 'current', so "continue learning" points
+        // at the sequential lesson rather than an anytime-available extra.
+        const cur =
+          world.lessons.find(
+            (l) => l.status === 'current' && l.type === 'lesson',
+          ) ?? world.lessons.find((l) => l.status === 'current');
         if (cur) {
           currentLesson = {
             ...cur,
