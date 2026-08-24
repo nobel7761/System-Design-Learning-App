@@ -1,0 +1,271 @@
+- main [ref=f17e3]:
+    - generic [ref=f17e8]:
+        - complementary [ref=f17e10]:
+            - link [ref=f17e12] [cursor=pointer]:
+                - /url: /
+                - img "poridhi" [ref=f17e13]
+            - generic [ref=f17e184]:
+                - button "Milestone 1 23 Modules Linux, Scripting & Containerization Progress 4%" [ref=f17e185] [cursor=pointer]:
+                    - generic [ref=f17e186]:
+                        - generic [ref=f17e187]: Milestone 1
+                        - generic [ref=f17e192]: 23 Modules
+                    - heading "Linux, Scripting & Containerization" [level=4] [ref=f17e199]
+                    - generic [ref=f17e201]:
+                        - generic [ref=f17e202]: Progress
+                        - generic [ref=f17e203]: 4%
+                - button "Milestone 2 8 Modules Cloud Fundamentals with AWS" [ref=f17e206] [cursor=pointer]:
+                    - generic [ref=f17e207]:
+                        - generic [ref=f17e208]: Milestone 2
+                        - generic [ref=f17e213]: 8 Modules
+                    - heading "Cloud Fundamentals with AWS" [level=4] [ref=f17e220]
+                - button "Milestone 3 7 Modules Infrastructure as Code (IaC) & Server Management" [ref=f17e221] [cursor=pointer]:
+                    - generic [ref=f17e222]:
+                        - generic [ref=f17e223]: Milestone 3
+                        - generic [ref=f17e228]: 7 Modules
+                    - heading "Infrastructure as Code (IaC) & Server Management" [level=4] [ref=f17e235]
+                - button "Milestone 4 14 Modules Kubernetes Mastery" [ref=f17e236] [cursor=pointer]:
+                    - generic [ref=f17e237]:
+                        - generic [ref=f17e238]: Milestone 4
+                        - generic [ref=f17e243]: 14 Modules
+                    - heading "Kubernetes Mastery" [level=4] [ref=f17e250]
+                - button "Milestone 5 9 Modules Observability Stack (Monitoring, Logging, Tracing)" [ref=f17e251] [cursor=pointer]:
+                    - generic [ref=f17e252]:
+                        - generic [ref=f17e253]: Milestone 5
+                        - generic [ref=f17e258]: 9 Modules
+                    - heading "Observability Stack (Monitoring, Logging, Tracing)" [level=4] [ref=f17e265]
+                - button "Milestone 6 11 Modules Production-Grade CI/CD & GitOps" [ref=f17e266] [cursor=pointer]:
+                    - generic [ref=f17e267]:
+                        - generic [ref=f17e268]: Milestone 6
+                        - generic [ref=f17e273]: 11 Modules
+                    - heading "Production-Grade CI/CD & GitOps" [level=4] [ref=f17e280]
+        - generic [ref=f17e281]:
+            - generic [ref=f17e284]:
+                - generic [ref=f17e287]:
+                    - button "Go back" [ref=f17e288] [cursor=pointer]
+                    - generic [ref=f17e291]:
+                        - heading "MASTERING AWS & DEVOPS SEASON 4" [level=1] [ref=f17e292]
+                        - generic [ref=f17e294]:
+                            - button "Courses" [ref=f17e296] [cursor=pointer]
+                            - generic [ref=f17e297]:
+                                - generic [ref=f17e298]: /
+                                - button "MASTERING AWS & DEVOPS SEASON 4" [ref=f17e299] [cursor=pointer]
+                            - generic [ref=f17e300]:
+                                - generic [ref=f17e301]: /
+                                - generic [ref=f17e302]: Linux, Scripting & Containerization
+                - generic [ref=f17e303]:
+                    - generic [ref=f17e304]:
+                        - button "Zoom Out" [ref=f17e305] [cursor=pointer]
+                        - generic [ref=f17e309]: 100%
+                        - button "Zoom In" [ref=f17e310] [cursor=pointer]
+                    - button "Reset View" [ref=f17e314] [cursor=pointer]
+            - button "Read Milestone 1 Story" [ref=f17e321] [cursor=pointer]
+            - generic [ref=f17e325]:
+                - generic [ref=f17e329] [cursor=pointer]:
+                    - generic [ref=f17e330]: Module 1
+                    - heading "Linux Fundamentals" [level=4] [ref=f17e336]
+                    - generic [ref=f17e337]:
+                        - generic [ref=f17e338]:
+                            - generic [ref=f17e341]: "9"
+                            - generic [ref=f17e342]: Lab
+                        - generic [ref=f17e343]:
+                            - generic [ref=f17e350]: "3"
+                            - generic [ref=f17e351]: Live
+                        - generic [ref=f17e352]:
+                            - generic [ref=f17e363]: "1"
+                            - generic [ref=f17e364]: Interview
+                - generic [ref=f17e368] [cursor=pointer]:
+                    - generic [ref=f17e369]: Module 2
+                    - heading "Text Processing & Regular Expressions" [level=4] [ref=f17e375]
+                    - generic [ref=f17e376]:
+                        - generic [ref=f17e377]:
+                            - generic [ref=f17e380]: "5"
+                            - generic [ref=f17e381]: Lab
+                        - generic [ref=f17e382]:
+                            - generic [ref=f17e389]: "4"
+                            - generic [ref=f17e390]: Live
+                        - generic [ref=f17e391]:
+                            - generic [ref=f17e402]: "1"
+                            - generic [ref=f17e403]: Interview
+                - generic [ref=f17e407] [cursor=pointer]:
+                    - generic [ref=f17e408]: Module 3
+                    - heading "Mininet" [level=4] [ref=f17e414]
+                    - generic [ref=f17e415]:
+                        - generic [ref=f17e416]:
+                            - generic [ref=f17e419]: "8"
+                            - generic [ref=f17e420]: Lab
+                        - generic [ref=f17e421]:
+                            - generic [ref=f17e425]: "8"
+                            - generic [ref=f17e426]: Class
+                - generic [ref=f17e430] [cursor=pointer]:
+                    - generic [ref=f17e431]: Module 4
+                    - heading "Linux Networking & Security" [level=4] [ref=f17e437]
+                    - generic [ref=f17e438]:
+                        - generic [ref=f17e439]:
+                            - generic [ref=f17e442]: "5"
+                            - generic [ref=f17e443]: Lab
+                        - generic [ref=f17e444]:
+                            - generic [ref=f17e451]: "3"
+                            - generic [ref=f17e452]: Live
+                - generic [ref=f17e456] [cursor=pointer]:
+                    - generic [ref=f17e457]: Module 5
+                    - heading "Bash Scripting & Automation" [level=4] [ref=f17e463]
+                    - generic [ref=f17e464]:
+                        - generic [ref=f17e465]:
+                            - generic [ref=f17e468]: "9"
+                            - generic [ref=f17e469]: Lab
+                        - generic [ref=f17e470]:
+                            - generic [ref=f17e477]: "2"
+                            - generic [ref=f17e478]: Live
+                - generic [ref=f17e482] [cursor=pointer]:
+                    - generic [ref=f17e483]: Module 6
+                    - heading "Linux & Container Network Namespace Fundamentals" [level=4] [ref=f17e489]
+                    - generic [ref=f17e490]:
+                        - generic [ref=f17e491]:
+                            - generic [ref=f17e495]: "8"
+                            - generic [ref=f17e496]: Class
+                        - generic [ref=f17e497]:
+                            - generic [ref=f17e504]: "2"
+                            - generic [ref=f17e505]: Live
+                - generic [ref=f17e509] [cursor=pointer]:
+                    - generic [ref=f17e510]: Module 7
+                    - heading "Overlay Networking & Network Simulation" [level=4] [ref=f17e516]
+                    - generic [ref=f17e518]:
+                        - generic [ref=f17e525]: "1"
+                        - generic [ref=f17e526]: Live
+                - generic [ref=f17e530] [cursor=pointer]:
+                    - generic [ref=f17e531]: Module 8
+                    - heading "Docker Fundamentals & Container Lifecycle" [level=4] [ref=f17e537]
+                    - generic [ref=f17e538]:
+                        - generic [ref=f17e539]:
+                            - generic [ref=f17e542]: "5"
+                            - generic [ref=f17e543]: Lab
+                        - generic [ref=f17e544]:
+                            - generic [ref=f17e551]: "1"
+                            - generic [ref=f17e552]: Live
+                - generic [ref=f17e556] [cursor=pointer]:
+                    - generic [ref=f17e557]: Module 9
+                    - heading "Docker Networking & Storage" [level=4] [ref=f17e563]
+                    - generic [ref=f17e565]:
+                        - generic [ref=f17e572]: "2"
+                        - generic [ref=f17e573]: Live
+                - generic [ref=f17e577] [cursor=pointer]:
+                    - generic [ref=f17e578]: Module 10
+                    - heading "Docker Image Management & Optimization" [level=4] [ref=f17e584]
+                    - generic [ref=f17e586]:
+                        - generic [ref=f17e593]: "1"
+                        - generic [ref=f17e594]: Live
+                - generic [ref=f17e598]:
+                    - generic [ref=f17e599]: Module 11
+                    - heading "Web Applications & Multi-Container Deployments" [level=4] [ref=f17e605]
+                - generic [ref=f17e609] [cursor=pointer]:
+                    - generic [ref=f17e610]: Module 12
+                    - heading "Makefile" [level=4] [ref=f17e616]
+                    - generic [ref=f17e618]:
+                        - generic [ref=f17e621]: "1"
+                        - generic [ref=f17e622]: Lab
+                - generic [ref=f17e626] [cursor=pointer]:
+                    - generic [ref=f17e627]: Module 13
+                    - heading "Micro-service With Docker" [level=4] [ref=f17e633]
+                    - generic [ref=f17e635]:
+                        - generic [ref=f17e642]: "1"
+                        - generic [ref=f17e643]: Live
+                - generic [ref=f17e647] [cursor=pointer]:
+                    - generic [ref=f17e648]: Module 14
+                    - heading "Rec- Basic Docker Concepts" [level=4] [ref=f17e654]
+                    - generic [ref=f17e655]:
+                        - generic [ref=f17e656]:
+                            - generic [ref=f17e659]: "3"
+                            - generic [ref=f17e660]: Lab
+                        - generic [ref=f17e661]:
+                            - generic [ref=f17e665]: "3"
+                            - generic [ref=f17e666]: Class
+                - generic [ref=f17e670] [cursor=pointer]:
+                    - generic [ref=f17e671]: Module 15
+                    - heading "Rec- Docker CLI and Image Management" [level=4] [ref=f17e677]
+                    - generic [ref=f17e678]:
+                        - generic [ref=f17e679]:
+                            - generic [ref=f17e682]: "2"
+                            - generic [ref=f17e683]: Lab
+                        - generic [ref=f17e684]:
+                            - generic [ref=f17e688]: "2"
+                            - generic [ref=f17e689]: Class
+                - generic [ref=f17e693] [cursor=pointer]:
+                    - generic [ref=f17e694]: Module 16
+                    - heading "Rec- Docker Container Storage" [level=4] [ref=f17e700]
+                    - generic [ref=f17e701]:
+                        - generic [ref=f17e702]:
+                            - generic [ref=f17e705]: "2"
+                            - generic [ref=f17e706]: Lab
+                        - generic [ref=f17e707]:
+                            - generic [ref=f17e711]: "2"
+                            - generic [ref=f17e712]: Class
+                - generic [ref=f17e716] [cursor=pointer]:
+                    - generic [ref=f17e717]: Module 17
+                    - heading "Rec- Docker Container Networking" [level=4] [ref=f17e723]
+                    - generic [ref=f17e724]:
+                        - generic [ref=f17e725]:
+                            - generic [ref=f17e728]: "1"
+                            - generic [ref=f17e729]: Lab
+                        - generic [ref=f17e730]:
+                            - generic [ref=f17e734]: "1"
+                            - generic [ref=f17e735]: Class
+                - generic [ref=f17e739] [cursor=pointer]:
+                    - generic [ref=f17e740]: Module 18
+                    - heading "Rec- Security & Container Configuration" [level=4] [ref=f17e746]
+                    - generic [ref=f17e747]:
+                        - generic [ref=f17e748]:
+                            - generic [ref=f17e751]: "2"
+                            - generic [ref=f17e752]: Lab
+                        - generic [ref=f17e753]:
+                            - generic [ref=f17e757]: "2"
+                            - generic [ref=f17e758]: Class
+                - generic [ref=f17e762] [cursor=pointer]:
+                    - generic [ref=f17e763]: Module 19
+                    - heading "Rec- Docker Image Creation & Optimization" [level=4] [ref=f17e769]
+                    - generic [ref=f17e770]:
+                        - generic [ref=f17e771]:
+                            - generic [ref=f17e774]: "4"
+                            - generic [ref=f17e775]: Lab
+                        - generic [ref=f17e776]:
+                            - generic [ref=f17e780]: "4"
+                            - generic [ref=f17e781]: Class
+                - generic [ref=f17e785] [cursor=pointer]:
+                    - generic [ref=f17e786]: Module 20
+                    - heading "Rec- Dockerizing Applications" [level=4] [ref=f17e792]
+                    - generic [ref=f17e793]:
+                        - generic [ref=f17e794]:
+                            - generic [ref=f17e797]: "1"
+                            - generic [ref=f17e798]: Lab
+                        - generic [ref=f17e799]:
+                            - generic [ref=f17e803]: "1"
+                            - generic [ref=f17e804]: Class
+                - generic [ref=f17e808] [cursor=pointer]:
+                    - generic [ref=f17e809]: Module 21
+                    - heading "Rec- Docker Compose" [level=4] [ref=f17e815]
+                    - generic [ref=f17e816]:
+                        - generic [ref=f17e817]:
+                            - generic [ref=f17e820]: "1"
+                            - generic [ref=f17e821]: Lab
+                        - generic [ref=f17e822]:
+                            - generic [ref=f17e826]: "1"
+                            - generic [ref=f17e827]: Class
+                - generic [ref=f17e831] [cursor=pointer]:
+                    - generic [ref=f17e832]: Module 22
+                    - heading "Rec- Monitoring and Logging" [level=4] [ref=f17e838]
+                    - generic [ref=f17e839]:
+                        - generic [ref=f17e840]:
+                            - generic [ref=f17e843]: "1"
+                            - generic [ref=f17e844]: Lab
+                        - generic [ref=f17e845]:
+                            - generic [ref=f17e849]: "1"
+                            - generic [ref=f17e850]: Class
+                - generic [ref=f17e854] [cursor=pointer]:
+                    - generic [ref=f17e855]: Module 23
+                    - heading "Rec- Microservices with Docker" [level=4] [ref=f17e861]
+                    - generic [ref=f17e862]:
+                        - generic [ref=f17e863]:
+                            - generic [ref=f17e866]: "1"
+                            - generic [ref=f17e867]: Lab
+                        - generic [ref=f17e868]:
+                            - generic [ref=f17e872]: "1"
+                            - generic [ref=f17e873]: Class

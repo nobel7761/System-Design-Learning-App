@@ -1,0 +1,86 @@
+- main [ref=f25e3]:
+    - generic [ref=f25e6]:
+        - complementary [ref=f25e8]:
+            - link [ref=f25e10] [cursor=pointer]:
+                - /url: /
+                - img "poridhi" [ref=f25e11]
+            - generic [ref=f25e76]:
+                - button "Milestone 1 23 Modules Linux, Scripting & Containerization" [ref=f25e77] [cursor=pointer]:
+                    - generic [ref=f25e78]:
+                        - generic [ref=f25e79]: Milestone 1
+                        - generic [ref=f25e84]: 23 Modules
+                    - heading "Linux, Scripting & Containerization" [level=4] [ref=f25e91]
+                - button "Milestone 2 8 Modules Cloud Fundamentals with AWS Progress 0%" [ref=f25e92] [cursor=pointer]:
+                    - generic [ref=f25e93]:
+                        - generic [ref=f25e94]: Milestone 2
+                        - generic [ref=f25e99]: 8 Modules
+                    - heading "Cloud Fundamentals with AWS" [level=4] [ref=f25e106]
+                    - generic [ref=f25e108]:
+                        - generic [ref=f25e109]: Progress
+                        - generic [ref=f25e110]: 0%
+                - button "Milestone 3 7 Modules Infrastructure as Code (IaC) & Server Management" [ref=f25e112] [cursor=pointer]:
+                    - generic [ref=f25e113]:
+                        - generic [ref=f25e114]: Milestone 3
+                        - generic [ref=f25e119]: 7 Modules
+                    - heading "Infrastructure as Code (IaC) & Server Management" [level=4] [ref=f25e126]
+                - button "Milestone 4 14 Modules Kubernetes Mastery" [ref=f25e127] [cursor=pointer]:
+                    - generic [ref=f25e128]:
+                        - generic [ref=f25e129]: Milestone 4
+                        - generic [ref=f25e134]: 14 Modules
+                    - heading "Kubernetes Mastery" [level=4] [ref=f25e141]
+                - button "Milestone 5 9 Modules Observability Stack (Monitoring, Logging, Tracing)" [ref=f25e142] [cursor=pointer]:
+                    - generic [ref=f25e143]:
+                        - generic [ref=f25e144]: Milestone 5
+                        - generic [ref=f25e149]: 9 Modules
+                    - heading "Observability Stack (Monitoring, Logging, Tracing)" [level=4] [ref=f25e156]
+                - button "Milestone 6 11 Modules Production-Grade CI/CD & GitOps" [ref=f25e157] [cursor=pointer]:
+                    - generic [ref=f25e158]:
+                        - generic [ref=f25e159]: Milestone 6
+                        - generic [ref=f25e164]: 11 Modules
+                    - heading "Production-Grade CI/CD & GitOps" [level=4] [ref=f25e171]
+        - generic [ref=f25e172]:
+            - generic [ref=f25e175]:
+                - generic [ref=f25e178]:
+                    - button "Go back" [ref=f25e179] [cursor=pointer]
+                    - generic [ref=f25e182]:
+                        - heading "MASTERING AWS & DEVOPS SEASON 4" [level=1] [ref=f25e183]
+                        - generic [ref=f25e185]:
+                            - button "Courses" [ref=f25e187] [cursor=pointer]
+                            - generic [ref=f25e188]:
+                                - generic [ref=f25e189]: /
+                                - button "MASTERING AWS & DEVOPS SEASON 4" [ref=f25e190] [cursor=pointer]
+                            - generic [ref=f25e191]:
+                                - generic [ref=f25e192]: /
+                                - generic [ref=f25e193]: Cloud Fundamentals with AWS
+                - generic [ref=f25e194]:
+                    - generic [ref=f25e195]:
+                        - button "Zoom Out" [ref=f25e196] [cursor=pointer]
+                        - generic [ref=f25e200]: 100%
+                        - button "Zoom In" [ref=f25e201] [cursor=pointer]
+                    - button "Reset View" [ref=f25e205] [cursor=pointer]
+            - button "Read Milestone 2 Story" [ref=f25e212] [cursor=pointer]
+            - generic [ref=f25e216]:
+                - generic [ref=f25e220]:
+                    - generic [ref=f25e221]: Module 1
+                    - heading "AWS EC2 & Storage Fundamentals" [level=4] [ref=f25e227]
+                - generic [ref=f25e231]:
+                    - generic [ref=f25e232]: Module 2
+                    - heading "VPC Design & Network Architecture" [level=4] [ref=f25e238]
+                - generic [ref=f25e242]:
+                    - generic [ref=f25e243]: Module 3
+                    - heading "Application Deployment on EC2 with systemd" [level=4] [ref=f25e249]
+                - generic [ref=f25e253]:
+                    - generic [ref=f25e254]: Module 4
+                    - heading "Serverless & Lambda Fundamentals" [level=4] [ref=f25e260]
+                - generic [ref=f25e264]:
+                    - generic [ref=f25e265]: Module 5
+                    - heading "Event-Driven Architectures with Lambda" [level=4] [ref=f25e271]
+                - generic [ref=f25e275]:
+                    - generic [ref=f25e276]: Module 6
+                    - heading "Multi-VPC & Private Connectivity" [level=4] [ref=f25e282]
+                - generic [ref=f25e286]:
+                    - generic [ref=f25e287]: Module 7
+                    - heading "Edge Services, DNS & Load Balancing" [level=4] [ref=f25e293]
+                - generic [ref=f25e297]:
+                    - generic [ref=f25e298]: Module 8
+                    - heading "Network Security & Monitoring" [level=4] [ref=f25e304]

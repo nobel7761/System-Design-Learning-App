@@ -1,0 +1,15 @@
+- main [ref=f40e3]:
+    - complementary [ref=f40e8]:
+        - link [ref=f40e10] [cursor=pointer]:
+            - /url: /
+            - img "poridhi" [ref=f40e11]
+        - generic [ref=f40e13]:
+            - button [ref=f40e14] [cursor=pointer]:
+                - img "MASTERING AWS & DEVOPS SEASON 4" [ref=f40e16]
+                - heading "MASTERING AWS & DEVOPS SEASON 4" [level=4] [ref=f40e18]
+            - button [ref=f40e19] [cursor=pointer]:
+                - img "FORWARD DEPLOYED ENGINEERING CAREER TRACK" [ref=f40e21]
+                - heading "FORWARD DEPLOYED ENGINEERING CAREER TRACK" [level=4] [ref=f40e23]
+            - button [ref=f40e24] [cursor=pointer]:
+                - img "SYSTEM DESIGN AND BACKEND ENGINEERING WITH AWS SEASON 3" [ref=f40e26]
+                - heading "SYSTEM DESIGN AND BACKEND ENGINEERING WITH AWS SEASON 3" [level=4] [ref=f40e28]

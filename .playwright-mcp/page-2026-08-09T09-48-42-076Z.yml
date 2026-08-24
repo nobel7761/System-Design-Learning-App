@@ -1,0 +1,83 @@
+- main [ref=f28e3]:
+    - generic [ref=f28e8]:
+        - complementary [ref=f28e10]:
+            - link [ref=f28e12] [cursor=pointer]:
+                - /url: /
+                - img "poridhi" [ref=f28e13]
+            - generic [ref=f28e15]:
+                - button "Milestone 1 23 Modules Linux, Scripting & Containerization" [ref=f28e16] [cursor=pointer]:
+                    - generic [ref=f28e17]:
+                        - generic [ref=f28e18]: Milestone 1
+                        - generic [ref=f28e23]: 23 Modules
+                    - heading "Linux, Scripting & Containerization" [level=4] [ref=f28e30]
+                - button "Milestone 2 8 Modules Cloud Fundamentals with AWS" [ref=f28e31] [cursor=pointer]:
+                    - generic [ref=f28e32]:
+                        - generic [ref=f28e33]: Milestone 2
+                        - generic [ref=f28e38]: 8 Modules
+                    - heading "Cloud Fundamentals with AWS" [level=4] [ref=f28e45]
+                - button "Milestone 3 7 Modules Infrastructure as Code (IaC) & Server Management Progress 0%" [ref=f28e46] [cursor=pointer]:
+                    - generic [ref=f28e47]:
+                        - generic [ref=f28e48]: Milestone 3
+                        - generic [ref=f28e53]: 7 Modules
+                    - heading "Infrastructure as Code (IaC) & Server Management" [level=4] [ref=f28e60]
+                    - generic [ref=f28e62]:
+                        - generic [ref=f28e63]: Progress
+                        - generic [ref=f28e64]: 0%
+                - button "Milestone 4 14 Modules Kubernetes Mastery" [ref=f28e66] [cursor=pointer]:
+                    - generic [ref=f28e67]:
+                        - generic [ref=f28e68]: Milestone 4
+                        - generic [ref=f28e73]: 14 Modules
+                    - heading "Kubernetes Mastery" [level=4] [ref=f28e80]
+                - button "Milestone 5 9 Modules Observability Stack (Monitoring, Logging, Tracing)" [ref=f28e81] [cursor=pointer]:
+                    - generic [ref=f28e82]:
+                        - generic [ref=f28e83]: Milestone 5
+                        - generic [ref=f28e88]: 9 Modules
+                    - heading "Observability Stack (Monitoring, Logging, Tracing)" [level=4] [ref=f28e95]
+                - button "Milestone 6 11 Modules Production-Grade CI/CD & GitOps" [ref=f28e96] [cursor=pointer]:
+                    - generic [ref=f28e97]:
+                        - generic [ref=f28e98]: Milestone 6
+                        - generic [ref=f28e103]: 11 Modules
+                    - heading "Production-Grade CI/CD & GitOps" [level=4] [ref=f28e110]
+        - generic [ref=f28e112]:
+            - generic [ref=f28e115]:
+                - generic [ref=f28e118]:
+                    - button "Go back" [ref=f28e119] [cursor=pointer]
+                    - generic [ref=f28e122]:
+                        - heading "MASTERING AWS & DEVOPS SEASON 4" [level=1] [ref=f28e123]
+                        - generic [ref=f28e125]:
+                            - button "Courses" [ref=f28e127] [cursor=pointer]
+                            - generic [ref=f28e128]:
+                                - generic [ref=f28e129]: /
+                                - button "MASTERING AWS & DEVOPS SEASON 4" [ref=f28e130] [cursor=pointer]
+                            - generic [ref=f28e131]:
+                                - generic [ref=f28e132]: /
+                                - generic [ref=f28e133]: Infrastructure as Code (IaC) & Server Management
+                - generic [ref=f28e134]:
+                    - generic [ref=f28e135]:
+                        - button "Zoom Out" [ref=f28e136] [cursor=pointer]
+                        - generic [ref=f28e140]: 100%
+                        - button "Zoom In" [ref=f28e141] [cursor=pointer]
+                    - button "Reset View" [ref=f28e145] [cursor=pointer]
+            - button "Read Milestone 3 Story" [ref=f28e152] [cursor=pointer]
+            - generic [ref=f28e156]:
+                - generic [ref=f28e160]:
+                    - generic [ref=f28e161]: Module 1
+                    - heading "Pulumi As IAC" [level=4] [ref=f28e167]
+                - generic [ref=f28e171]:
+                    - generic [ref=f28e172]: Module 2
+                    - heading "Terraform Core Concepts & State" [level=4] [ref=f28e178]
+                - generic [ref=f28e182]:
+                    - generic [ref=f28e183]: Module 3
+                    - heading "Terraform for AWS Networking & Compute" [level=4] [ref=f28e189]
+                - generic [ref=f28e193]:
+                    - generic [ref=f28e194]: Module 4
+                    - heading "Terraform Modules & Best Practices" [level=4] [ref=f28e200]
+                - generic [ref=f28e204]:
+                    - generic [ref=f28e205]: Module 5
+                    - heading "Ansible Fundamentals" [level=4] [ref=f28e211]
+                - generic [ref=f28e215]:
+                    - generic [ref=f28e216]: Module 6
+                    - heading "Application Installation & Configuration with Ansible" [level=4] [ref=f28e222]
+                - generic [ref=f28e226]:
+                    - generic [ref=f28e227]: Module 7
+                    - heading "Automation, CI/CD & AWS Infrastructure with Ansible" [level=4] [ref=f28e233]

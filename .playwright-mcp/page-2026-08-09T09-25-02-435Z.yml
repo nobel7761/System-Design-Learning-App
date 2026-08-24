@@ -1,0 +1,147 @@
+- main [ref=f17e3]:
+    - generic [ref=f17e8]:
+        - complementary [ref=f17e10]:
+            - link [ref=f17e12] [cursor=pointer]:
+                - /url: /
+                - img "poridhi" [ref=f17e13]
+            - generic [ref=f17e14]:
+                - generic [ref=f17e875]:
+                    - generic [ref=f17e876]: Progress
+                    - generic [ref=f17e877]: 38%
+                - generic [ref=f17e880]:
+                    - generic [ref=f17e881]:
+                        - generic [ref=f17e883] [cursor=pointer]:
+                            - generic [ref=f17e885]: Linux Fundamentals
+                            - button [ref=f17e886]
+                        - generic [ref=f17e889]:
+                            - paragraph [ref=f17e898] [cursor=pointer]: Orientation Class
+                            - paragraph [ref=f17e910] [cursor=pointer]: Linux File System Basics & Navigation
+                            - paragraph [ref=f17e922] [cursor=pointer]: Linux User Management
+                            - paragraph [ref=f17e930] [cursor=pointer]: Mastering Linux File System Navigation
+                            - paragraph [ref=f17e938] [cursor=pointer]: Linux User and Group Management
+                            - paragraph [ref=f17e946] [cursor=pointer]: User Account Management in Linux
+                            - paragraph [ref=f17e951] [cursor=pointer]: Managing Sudo Access for System Administration
+                            - paragraph [ref=f17e956] [cursor=pointer]: Understanding /etc/skel/ in Linux
+                            - paragraph [ref=f17e961] [cursor=pointer]: Linux User Modification
+                            - paragraph [ref=f17e966] [cursor=pointer]: Mastering Linux File Permissions
+                            - paragraph [ref=f17e971] [cursor=pointer]: Linux Performance Analysis
+                            - paragraph [ref=f17e976] [cursor=pointer]: System Logging and Monitoring
+                            - paragraph [ref=f17e989] [cursor=pointer]: Linux User & Access Management
+                    - generic [ref=f17e992] [cursor=pointer]:
+                        - generic [ref=f17e993]: Text Processing & Regular Expressions
+                        - button [ref=f17e994]
+                    - generic [ref=f17e999] [cursor=pointer]:
+                        - generic [ref=f17e1000]: Mininet
+                        - button [ref=f17e1001]
+                    - generic [ref=f17e1006] [cursor=pointer]:
+                        - generic [ref=f17e1007]: Linux Networking & Security
+                        - button [ref=f17e1008]
+                    - generic [ref=f17e1013] [cursor=pointer]:
+                        - generic [ref=f17e1014]: Bash Scripting & Automation
+                        - button [ref=f17e1015]
+                    - generic [ref=f17e1020] [cursor=pointer]:
+                        - generic [ref=f17e1021]: Linux & Container Network Namespace Fundamentals
+                        - button [ref=f17e1022]
+                    - generic [ref=f17e1027] [cursor=pointer]:
+                        - generic [ref=f17e1028]: Overlay Networking & Network Simulation
+                        - button [ref=f17e1029]
+                    - generic [ref=f17e1034] [cursor=pointer]:
+                        - generic [ref=f17e1035]: Docker Fundamentals & Container Lifecycle
+                        - button [ref=f17e1036]
+                    - generic [ref=f17e1041] [cursor=pointer]:
+                        - generic [ref=f17e1042]: Docker Networking & Storage
+                        - button [ref=f17e1043]
+                    - generic [ref=f17e1048] [cursor=pointer]:
+                        - generic [ref=f17e1049]: Docker Image Management & Optimization
+                        - button [ref=f17e1050]
+                    - generic [ref=f17e1055]:
+                        - generic [ref=f17e1056]: Web Applications & Multi-Container Deployments
+                        - button [disabled] [ref=f17e1057]
+                    - generic [ref=f17e1063] [cursor=pointer]:
+                        - generic [ref=f17e1064]: Makefile
+                        - button [ref=f17e1065]
+                    - generic [ref=f17e1070] [cursor=pointer]:
+                        - generic [ref=f17e1071]: Micro-service With Docker
+                        - button [ref=f17e1072]
+                    - generic [ref=f17e1077] [cursor=pointer]:
+                        - generic [ref=f17e1078]: Rec- Basic Docker Concepts
+                        - button [ref=f17e1079]
+                    - generic [ref=f17e1084] [cursor=pointer]:
+                        - generic [ref=f17e1085]: Rec- Docker CLI and Image Management
+                        - button [ref=f17e1086]
+                    - generic [ref=f17e1091] [cursor=pointer]:
+                        - generic [ref=f17e1092]: Rec- Docker Container Storage
+                        - button [ref=f17e1093]
+                    - generic [ref=f17e1098] [cursor=pointer]:
+                        - generic [ref=f17e1099]: Rec- Docker Container Networking
+                        - button [ref=f17e1100]
+                    - generic [ref=f17e1105] [cursor=pointer]:
+                        - generic [ref=f17e1106]: Rec- Security & Container Configuration
+                        - button [ref=f17e1107]
+                    - generic [ref=f17e1112] [cursor=pointer]:
+                        - generic [ref=f17e1113]: Rec- Docker Image Creation & Optimization
+                        - button [ref=f17e1114]
+                    - generic [ref=f17e1119] [cursor=pointer]:
+                        - generic [ref=f17e1120]: Rec- Dockerizing Applications
+                        - button [ref=f17e1121]
+                    - generic [ref=f17e1126] [cursor=pointer]:
+                        - generic [ref=f17e1127]: Rec- Docker Compose
+                        - button [ref=f17e1128]
+                    - generic [ref=f17e1133] [cursor=pointer]:
+                        - generic [ref=f17e1134]: Rec- Monitoring and Logging
+                        - button [ref=f17e1135]
+                    - generic [ref=f17e1140] [cursor=pointer]:
+                        - generic [ref=f17e1141]: Rec- Microservices with Docker
+                        - button [ref=f17e1142]
+        - generic [ref=f17e1145]:
+            - generic [ref=f17e1148]:
+                - generic [ref=f17e1151]:
+                    - button "Go back" [ref=f17e1152] [cursor=pointer]
+                    - generic [ref=f17e1155]:
+                        - heading "MASTERING AWS & DEVOPS SEASON 4" [level=1] [ref=f17e1156]
+                        - generic [ref=f17e1158]:
+                            - button "Courses" [ref=f17e1160] [cursor=pointer]
+                            - generic [ref=f17e1161]:
+                                - generic [ref=f17e1162]: /
+                                - button "MASTERING AWS & DEVOPS SEASON 4" [ref=f17e1163] [cursor=pointer]
+                            - generic [ref=f17e1164]:
+                                - generic [ref=f17e1165]: /
+                                - button "Linux, Scripting & Containerization" [ref=f17e1166] [cursor=pointer]
+                            - generic [ref=f17e1167]:
+                                - generic [ref=f17e1168]: /
+                                - generic [ref=f17e1169]: Linux Fundamentals
+                - generic [ref=f17e1170]:
+                    - generic [ref=f17e1171]:
+                        - button "Zoom Out" [ref=f17e1172] [cursor=pointer]
+                        - generic [ref=f17e1176]: 100%
+                        - button "Zoom In" [ref=f17e1177] [cursor=pointer]
+                    - button "Reset View" [ref=f17e1181] [cursor=pointer]
+            - generic [ref=f17e1188]:
+                - generic [ref=f17e1191]:
+                    - generic [ref=f17e1192]: Module 1
+                    - heading "Linux Fundamentals" [level=3] [ref=f17e1198]
+                    - generic [ref=f17e1199]:
+                        - generic [ref=f17e1200]:
+                            - generic [ref=f17e1203]: "9"
+                            - generic [ref=f17e1204]: Lab
+                        - generic [ref=f17e1205]:
+                            - generic [ref=f17e1212]: "3"
+                            - generic [ref=f17e1213]: Live
+                        - generic [ref=f17e1214]:
+                            - generic [ref=f17e1225]: "1"
+                            - generic [ref=f17e1226]: Interview
+                - generic [ref=f17e1227]: Orientation Class
+                - generic [ref=f17e1240]: Linux File System Basics & Navigation
+                - generic [ref=f17e1253]: Linux User Management
+                - generic [ref=f17e1266]: Mastering Linux File System Navigation
+                - generic [ref=f17e1275]: Linux User and Group Management
+                - generic [ref=f17e1284]: User Account Management in Linux
+                - generic [ref=f17e1290]: Managing Sudo Access for System Administration
+                - generic [ref=f17e1296]: Understanding /etc/skel/ in Linux
+                - generic [ref=f17e1302]: Linux User Modification
+                - generic [ref=f17e1308]: Mastering Linux File Permissions
+                - generic [ref=f17e1314]: Linux Performance Analysis
+                - generic [ref=f17e1320]: System Logging and Monitoring
+                - generic [ref=f17e1328] [cursor=pointer]:
+                    - paragraph [ref=f17e1341]: Linux User & Access Management
+                    - button "Take Interview Test" [ref=f17e1342]
